@@ -932,7 +932,7 @@ html.js-reveal .reveal.visible{ opacity: 1; transform: none; }
 }
 </script>
 </head>
-<body><a href="https://unmannedsystemstracker.com/cdn-cgi/content?id=b2pWTMNV_hZufFczDHFU3w9QjhaZZdNLJwMyNE8EmIA-1790684114.0183332-1.2.1.1-ObtkyUTLV0RNC1f6BOUn2hjstHNWNo9XYQ1OjnEXMSwZXvQlCn7KboeIi70BK7y1" aria-hidden="true" rel="nofollow noopener" style="display: none !important; visibility: hidden !important"></a>
+<body>
 
 <header>
   <div class="logo-block">
@@ -1455,7 +1455,7 @@ html.js-reveal .reveal.visible{ opacity: 1; transform: none; }
   <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;padding-bottom:14px;border-bottom:1px solid var(--border2)">
     <div>
       <div class="section-title">UAV <span>Kill Board</span></div>
-      <div class="section-sub">USF PIDRAKHUYKA · UNMANNED SYSTEMS FORCES OF UKRAINE · VERIFIED HITS ONLY · Since USF creation: 11 Jun 2025 – 7 Nov 2026. &nbsp;·&nbsp; <span style="color:var(--accent3)">UPDATED: 7 Nov 2026</span></div>
+      <div class="section-sub">USF PIDRAKHUYKA · UNMANNED SYSTEMS FORCES OF UKRAINE · VERIFIED HITS ONLY · Since USF creation: 11 Jun 2025 – 30 Nov 2026. &nbsp;·&nbsp; <span style="color:var(--accent3)">UPDATED: 3 Dec 2026</span></div>
     </div>
     <div style="display:flex;gap:8px;align-items:center">
       <span style="font-family:var(--mono);font-size:0.62rem;color:var(--accent3);letter-spacing:0.1em;border:1px solid var(--border);padding:5px 10px;background:var(--bg3)">CUMULATIVE · SINCE 11 JUN 2025</span>
@@ -1501,6 +1501,13 @@ html.js-reveal .reveal.visible{ opacity: 1; transform: none; }
     <div style="background:var(--bg2);padding:16px 18px">
       <div style="font-family:var(--mono);font-size:0.54rem;color:var(--accent3);letter-spacing:0.12em;text-transform:uppercase;margin-bottom:10px">STRIKE LETHALITY · PERSONNEL KILLED AS % OF HIT</div>
       <canvas id="uav-chart-lethality" height="80"></canvas>
+    </div>
+  </div>
+
+  <div style="background:var(--bg2);border:1px solid var(--border);border-left:3px solid #f0c040;padding:12px 16px;margin:-20px 0 28px">
+    <div style="font-family:var(--mono);font-size:0.5rem;color:#f0c040;letter-spacing:0.12em;text-transform:uppercase;margin-bottom:6px">Read November with care</div>
+    <div style="font-family:var(--body);font-size:0.78rem;color:var(--text2);line-height:1.7;font-weight:300">
+      November's strike efficiency of 483 damaged targets per 1,000 sorties is well outside the 389 to 443 band every other month of 2026 sits in. The driver is the denominator, not the numerator. Reconnaissance sorties fell to 62,276 from 106,074 in October, while strike sorties fell only to 129,973 from 154,080. The ratio of reconnaissance to strike sorties ran between 0.76 and 0.91 from January to August, drifted to 0.69 by October, and then halved to 0.48. These are USF's final figures for the month, not a partial count, so reporting lag does not explain it. Whether this reflects a real change in how unmanned forces are employed or a change in what counts as a reconnaissance sortie is not established. Treat the November point as a break in the series until the December figures show which.
     </div>
   </div>
 
@@ -1988,7 +1995,7 @@ html.js-reveal .reveal.visible{ opacity: 1; transform: none; }
         <p style="font-family:var(--body);font-size:0.76rem;color:var(--text3);line-height:1.7">Available for comment on drone warfare, unmanned systems, and the Russia-Ukraine conflict. Data requests, research collaboration, and citation queries welcome.</p>
       </div>
       <div style="margin-top:8px">
-        <a href="/cdn-cgi/l/email-protection#b3d0dcddc7d2d0c7f3c6ddded2ddddd6d7c0cac0c7d6dec0c7c1d2d0d8d6c19dd0dcde" style="font-family:var(--mono);font-size:0.65rem;letter-spacing:0.08em;color:var(--accent3);text-decoration:none;border-bottom:1px solid var(--border);padding-bottom:2px">✉ <span class="__cf_email__" data-cfemail="b7d4d8d9c3d6d4c3f7c2d9dad6d9d9d2d3c4cec4c3d2dac4c3c5d6d4dcd2c599d4d8da">[email&#160;protected]</span></a>
+        <a href="mailto:contact@unmannedsystemstracker.com" style="font-family:var(--mono);font-size:0.65rem;letter-spacing:0.08em;color:var(--accent3);text-decoration:none;border-bottom:1px solid var(--border);padding-bottom:2px">✉ contact@unmannedsystemstracker.com</a>
       </div>
 
   </div>
@@ -2002,7 +2009,7 @@ html.js-reveal .reveal.visible{ opacity: 1; transform: none; }
 
 </main>
 
-<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+<script>
 // ═══════════════════════════════════════════════════════════
 //  CONFIG
 // ═══════════════════════════════════════════════════════════
@@ -2536,7 +2543,7 @@ function buildUAVChart(){
 
   const periodEl=document.querySelector('#tab-uav input[name="uav-period"]:checked');
   const isDailyView=periodEl&&periodEl.value==='daily';
-  const daysInMonth={'2025-06':30,'2025-07':31,'2025-08':31,'2025-09':30,'2025-10':31,'2025-11':30,'2025-12':31,'2026-01':31,'2026-02':28,'2026-03':31,'2026-04':30,'2026-05':31,'2026-06':30,'2026-07':31,'2026-08':31,'2026-09':30,'2026-10':31};
+  const daysInMonth={'2025-06':30,'2025-07':31,'2025-08':31,'2025-09':30,'2025-10':31,'2025-11':30,'2025-12':31,'2026-01':31,'2026-02':28,'2026-03':31,'2026-04':30,'2026-05':31,'2026-06':30,'2026-07':31,'2026-08':31,'2026-09':30,'2026-10':31,'2026-11':30};
   const months=UAV_DATA
     .filter(r=>r.date&&r.date.startsWith('monthly_')&&r.target==='strike flights')
     .map(r=>r.date.replace('monthly_',''))
@@ -2842,41 +2849,41 @@ const EMBEDDED_KB=[
 
 const EMBEDDED_UAV=[
   // ── Annual totals (Jun 2025 – Mar 2026) ──
-  {date:"cumulative",target:"total damaged targets",outcome:"645311"},
-  {date:"cumulative",target:"total destroyed targets",outcome:"246256"},
-  {date:"cumulative",target:"strike flights",outcome:"1585771"},
-  {date:"cumulative",target:"recon flights",outcome:"1329357"},
-  {date:"cumulative",target:"enemy personnel hit",outcome:"166154"},
-  {date:"cumulative",target:"enemy personnel killed",outcome:"84432"},
-  {date:"cumulative",target:"enemy personnel wounded",outcome:"81722"},
-  {date:"cumulative",target:"Enemy personnel",type:"Personnel",outcome:"166157 damaged, 84437 destroyed"},
-  {date:"cumulative",target:"Drone launch positions",outcome:"18638 damaged, 587 destroyed"},
-  {date:"cumulative",target:"Antennas",outcome:"34687 damaged, 20455 destroyed"},
-  {date:"cumulative",target:"SAMs, SPADs",outcome:"219 damaged, 41 destroyed"},
+  {date:"cumulative",target:"total damaged targets",outcome:"699542"},
+  {date:"cumulative",target:"total destroyed targets",outcome:"264707"},
+  {date:"cumulative",target:"strike flights",outcome:"1697646"},
+  {date:"cumulative",target:"recon flights",outcome:"1385510"},
+  {date:"cumulative",target:"enemy personnel hit",outcome:"183258"},
+  {date:"cumulative",target:"enemy personnel killed",outcome:"90429"},
+  {date:"cumulative",target:"enemy personnel wounded",outcome:"92829"},
+  {date:"cumulative",target:"Enemy personnel",type:"Personnel",outcome:"183261 damaged, 90434 destroyed"},
+  {date:"cumulative",target:"Drone launch positions",outcome:"20391 damaged, 624 destroyed"},
+  {date:"cumulative",target:"Antennas",outcome:"37899 damaged, 22245 destroyed"},
+  {date:"cumulative",target:"SAMs, SPADs",outcome:"227 damaged, 41 destroyed"},
   {date:"cumulative",target:"Aircraft and helicopters",outcome:"22 damaged, 6 destroyed"},
-  {date:"cumulative",target:"Vessels",outcome:"319 damaged, 0 destroyed"},
-  {date:"cumulative",target:"Power hubs",outcome:"554 damaged, 6 destroyed"},
-  {date:"cumulative",target:"Radars, ELINT, comms (systems)",outcome:"154 damaged, 20 destroyed"},
-  {date:"cumulative",target:"EW (system)",outcome:"33 damaged, 8 destroyed"},
-  {date:"cumulative",target:"EW and Radars (mounted & portable)",outcome:"6700 damaged, 2672 destroyed"},
-  {date:"cumulative",target:"Enemy fixed-wing UAVs",outcome:"73378 damaged, 71127 destroyed"},
-  {date:"cumulative",target:"Shaheds and Gerberas",outcome:"12086 damaged, 11533 destroyed"},
-  {date:"cumulative",target:"Tanks",outcome:"977 damaged, 169 destroyed"},
-  {date:"cumulative",target:"AFVs (APCs, IFVs)",outcome:"1714 damaged, 387 destroyed"},
-  {date:"cumulative",target:"Guns, howitzers",outcome:"6456 damaged, 511 destroyed"},
-  {date:"cumulative",target:"Self-propelled artillery",outcome:"444 damaged, 63 destroyed"},
-  {date:"cumulative",target:"Mortars",outcome:"458 damaged, 112 destroyed"},
-  {date:"cumulative",target:"MLRS",outcome:"355 damaged, 96 destroyed"},
-  {date:"cumulative",target:"Logistics, Engr. & special vehicles, refuelers",outcome:"35266 damaged, 7447 destroyed"},
-  {date:"cumulative",target:"Motorcycles and military buggies",outcome:"17447 damaged, 5318 destroyed"},
-  {date:"cumulative",target:"Ammo, fuel and equipment depots",outcome:"6658 damaged, 3712 destroyed"},
+  {date:"cumulative",target:"Vessels",outcome:"320 damaged, 0 destroyed"},
+  {date:"cumulative",target:"Power hubs",outcome:"599 damaged, 6 destroyed"},
+  {date:"cumulative",target:"Radars, ELINT, comms (systems)",outcome:"166 damaged, 21 destroyed"},
+  {date:"cumulative",target:"EW (system)",outcome:"37 damaged, 8 destroyed"},
+  {date:"cumulative",target:"EW and Radars (mounted & portable)",outcome:"7216 damaged, 2861 destroyed"},
+  {date:"cumulative",target:"Enemy fixed-wing UAVs",outcome:"78628 damaged, 76220 destroyed"},
+  {date:"cumulative",target:"Shaheds and Gerberas",outcome:"12555 damaged, 11960 destroyed"},
+  {date:"cumulative",target:"Tanks",outcome:"998 damaged, 171 destroyed"},
+  {date:"cumulative",target:"AFVs (APCs, IFVs)",outcome:"1866 damaged, 410 destroyed"},
+  {date:"cumulative",target:"Guns, howitzers",outcome:"6609 damaged, 530 destroyed"},
+  {date:"cumulative",target:"Self-propelled artillery",outcome:"456 damaged, 64 destroyed"},
+  {date:"cumulative",target:"Mortars",outcome:"467 damaged, 115 destroyed"},
+  {date:"cumulative",target:"MLRS",outcome:"380 damaged, 100 destroyed"},
+  {date:"cumulative",target:"Logistics, Engr. & special vehicles, refuelers",outcome:"38207 damaged, 7962 destroyed"},
+  {date:"cumulative",target:"Motorcycles and military buggies",outcome:"18623 damaged, 5618 destroyed"},
+  {date:"cumulative",target:"Ammo, fuel and equipment depots",outcome:"7199 damaged, 3970 destroyed"},
   {date:"cumulative",target:"Strategic infrastructure",outcome:"TOP SECRET"},
-  {date:"cumulative",target:"Tactical infrastructure",outcome:"1068 damaged, 93 destroyed"},
-  {date:"cumulative",target:"Shelters and dugouts",outcome:"216915 damaged, 7260 destroyed"},
-  {date:"cumulative",target:"Network equipment and cameras",outcome:"5686 damaged, 2182 destroyed"},
-  {date:"cumulative",target:"Enemy multirotor drones",outcome:"24808 damaged, 23434 destroyed"},
-  {date:"cumulative",target:"Enemy UGVs",outcome:"1401 damaged, 435 destroyed"},
-  {date:"cumulative",target:"Other",outcome:"12264 damaged, 4140 destroyed"},
+  {date:"cumulative",target:"Tactical infrastructure",outcome:"1197 damaged, 99 destroyed"},
+  {date:"cumulative",target:"Shelters and dugouts",outcome:"232975 damaged, 7635 destroyed"},
+  {date:"cumulative",target:"Network equipment and cameras",outcome:"6161 damaged, 2346 destroyed"},
+  {date:"cumulative",target:"Enemy multirotor drones",outcome:"27796 damaged, 26307 destroyed"},
+  {date:"cumulative",target:"Enemy UGVs",outcome:"1513 damaged, 467 destroyed"},
+  {date:"cumulative",target:"Other",outcome:"13296 damaged, 4482 destroyed"},
   {date:"monthly_2026-04",target:"strike flights",outcome:"95172"},
   {date:"monthly_2026-04",target:"recon flights",outcome:"76224"},
   {date:"monthly_2026-04",target:"damaged targets",outcome:"40151"},
@@ -3064,6 +3071,41 @@ const EMBEDDED_UAV=[
   {date:"monthly_2026-10",target:"Enemy multirotor drones",outcome:"4044 damaged, 3847 destroyed"},
   {date:"monthly_2026-10",target:"Enemy UGVs",outcome:"175 damaged, 33 destroyed"},
   {date:"monthly_2026-10",target:"Other",outcome:"1710 damaged, 626 destroyed"},
+  {date:"monthly_2026-11",target:"strike flights",outcome:"129973"},
+  {date:"monthly_2026-11",target:"recon flights",outcome:"62276"},
+  {date:"monthly_2026-11",target:"damaged targets",outcome:"62769"},
+  {date:"monthly_2026-11",target:"destroyed targets",outcome:"21666"},
+  {date:"monthly_2026-11",target:"enemy personnel hit",outcome:"20025"},
+  {date:"monthly_2026-11",target:"enemy personnel killed",outcome:"7354"},
+  {date:"monthly_2026-11",target:"enemy personnel wounded",outcome:"12671"},
+  {date:"monthly_2026-11",target:"Enemy personnel",outcome:"20025 damaged, 7354 destroyed"},
+  {date:"monthly_2026-11",target:"Drone launch positions",outcome:"2023 damaged, 39 destroyed"},
+  {date:"monthly_2026-11",target:"Antennas",outcome:"3724 damaged, 2087 destroyed"},
+  {date:"monthly_2026-11",target:"SAMs, SPADs",outcome:"6 damaged, 0 destroyed"},
+  {date:"monthly_2026-11",target:"Aircraft and helicopters",outcome:"0 damaged, 0 destroyed"},
+  {date:"monthly_2026-11",target:"Vessels",outcome:"1 damaged, 0 destroyed"},
+  {date:"monthly_2026-11",target:"Power hubs",outcome:"57 damaged, 0 destroyed"},
+  {date:"monthly_2026-11",target:"Radars, ELINT, comms (systems)",outcome:"14 damaged, 1 destroyed"},
+  {date:"monthly_2026-11",target:"EW (system)",outcome:"4 damaged, 0 destroyed"},
+  {date:"monthly_2026-11",target:"EW and Radars (mounted & portable)",outcome:"581 damaged, 218 destroyed"},
+  {date:"monthly_2026-11",target:"Enemy fixed-wing UAVs",outcome:"5614 damaged, 5455 destroyed"},
+  {date:"monthly_2026-11",target:"Shaheds and Gerberas",outcome:"833 damaged, 767 destroyed"},
+  {date:"monthly_2026-11",target:"Tanks",outcome:"22 damaged, 2 destroyed"},
+  {date:"monthly_2026-11",target:"AFVs (APCs, IFVs)",outcome:"161 damaged, 25 destroyed"},
+  {date:"monthly_2026-11",target:"Guns, howitzers",outcome:"176 damaged, 21 destroyed"},
+  {date:"monthly_2026-11",target:"Self-propelled artillery",outcome:"13 damaged, 1 destroyed"},
+  {date:"monthly_2026-11",target:"Mortars",outcome:"11 damaged, 3 destroyed"},
+  {date:"monthly_2026-11",target:"MLRS",outcome:"25 damaged, 5 destroyed"},
+  {date:"monthly_2026-11",target:"Logistics, Engr. & special vehicles, refuelers",outcome:"3328 damaged, 562 destroyed"},
+  {date:"monthly_2026-11",target:"Motorcycles and military buggies",outcome:"1349 damaged, 357 destroyed"},
+  {date:"monthly_2026-11",target:"Ammo, fuel and equipment depots",outcome:"594 damaged, 282 destroyed"},
+  {date:"monthly_2026-11",target:"Strategic infrastructure",outcome:"TOP SECRET"},
+  {date:"monthly_2026-11",target:"Tactical infrastructure",outcome:"143 damaged, 8 destroyed"},
+  {date:"monthly_2026-11",target:"Shelters and dugouts",outcome:"18588 damaged, 439 destroyed"},
+  {date:"monthly_2026-11",target:"Network equipment and cameras",outcome:"549 damaged, 185 destroyed"},
+  {date:"monthly_2026-11",target:"Enemy multirotor drones",outcome:"3543 damaged, 3398 destroyed"},
+  {date:"monthly_2026-11",target:"Enemy UGVs",outcome:"128 damaged, 38 destroyed"},
+  {date:"monthly_2026-11",target:"Other",outcome:"1217 damaged, 419 destroyed"},
 ];
 
 loadAll().catch(err=>{
@@ -3685,7 +3727,7 @@ window.addEventListener('scroll',()=>{
     This section holds original research that is still in progress and not yet peer-reviewed, so it is shared on request rather than published openly.
     Access is normally granted to researchers, journalists and analysts. Get in touch with a short note on who you are and what you are working on, and I will usually reply within a few days.
     <div style="margin-top:14px">
-      <a href="/cdn-cgi/l/email-protection#24454a40564b64514a49454a4a4140575d5750414957505645474f41560a474b491b5751464e41475019764157414556474c01161445474741575701161456415551415750" style="color:var(--accent3);text-decoration:none;border-bottom:1px solid var(--border2)"><span class="__cf_email__" data-cfemail="84e5eae0f6ebc4f1eae9e5eaeae1e0f7fdf7f0e1e9f7f0f6e5e7efe1f6aae7ebe9">[email&#160;protected]</span></a>
+      <a href="mailto:andro@unmannedsystemstracker.com?subject=Research%20access%20request" style="color:var(--accent3);text-decoration:none;border-bottom:1px solid var(--border2)">andro@unmannedsystemstracker.com</a>
       &nbsp;·&nbsp;
       <a href="https://andromathewson.com" target="_blank" rel="noopener" style="color:var(--accent3);text-decoration:none;border-bottom:1px solid var(--border2)">andromathewson.com</a>
     </div>
@@ -4252,7 +4294,7 @@ window.addEventListener('scroll',()=>{
   </div>
 </div>
 </div>
-<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+<script>
 window.addEventListener('popstate',function(e){
   let hash=location.hash.replace('#','');
   if(hash==='analyses')hash='research';
@@ -4524,5 +4566,5 @@ function renderAirDefChartSlice(startIdx, endIdx){
   setTimeout(()=>targets.forEach(el=>el.classList.add('visible')),3000);
 })();
 </script>
-<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a42ae9809b4afe99',t:'MTc5MDY4NDExNA=='};var a=document.createElement('script');a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</body>
 </html>
