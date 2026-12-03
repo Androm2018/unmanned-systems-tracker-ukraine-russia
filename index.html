@@ -1086,16 +1086,16 @@ html.js-reveal .reveal.visible{ opacity: 1; transform: none; }
       <div class="stat-note">USF, since Jun 2025</div>
     </div>
     <div class="stat-cell" onclick="showTabById('rl')" role="link" tabindex="0">
-      <div class="stat-v" id="is-rl-kia">285,023</div>
+      <div class="stat-v" id="is-rl-kia">490,000+</div>
       <div class="stat-l">Russian military dead</div>
-      <div class="stat-note">Mediazona/BBC, named and verified &middot; 30 Oct 2026</div>
-      <div class="stat-note">The Economist models 374,000&ndash;770,000 killed</div>
+      <div class="stat-note">Leaked Rosstat death registry, analysed by Mediazona and Meduza &middot; registered to 29 Sep 2026</div>
+      <div class="stat-note">~700,000 once delayed and missing registrations are allowed for &middot; 285,023 named and verified individually</div>
     </div>
   </div>
 
   <div class="stat-more no-reveal">
     <span><b id="is-usv">&mdash;</b> USV strike events</span>
-    <span><b id="is-ugv">&mdash;</b> UGV missions, Jan&ndash;Oct 2026</span>
+    <span><b id="is-ugv">&mdash;</b> UGV missions, <span id="is-ugv-range">&mdash;</span></span>
     <span><b id="is-ad-intercepted">&mdash;</b> weapons neutralised</span>
     <span><b>~95%</b> of 2026 Russian losses drone-caused</span>
   </div>
@@ -1104,14 +1104,14 @@ html.js-reveal .reveal.visible{ opacity: 1; transform: none; }
     <span class="sdiv-num">01</span>
     <span class="sdiv-label">Key Trends</span>
     <div class="sdiv-line"></div>
-    <span style="font-family:var(--M2);font-size:0.4rem;color:var(--text3)">Jun 2025–Aug 2026</span>
+    <span style="font-family:var(--M2);font-size:0.4rem;color:var(--text3)">Jun 2025–Nov 2026</span>
   </div>
 
   <div class="new-chart-panel reveal">
     <div class="new-chart-header" style="flex-direction:column;align-items:flex-start;gap:10px">
       <div style="display:flex;align-items:center;justify-content:space-between;width:100%;flex-wrap:wrap;gap:8px">
         <div class="new-chart-title">Compare tracker datasets</div>
-        <div style="font-family:var(--mono);font-size:0.38rem;color:var(--text3);letter-spacing:0.06em">Select two metrics · Jun 2025–Aug 2026</div>
+        <div style="font-family:var(--mono);font-size:0.38rem;color:var(--text3);letter-spacing:0.06em">Select two metrics · Jun 2025–Nov 2026</div>
       </div>
       <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
         <div style="display:flex;align-items:center;gap:6px">
@@ -1684,7 +1684,7 @@ html.js-reveal .reveal.visible{ opacity: 1; transform: none; }
     <div style="display:flex;align-items:center;gap:16px;margin-bottom:12px;flex-wrap:wrap">
       <span style="font-family:var(--mono);font-size:0.42rem;color:var(--text3);letter-spacing:0.1em;text-transform:uppercase;flex-shrink:0">Date range:</span>
       <div style="display:flex;align-items:center;gap:8px;flex:1;min-width:200px">
-        <span id="airdef-range-start" style="font-family:var(--mono);font-size:0.44rem;color:var(--accent3);min-width:52px">Oct 22</span>
+        <span id="airdef-range-start" style="font-family:var(--mono);font-size:0.44rem;color:var(--accent3);min-width:52px">&mdash;</span>
         <div style="flex:1;position:relative;height:20px;display:flex;align-items:center">
           <div style="position:absolute;left:0;right:0;height:2px;background:var(--border2)"></div>
           <div id="airdef-range-fill" style="position:absolute;height:2px;background:var(--accent3);left:0%;right:0%"></div>
@@ -2146,7 +2146,16 @@ async function loadAll() {
   // Intro counters
   document.getElementById('is-usv').textContent=USV_DATA.length;
   // UGV intro stat uses DELTA mission count, not event count
-  document.getElementById('is-ugv').textContent='171,253';
+  // Derived from UGV_MONTHLY so the headline and its date range move with the
+  // series. A hardcoded total here is how the strike-sortie figure went stale.
+  if(typeof UGV_MONTHLY!=='undefined'&&UGV_MONTHLY.length){
+    const tot=UGV_MONTHLY.reduce((s,r)=>s+(Number(r[1])||0),0);
+    document.getElementById('is-ugv').textContent=tot.toLocaleString('en-GB');
+    const MN=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+    const f=UGV_MONTHLY[0][0], l=UGV_MONTHLY[UGV_MONTHLY.length-1][0];
+    const lbl=document.getElementById('is-ugv-range');
+    if(lbl)lbl.textContent=`${MN[+f.slice(5,7)-1]}\u2013${MN[+l.slice(5,7)-1]} ${l.slice(0,4)}`;
+  }
   const _uavSF=EMBEDDED_UAV.find(r=>r.date==='cumulative'&&r.target==='strike flights');
   if(_uavSF){const el=document.getElementById('is-uav');if(el)el.textContent=parseInt(_uavSF.outcome).toLocaleString('en-GB');}
   const today=new Date().toLocaleDateString('en-GB',{day:'2-digit',month:'2-digit',year:'numeric'});
@@ -2717,7 +2726,7 @@ function renderKillBoard(){
     </div>`).join('');
   document.getElementById('kb-breakdown').innerHTML=stats.length?`
     <!-- TERRITORIAL GAINS SECTION -->
-  <div class="kb-section-title" style="margin-top:28px">RUSSIAN NET MONTHLY TERRITORIAL ADVANCE · JAN 2024 – JUL 2026</div>
+  <div class="kb-section-title" style="margin-top:28px">RUSSIAN NET MONTHLY TERRITORIAL ADVANCE · JAN 2024 – SEP 2026</div>
   <div style="background:var(--bg2);border:1px solid var(--border);padding:16px 18px;margin-bottom:6px">
     <canvas id="territorial-chart" height="110"></canvas>
   </div>
@@ -2831,7 +2840,8 @@ const EMBEDDED_UGV=[
   {date:"2026-10-28",side:"Ukraine",system:"28 mixed UGVs",op:"Largest all-UGV ground assault recorded",loc:"Druzheliubivka, Kharkiv Oblast (Lyman axis)",outcome:"Assault repelled",notes:"At least 28 UGVs of the 3rd Assault Brigade advanced with no accompanying infantry: 8 kamikaze variants, 2 with automatic grenade launchers and 18 carrying pairs of single-shot grenade launchers. Russian forces spotted the column at distance and broke it up with FPV drones. It is not clear whether any robot reached firing range. Documented from Russian footage; Russian sources place it on the Lyman axis, Ukrainian reporting near Druzheliubivka.",src:"https://euromaidanpress.com/2026/11/06/28-ugv-assault/",srcl:"Euromaidan Press"},
 ];
 const EMBEDDED_KB=[
-    {section:"card",label:"Confirmed KIA (named, verified)",value:"285,023",color:"red",sub:"Individual soldiers confirmed dead by name via obituaries, social media & official sources. As of 30 Oct 2026. BBC Russian and Mediazona put list coverage at 45 to 55 per cent of the dead, implying 518,000 to 633,000. This is a floor, not a total: it counts only the dead who could be individually identified, and the real figure is substantially higher.",source:"Mediazona / BBC News Russian \u00b7 200.zona.media \u00b7 Updated 23 Oct 2026"},
+    {section:"card",label:"Registered military deaths (Rosstat leak)",value:"490,000+",color:"red",sub:"Deaths officially registered in Russia's civil death registry and identified as military, to 29 September 2026. Meduza and Mediazona analysed the leaked dataset of 11.66 million records and state they are confident it is genuine: 95.1 per cent of soldiers on their own named list appear in it, 97 per cent of record numbers cited in court rulings were found, and the ratio of non-military male to female deaths holds at pre-war levels, which rules out civilian deaths being relabelled. The Insider, Novaya Gazeta Europe and IStories reached similar counts independently. Allowing for delayed registration and the missing, Meduza and Mediazona put the real toll at around 700,000, and at 720,000 or more by autumn 2026. The leak has not been authenticated by any party with access to the original systems.",source:"Mediazona / Meduza, 23 Nov 2026"},
+  {section:"card",label:"Confirmed KIA (named, verified)",value:"285,023",color:"red",sub:"Individual soldiers confirmed dead by name via obituaries, social media & official sources. As of 30 Oct 2026. BBC Russian and Mediazona put list coverage at 45 to 55 per cent of the dead, implying 518,000 to 633,000. This is a floor, not a total: it counts only the dead who could be individually identified, and the real figure is substantially higher.",source:"Mediazona / BBC News Russian \u00b7 200.zona.media \u00b7 Updated 23 Oct 2026"},
   {section:"card",label:"Statistical KIA estimate",value:"~352,000",color:"red",sub:"Total deaths estimated via National Probate Registry excess mortality model to end of 2025. Does not include foreign nationals fighting for Russia.",source:"Meduza / Mediazona probate registry analysis · May 2026"},
   {section:"card",label:"UK Intelligence estimate",value:"~500,000",color:"red",sub:"Highest on-the-record government estimate of total Russian military deaths since the war began. Includes killed and died of wounds.",source:"British Intelligence (GCHQ/DI) · May 2026"},
   {section:"card",label:"Modelled KIA estimate (The Economist)",value:"374,000\u2013770,000",color:"red",sub:"Statistical model combining Western intelligence, defence ministry and independent researcher data, cross-checked against The Economist's own war tracker. Total casualties including wounded estimated at 1.4\u20132.1 million. A modelled range, not a count: the width of the interval is the uncertainty, and it should not be compared like-for-like with the named figure above.",source:"The Economist \u00b7 30 Oct 2026"},
@@ -3952,7 +3962,7 @@ window.addEventListener('scroll',()=>{
 
     <div style="display:flex;align-items:center;gap:16px;padding:0 32px;margin-bottom:8px">
       <div style="font-family:var(--head);font-weight:700;font-size:1.4rem;letter-spacing:0.08em;text-transform:uppercase;color:#fff">Logistics Lockdown</div>
-      <div style="font-family:var(--mono);font-size:0.44rem;color:var(--accent3);border:1px solid var(--accent3);padding:2px 8px;letter-spacing:0.1em">NEW · MAY 2026</div>
+      <div style="font-family:var(--mono);font-size:0.44rem;color:var(--accent3);border:1px solid var(--accent3);padding:2px 8px;letter-spacing:0.1em">MAY 2026</div>
     </div>
     <div style="font-family:var(--mono);font-size:0.44rem;color:var(--text3);letter-spacing:0.1em;text-transform:uppercase;padding:0 32px;margin-bottom:6px">Ukraine's mid-strike campaign against Russian rear logistics · Announced 27 May 2026</div>
     <div style="font-family:var(--body);font-size:0.8rem;color:var(--text2);line-height:1.7;padding:0 32px;margin-bottom:24px;max-width:900px">
@@ -3975,7 +3985,7 @@ window.addEventListener('scroll',()=>{
       </div>
       <div style="background:var(--bg2);padding:16px 14px">
         <div style="font-family:var(--head);font-weight:900;font-size:1.6rem;color:#fff;line-height:1;letter-spacing:-0.02em;margin-bottom:4px">100,713</div>
-        <div style="font-family:var(--mono);font-size:0.38rem;color:var(--text3);letter-spacing:0.08em;text-transform:uppercase">Cumulative since 2022</div>
+        <div style="font-family:var(--mono);font-size:0.38rem;color:var(--text3);letter-spacing:0.08em;text-transform:uppercase">Cumulative since 2022, to May 2026</div>
       </div>
       <div style="background:var(--bg2);padding:16px 14px">
         <div style="font-family:var(--head);font-weight:900;font-size:1.6rem;color:#d4a017;line-height:1;letter-spacing:-0.02em;margin-bottom:4px">150km</div>
@@ -4141,7 +4151,7 @@ window.addEventListener('scroll',()=>{
   <div data-cat="interception" class="an-card" style="border-left:3px solid #e74c3c">
     <div class="an-card-head">
       <div class="an-card-title" style="color:#e74c3c">Withdrawn: Weather Effects and the Saturation Threshold</div>
-      <div class="an-card-date">Retracted 9 November 2026 · originally published April 2026</div>
+      <div class="an-card-date">Retracted 9 November 2026 &middot; originally published April 2026 &middot; replacement figures refreshed 3 December</div>
     </div>
     <div style="font-family:var(--mono);font-size:0.48rem;color:var(--text3);letter-spacing:0.06em;margin-bottom:12px">Petro Ivaniuk / Ukrainian Air Force &middot; Open-Meteo ERA5</div>
     <p style="font-family:var(--body);font-size:0.84rem;color:var(--text2);line-height:1.75;margin-bottom:18px">Two analyses previously published here have been withdrawn. Both rested on a reporting artefact in the source data that was not controlled for. They are described here instead of being deleted, because anyone who read them should know what was wrong with them.</p>
@@ -4159,24 +4169,24 @@ window.addEventListener('scroll',()=>{
       </div>
       <div style="margin-bottom:16px;padding-left:14px;border-left:2px solid var(--accent3)">
         <div style="font-family:var(--mono);font-size:0.56rem;color:var(--accent3);margin-bottom:3px">What replaced the saturation work</div>
-        <p style="font-family:var(--body);font-size:0.76rem;color:var(--text3);line-height:1.7">Recomputed on clean-reporting nights only, the neutralisation rate rises with salvo size rather than falling. In 2026 it runs from 80.6 per cent on the smallest nights to 91.6 per cent above 500 drones, and the pattern holds within each period separately. This is association and not cause: large salvos are directed at the most heavily defended areas, carry a higher share of cheap decoys and are detected earlier. It does mean the intuitive saturation effect does not appear in this data.</p>
+        <p style="font-family:var(--body);font-size:0.76rem;color:var(--text3);line-height:1.7">Recomputed on clean-reporting nights only, the neutralisation rate rises with salvo size instead of falling. Across August 2025 to November 2026 it runs 73.4 per cent on nights under 60 drones, 80.1 per cent at 61 to 150, 85.9 per cent at 151 to 300, 89.6 per cent at 301 to 500 and 92.1 per cent above 500. Within 2026 alone the same ordering holds, from 80.6 to 91.6 per cent, so it is not an artefact of salvos growing while air defence improved. This is association and not cause: large salvos are directed at the most heavily defended areas, carry a higher share of cheap decoys and are detected earlier. It does mean the intuitive saturation effect does not appear in this data.</p>
       </div>
     <details style="margin-top:12px">
       <summary style="font-family:var(--mono);font-size:0.5rem;color:var(--text3);cursor:pointer;letter-spacing:0.08em;list-style:none">&#9656; METHODOLOGY NOTE</summary>
-      <p style="font-family:var(--body);font-size:0.68rem;color:var(--text3);line-height:1.7;margin-top:8px;padding-left:10px">The only rate comparable across the whole series is (destroyed + not_reach_goal) / launched. The replacement analysis excludes every night between July 2024 and July 2025 and groups timed Shahed, Geran and Gerbera rows by launch date. Underlying data available on request.</p>
+      <p style="font-family:var(--body);font-size:0.68rem;color:var(--text3);line-height:1.7;margin-top:8px;padding-left:10px">The only rate comparable across the whole series is (destroyed + not_reach_goal) / launched. The replacement analysis excludes every night between July 2024 and July 2025 and groups timed Shahed, Geran and Gerbera rows by launch date. Refreshed 3 December 2026 on data to 27 November; n = 480 nights. Underlying data available on request.</p>
     </details>
   </div>
   <!-- ANALYSIS 3 data-cat="interception": SALVO (corrected 9 Nov 2026) -->
   <div data-cat="interception" class="an-card">
     <div class="an-card-head">
       <div class="an-card-title">Salvo Composition: Testing the 'Shahed as Decoy' Hypothesis</div>
-      <div class="an-card-date">Corrected 9 November 2026 &middot; n = 459 clean-reporting attack nights &middot; Aug 2025 onward</div>
+      <div class="an-card-date">Corrected 9 November, refreshed 3 December 2026 &middot; n = 480 clean-reporting attack nights &middot; Aug 2025 to Nov 2026</div>
     </div>
     <div style="font-family:var(--mono);font-size:0.48rem;color:var(--text3);letter-spacing:0.06em;margin-bottom:12px">Petro Ivaniuk / Ukrainian Air Force</div>
     <p style="font-family:var(--body);font-size:0.84rem;color:var(--text2);line-height:1.75;margin-bottom:18px">A widely cited claim holds that Russia uses Shaheds as decoys to saturate Ukrainian air defence and enable missile penetration. If true, mixed salvos should produce lower overall neutralisation rates than drone-only attacks. Recomputed on nights outside the separate-reporting window, using (destroyed + not_reach_goal) / launched. The April 2026 version of this analysis used the contaminated series and two of its three findings were wrong.</p>
       <div style="margin-bottom:16px;padding-left:14px;border-left:2px solid var(--border)">
-        <div style="font-family:var(--mono);font-size:0.56rem;color:var(--accent3);margin-bottom:3px">Hypothesis not supported: 85.1% vs 85.6%</div>
-        <p style="font-family:var(--body);font-size:0.76rem;color:var(--text3);line-height:1.7">Mixed salvos (n=198 nights, 46,246 munitions) neutralise at 85.1 per cent against 85.6 per cent for drone-only nights (n=261, 44,676 munitions). Half a point apart on samples this large. Restricting to 2026 narrows it further, to 86.6 against 86.7. Mixed salvos do not measurably degrade interception, which is the one finding from the original that survives, and it survives more strongly on clean data.</p>
+        <div style="font-family:var(--mono);font-size:0.56rem;color:var(--accent3);margin-bottom:3px">Hypothesis not supported: 84.9% vs 85.6%</div>
+        <p style="font-family:var(--body);font-size:0.76rem;color:var(--text3);line-height:1.7">Mixed salvos (n=200 nights, 46,893 munitions) neutralise at 84.9 per cent against 85.6 per cent for drone-only nights (n=280, 48,152 munitions). Seven tenths of a point apart on samples this large. Three further weeks of data have moved the gap by two tenths of a point and not changed its sign. Mixed salvos do not measurably degrade interception, which is the one finding from the original version that survives, and it survives more strongly on clean data than it did on contaminated data.</p>
       </div>
       <div style="margin-bottom:16px;padding-left:14px;border-left:2px solid #e74c3c">
         <div style="font-family:var(--mono);font-size:0.56rem;color:#e74c3c;margin-bottom:3px">Correction: missile-only nights cannot be assessed</div>
@@ -4184,36 +4194,36 @@ window.addEventListener('scroll',()=>{
       </div>
       <div style="margin-bottom:16px;padding-left:14px;border-left:2px solid var(--border)">
         <div style="font-family:var(--mono);font-size:0.56rem;color:var(--accent3);margin-bottom:3px">Mixed nights are simply larger</div>
-        <p style="font-family:var(--body);font-size:0.76rem;color:var(--text3);line-height:1.7">Mixed nights average 234 munitions against 171 for drone-only. Since the neutralisation rate rises with salvo size in this data, the volume difference should if anything favour mixed nights. That it does not, and the two are level, is a cleaner result than the original comparison produced.</p>
+        <p style="font-family:var(--body);font-size:0.76rem;color:var(--text3);line-height:1.7">Mixed nights average 235 munitions against 172 for drone-only. Since the neutralisation rate rises with salvo size in this data, the volume difference should if anything favour mixed nights. That it does not, and the two are level, is a cleaner result than the original comparison produced.</p>
       </div>
     <details style="margin-top:12px">
       <summary style="font-family:var(--mono);font-size:0.5rem;color:var(--text3);cursor:pointer;letter-spacing:0.08em;list-style:none">&#9656; METHODOLOGY NOTE</summary>
-      <p style="font-family:var(--body);font-size:0.68rem;color:var(--text3);line-height:1.7;margin-top:8px;padding-left:10px">Nights classified by what was launched: drone-only, missile-only, or mixed. Shahed, Geran and Gerbera count as drones; reconnaissance UAV rows and untimed daily tallies are excluded. Window restricted to August 2025 onward, after the Air Force stopped reporting electronic warfare suppression separately. Rate is (destroyed + not_reach_goal) / launched throughout. Underlying data available on request.</p>
+      <p style="font-family:var(--body);font-size:0.68rem;color:var(--text3);line-height:1.7;margin-top:8px;padding-left:10px">Nights classified by what was launched: drone-only, missile-only, or mixed. Shahed, Geran and Gerbera count as drones; reconnaissance UAV rows and untimed daily tallies are excluded. Window restricted to August 2025 onward, after the Air Force stopped reporting electronic warfare suppression separately, and running to 27 November 2026. Rate is (destroyed + not_reach_goal) / launched throughout. Underlying data available on request.</p>
     </details>
   </div>
   <!-- ANALYSIS 4 data-cat="strategy": WEAPONMIX -->
   <div data-cat="strategy" class="an-card">
     <div class="an-card-head">
       <div class="an-card-title">Russian Weapon Mix Evolution: From Missiles to Shaheds</div>
-      <div class="an-card-date">April 2026 · Full campaign period</div>
+      <div class="an-card-date">Updated 3 December 2026 &middot; Sep 2022&ndash;Nov 2026</div>
     </div>
-    <div style="font-family:var(--mono);font-size:0.48rem;color:var(--text3);letter-spacing:0.06em;margin-bottom:12px">Petro Ivaniuk / Ukrainian Air Force · Aug 2022–Mar 2026</div>
+    <div style="font-family:var(--mono);font-size:0.48rem;color:var(--text3);letter-spacing:0.06em;margin-bottom:12px">Petro Ivaniuk / Ukrainian Air Force &middot; Sep 2022&ndash;Nov 2026</div>
     <p style="font-family:var(--body);font-size:0.84rem;color:var(--text2);line-height:1.75;margin-bottom:18px">Tracks the composition of Russian aerial strikes over the full campaign — examining how the balance between Shaheds, missiles, and other UAVs has shifted since August 2022. Both absolute volume and proportional share are examined.</p>
       <div style="margin-bottom:16px;padding-left:14px;border-left:2px solid var(--border)">
-        <div style="font-family:var(--mono);font-size:0.56rem;color:var(--accent3);margin-bottom:3px">Shahed now 85–90% of all launches</div>
-        <p style="font-family:var(--body);font-size:0.76rem;color:var(--text3);line-height:1.7">Up from roughly 45–50% in late 2022. The campaign has become a drone-dominant operation, with missiles representing under 10% of launches proportionally by 2025–2026.</p>
+        <div style="font-family:var(--mono);font-size:0.56rem;color:var(--accent3);margin-bottom:3px">Shahed share of strike weapons: 96.7%, and plateaued</div>
+        <p style="font-family:var(--body);font-size:0.76rem;color:var(--text3);line-height:1.7">Measured against missiles only, the Shahed-class share runs 36.8% in 2022, 68.7% in 2023, 83.3% in 2024, 96.4% in 2025 and 96.7% in 2026. The substitution finished in 2025. There is almost nothing left to substitute, and the 2026 figure is a plateau rather than a continuation of the trend.</p>
       </div>
       <div style="margin-bottom:16px;padding-left:14px;border-left:2px solid var(--border)">
-        <div style="font-family:var(--mono);font-size:0.56rem;color:var(--accent3);margin-bottom:3px">Monthly volume reached 8,000+ by early 2026</div>
-        <p style="font-family:var(--body);font-size:0.76rem;color:var(--text3);line-height:1.7">Approximately 20× the 2022 baseline. This represents both substitution away from expensive missiles and a raw expansion of strike capacity enabled by Iranian-origin drone supply chains.</p>
+        <div style="font-family:var(--mono);font-size:0.56rem;color:var(--accent3);margin-bottom:3px">The headline share appears to fall in 2026, and that is an artefact</div>
+        <p style="font-family:var(--body);font-size:0.76rem;color:var(--text3);line-height:1.7">As a share of all launches of any kind, Shahed-class weapons fall from 93.2% in 2025 to 79.9% in 2026. Nothing changed about the strike campaign. Reconnaissance UAV launches reported by the Air Force rose from 1,962 in 2025 to 14,421 in 2026, a sevenfold increase that dilutes the denominator. Any share computed against all launches crosses a reporting change at the start of 2026 and should not be read as a trend.</p>
       </div>
       <div style="margin-bottom:16px;padding-left:14px;border-left:2px solid var(--border)">
-        <div style="font-family:var(--mono);font-size:0.56rem;color:var(--accent3);margin-bottom:3px">Missiles declining as a share, not in absolute terms</div>
-        <p style="font-family:var(--body);font-size:0.76rem;color:var(--text3);line-height:1.7">Absolute missile numbers remain significant, but their proportional role has clearly shifted — from strategic primary weapon to supplementary precision element within Shahed-dominant salvos.</p>
+        <div style="font-family:var(--mono);font-size:0.56rem;color:var(--accent3);margin-bottom:3px">Volume is up roughly 46-fold, and flat since 2025</div>
+        <p style="font-family:var(--body);font-size:0.76rem;color:var(--text3);line-height:1.7">Shahed-class launches averaged about 130 a month across the 2022 months in the dataset and 6,031 a month in 2026. Within 2026 the monthly figure has been flat, ranging from 4,373 in January to 8,207 in May, with November at 6,044. Absolute missile numbers have barely moved since 2023, running between 2,017 and 2,234 a year. The missile force did not shrink; the drone force grew around it.</p>
       </div>
     <details style="margin-top:12px">
       <summary style="font-family:var(--mono);font-size:0.5rem;color:var(--text3);cursor:pointer;letter-spacing:0.08em;list-style:none">▸ METHODOLOGY NOTE</summary>
-      <p style="font-family:var(--body);font-size:0.68rem;color:var(--text3);line-height:1.7;margin-top:8px;padding-left:10px">Weapon types classified by keyword matching on model field: SHAHED (Shahed-136, Geran variants), MISSILE (Kalibr, Iskander, Kh-series, Kinzhal, Zircon), OTHER_UAV, OTHER. Monthly aggregation.</p>
+      <p style="font-family:var(--body);font-size:0.68rem;color:var(--text3);line-height:1.7;margin-top:8px;padding-left:10px">Weapon types classified by keyword matching on the model field: SHAHED (Shahed-136/131, Geran, Gerbera), MISSILE (Kalibr, Iskander, Kh-series, Kinzhal, Zircon and other named missiles), OTHER_UAV (reconnaissance and loitering types: Orlan, ZALA, Supercam, Lancet, Molniya and similar). The headline share here is computed against strike weapons only, Shahed plus missile, because the reconnaissance UAV series is not reported consistently across the period. Note that the Shahed-136/131 label aggregates propeller, jet and decoy variants and cannot be separated from this source.</p>
     </details>
   </div>
   <!-- ANALYSIS 5 data-cat="strategy": GEODISPERSION -->
@@ -4276,7 +4286,7 @@ window.addEventListener('scroll',()=>{
   <div data-cat="strategy" class="an-card">
     <div class="an-card-head">
       <div class="an-card-title">Drone Attribution: What Share of Russian Losses Do Drones Cause?</div>
-      <div class="an-card-date">July 2026 · Monthly anchor points Nov 2025–May 2026</div>
+      <div class="an-card-date">July 2026 &middot; monthly anchor points Nov 2025&ndash;May 2026 &middot; November 2026 note added 3 December</div>
     </div>
     <div style="font-family:var(--mono);font-size:0.48rem;color:var(--text3);letter-spacing:0.06em;margin-bottom:12px">AFU General Staff daily loss reports · Syrskyi / Brovdi monthly unmanned systems reports</div>
     <p style="font-family:var(--body);font-size:0.84rem;color:var(--text2);line-height:1.75;margin-bottom:18px">The General Staff publishes cumulative Russian loss figures (~1.44M personnel as of late July 2026); Ukraine's drone command publishes monthly, video-confirmed figures for personnel struck by unmanned systems. Dividing the second by the first, month by month, yields an attribution series: what proportion of claimed Russian personnel losses is drone-caused. Because both series originate from the same Ukrainian reporting ecosystem, the ratio is more internally consistent than either absolute figure.</p>
@@ -4291,6 +4301,10 @@ window.addEventListener('scroll',()=>{
       <div style="margin-bottom:16px;padding-left:14px;border-left:2px solid var(--border)">
         <div style="font-family:var(--mono);font-size:0.56rem;color:var(--accent3);margin-bottom:3px">Second-order evidence: the killed-to-wounded ratio has inverted</div>
         <p style="font-family:var(--body);font-size:0.76rem;color:var(--text3);line-height:1.7">Modern wars typically produce roughly 1 killed per 3 wounded. Ukrainian intelligence assessments of internal Russian documents report a 62:38 killed-to-wounded ratio (Syrskyi's own figures imply 58:42). This inversion is independently consistent with drone dominance: persistent surveillance and re-strike capability convert wounded into killed at rates artillery warfare never did.</p>
+      </div>
+      <div style="margin-bottom:16px;padding-left:14px;border-left:2px solid #f0c040">
+        <div style="font-family:var(--mono);font-size:0.56rem;color:#f0c040;margin-bottom:3px">November 2026 update: the ratio reverted, in one month</div>
+        <p style="font-family:var(--body);font-size:0.76rem;color:var(--text3);line-height:1.7">The USF monthly personnel split had been stable all year, with killed running between 45.9 and 55.2 per cent of casualties and sitting at 47.2 in October. In November it fell to 36.7, a 37:63 killed-to-wounded split, which is close to the conventional pattern this card describes as having been inverted. Casualties did not fall: personnel hit rose to 20,025 from 16,796. Two other USF series break in the same month. The reconnaissance to strike sortie ratio halved to 0.48 from 0.69, and strike efficiency jumped to 483 damaged targets per 1,000 sorties against a 389 to 443 band. Three indicators moving together in a single month, on final rather than provisional figures, is more consistent with a change in counting than with a change on the ground, but neither is established. Until December resolves it, the inversion argument above should be read as holding to October 2026 and not beyond.</p>
       </div>
     <details style="margin-top:12px">
       <summary style="font-family:var(--mono);font-size:0.5rem;color:var(--text3);cursor:pointer;letter-spacing:0.08em;list-style:none">▸ METHODOLOGY &amp; CAVEATS</summary>
@@ -4354,14 +4368,14 @@ function filterAnalyses(cat, btn){
 
 // Shared monthly data for compare tool
 const COMPARE_MONTHS = ['2025-06','2025-07','2025-08','2025-09','2025-10','2025-11','2025-12','2026-01','2026-02','2026-03','2026-04','2026-05','2026-06','2026-07','2026-08'];
-const COMPARE_LABELS = ['Jun 25','Jul 25','Aug 25','Sep 25','Oct 25','Nov 25','Dec 25','Jan 26','Feb 26','Mar 26','Apr 26','May 26','Jun 26','Jul 26','Aug 26'];
+const COMPARE_LABELS = ['Jun 25','Jul 25','Aug 25','Sep 25','Oct 25','Nov 25','Dec 25','Jan 26','Feb 26','Mar 26','Apr 26','May 26','Jun 26','Jul 26','Aug 26','Sep 26','Oct 26','Nov 26'];
 
 const COMPARE_DATA = {
-  terr:     [423, 502, 430, 398, 468, 528, 347, 425, -37, 25, 94, -47, -9, 36, null],
-  pers:     [4521,5134,5354,6659,8060,8473,12037,9381,8672,10404,10581,9617,9746,11609,11010],
-  strikes:  [49874,55853,58778,60781,65514,64437,72091,71615,64390,85915,95172,113332,113109,128254,142828],
-  intercept:[87,88,84,87,80,83,81,84,87,90,89,92,90,87,83],
-  launched: [5374,7853,4462,6022,5932,5802,5830,4979,6030,6757,8187,10098,7904,7519,7224],
+  terr:     [423, 502, 430, 398, 468, 528, 347, 425, -37, 25, 94, -47, -9, 63, 124, 154, null, null],
+  pers:     [4521,5134,5354,6659,8060,8473,12037,9381,8672,10404,10581,9617,9746,11609,11010,13468,16796,20025],
+  strikes:  [49874,55853,58778,60781,65514,64437,72091,71615,64390,85915,95172,113332,113109,128254,142828,151654,154080,129973],
+  intercept:[87,88,84,87,80,83,81,84,87,90,89,92,90,87,83,83,86,85],
+  launched: [5374,7853,4462,6022,5932,5802,5830,4979,6030,6757,8187,10098,7904,7519,7224,8111,7866,7059],
 };
 
 const COMPARE_LABELS_MAP = {
