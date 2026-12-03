@@ -1508,6 +1508,8 @@ html.js-reveal .reveal.visible{ opacity: 1; transform: none; }
     <div style="font-family:var(--mono);font-size:0.5rem;color:#f0c040;letter-spacing:0.12em;text-transform:uppercase;margin-bottom:6px">Read November with care</div>
     <div style="font-family:var(--body);font-size:0.78rem;color:var(--text2);line-height:1.7;font-weight:300">
       November's strike efficiency of 483 damaged targets per 1,000 sorties is well outside the 389 to 443 band every other month of 2026 sits in. The driver is the denominator, not the numerator. Reconnaissance sorties fell to 62,276 from 106,074 in October, while strike sorties fell only to 129,973 from 154,080. The ratio of reconnaissance to strike sorties ran between 0.76 and 0.91 from January to August, drifted to 0.69 by October, and then halved to 0.48. These are USF's final figures for the month, not a partial count, so reporting lag does not explain it. Whether this reflects a real change in how unmanned forces are employed or a change in what counts as a reconnaissance sortie is not established. Treat the November point as a break in the series until the December figures show which.
+      <br><br>
+      The lethality chart beside it shifts in the same month. The share of personnel casualties recorded as killed fell to 36.7 per cent from 47.2 in October, after holding between 45.9 and 48.0 every month since April. Casualties did not fall: personnel hit rose to 20,025 from 16,796. The change is in the split between killed and wounded, which moved from roughly even to two wounded for every one killed. The two shifts arrived together and may share a cause.
     </div>
   </div>
 
@@ -2680,7 +2682,14 @@ function buildUAVChart(){
           y:{
             ticks:{color:'#526650',font:{size:9,family:MONO},callback:v=>v+'%'},
             grid:{color:'#1e3022'},border:{color:'#253d2a'},
-            min:40,max:70,
+            // Bounds derived from the data. A hardcoded floor of 40 silently clipped
+            // November 2026 at 36.7%, drawing no bar at all for that month.
+            ...(function(){
+              const v=lethalData.filter(x=>typeof x==='number');
+              if(!v.length)return{min:0,max:100};
+              const lo=Math.min(...v), hi=Math.max(...v);
+              return {min:Math.max(0,Math.floor((lo-5)/5)*5), max:Math.min(100,Math.ceil((hi+5)/5)*5)};
+            })(),
             title:{display:true,text:'Kill rate',color:'#e74c3c',font:{size:8,family:MONO}}
           }
         }
