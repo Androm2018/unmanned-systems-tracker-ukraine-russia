@@ -129,7 +129,23 @@ select option{background:var(--bg3)}
 
 /* ── TABLE ── */
 .table-wrap{overflow-x:auto}
-table{width:100%;border-collapse:collapse;font-size:0.77rem;min-width:0}td{overflow:hidden;text-overflow:ellipsis}
+table{width:100%;border-collapse:collapse;font-size:0.77rem;min-width:0}
+/* USV log: column widths set by content weight. Notes carries a median of 131
+   characters against 11 for the model badge, so the percentages below are made
+   authoritative with a fixed layout; under table-layout:auto the browser gave
+   the model column 570px and squeezed Notes to 148px. */
+table.usv-table{table-layout:fixed}
+table.usv-table td,table.usv-table th{vertical-align:top;overflow-wrap:anywhere;
+  /* the global td rule clips with an ellipsis; these cells must wrap instead */
+  overflow:visible;text-overflow:clip;white-space:normal}
+/* model-tag ships with nowrap; long compound entries must wrap in a fixed column */
+table.usv-table td .model-tag{white-space:normal;display:inline-block;max-width:100%;overflow-wrap:anywhere}
+table.usv-table td:nth-child(7){white-space:normal;line-height:1.55}
+table.usv-summary{table-layout:fixed}
+table.usv-summary{min-width:0}
+
+table.usv-summary td,table.usv-summary th{vertical-align:top}
+td{overflow:hidden;text-overflow:ellipsis}
 thead th{font-family:var(--head);font-weight:700;font-size:0.62rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--text3);padding:9px 13px;text-align:left;background:var(--bg2);border-bottom:2px solid var(--accent);white-space:nowrap;cursor:pointer;user-select:none}
 thead th:hover{color:var(--text2)}
 thead th.sorted{color:var(--accent3)}
@@ -448,6 +464,9 @@ a.src-link:hover{color:var(--accent3);border-color:var(--accent3)}
   /* Tables: allow horizontal scroll, don't squash */
   .table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
   table{table-layout:auto;min-width:600px}
+.usv-summary-wrap{margin:0 0 14px!important}
+table.usv-summary{min-width:0}
+
   /* UAV killboard: stack columns */
   #uav-killboard{grid-template-columns:1fr}
   #uav-stat-strip{grid-template-columns:repeat(4,1fr)}
@@ -1204,6 +1223,12 @@ html.js-reveal .reveal.visible{ opacity: 1; transform: none; }
   </div>
   
   <!-- NOV 2026 — USV OPERATIONS BEYOND THE BLACK SEA -->
+<div class="table-wrap usv-summary-wrap" style="margin:0 32px 18px">
+<table class="usv-summary"><colgroup><col style="width:9%"><col style="width:10%"><col style="width:9%"><col style="width:17%"><col style="width:10%"><col style="width:45%"></colgroup>
+<thead><tr><th>Year</th><th>Events</th><th>Sunk</th><th>Damaged or destroyed</th><th>Other</th><th>Systems used</th></tr></thead>
+<tbody id="usv-summary-body"><tr><td colspan="6"><div class="state-box">&mdash;</div></td></tr></tbody></table>
+<div style="padding:8px 2px 0;font-family:var(--B2);font-size:0.68rem;color:var(--text3);line-height:1.6;font-weight:300">Counted from the event log below, so the two always agree. Outcome is the damage assessment recorded for each event. &ldquo;Other&rdquo; covers shot down, disrupted, unconfirmed and no damage.</div>
+</div>
   
 
   <!-- OCT 2026 — USV ATTACKS ON CIVILIAN SHIPPING -->
@@ -1222,8 +1247,8 @@ html.js-reveal .reveal.visible{ opacity: 1; transform: none; }
     <button class="btn" onclick="showTabById('sources')" style="font-size:0.6rem;padding:4px 10px">Sources →</button>
   </div>
 <div class="table-wrap">
-    <table>
-      <colgroup><col style="width:9%"><col style="width:15%"><col style="width:11%"><col style="width:16%"><col style="width:12%"><col style="width:10%"><col style="width:19%"><col style="width:8%"></colgroup><thead><tr><th onclick="sortUSV(0)">Date ↕</th><th onclick="sortUSV(1)">Target ↕</th><th>Type</th><th onclick="sortUSV(3)">USV Model ↕</th><th>Location</th><th onclick="sortUSV(5)">Damage ↕</th><th>Notes</th><th>Source</th></tr></thead>
+    <table class="usv-table">
+      <colgroup><col style="width:7%"><col style="width:11%"><col style="width:10%"><col style="width:11%"><col style="width:10%"><col style="width:9%"><col style="width:34%"><col style="width:8%"></colgroup><thead><tr><th onclick="sortUSV(0)">Date ↕</th><th onclick="sortUSV(1)">Target ↕</th><th>Type</th><th onclick="sortUSV(3)">USV Model ↕</th><th>Location</th><th onclick="sortUSV(5)">Damage ↕</th><th>Notes</th><th>Source</th></tr></thead>
       <tbody id="usv-body"><tr><td colspan="8"><div class="state-box"><div class="spinner"></div><br>LOADING…</div></td></tr></tbody>
     </table>
     <div id="usv-nores" class="no-results">// NO RESULTS MATCHING FILTERS //</div>
@@ -2013,6 +2038,7 @@ async function loadAll() {
   const rlInd=document.getElementById('rl-indicator');
   const srcInd=document.getElementById('src-indicator');
   if(usvInd)usvInd.textContent=USV_DATA.length+' events · updated '+today;
+try{buildUSVSummary();}catch(e){console.error('usv summary:',e);}
   if(ugvInd)ugvInd.textContent=UGV_DATA.length+' events · updated '+today;
   if(rlInd)rlInd.textContent='updated '+today;
   if(srcInd)srcInd.textContent='updated '+today;
@@ -2171,6 +2197,37 @@ function addMobileLabels(tbodyId,labels){
       if(labels[i])td.setAttribute('data-label',labels[i]);
     });
   });
+}
+function buildUSVSummary(){
+  const tb=document.getElementById('usv-summary-body'); if(!tb||!USV_DATA||!USV_DATA.length)return;
+  const SUNK=['Sunk'], DD=['Damaged','Destroyed'];
+  const fam=m=>{ if(!m)return null; const s=m.toLowerCase();
+    if(s.indexOf('sub sea baby')>-1)return 'Sub Sea Baby';
+    if(s.indexOf('sea baby')>-1)return 'Sea Baby';
+    if(s.indexOf('magura')>-1)return 'Magura';
+    if(s.indexOf('barakuda')>-1)return 'Barakuda';
+    if(s.indexOf('sargan')>-1)return 'Sargan';
+    return null; };
+  const years={};
+  USV_DATA.forEach(r=>{ const y=isoDate(r.date).slice(0,4); if(!y)return;
+    (years[y]=years[y]||{n:0,sunk:0,dd:0,oth:0,f:{}});
+    const o=years[y]; o.n++;
+    if(SUNK.indexOf(r.damage)>-1)o.sunk++; else if(DD.indexOf(r.damage)>-1)o.dd++; else o.oth++;
+    String(r.model||'').split(/\s*\+\s*|,\s*/).forEach(p=>{const f=fam(p); if(f)o.f[f]=1;});
+  });
+  const T={n:0,sunk:0,dd:0,oth:0,f:{}};
+  const ys=Object.keys(years).sort();
+  let html=ys.map(y=>{ const o=years[y];
+    T.n+=o.n; T.sunk+=o.sunk; T.dd+=o.dd; T.oth+=o.oth; Object.keys(o.f).forEach(k=>T.f[k]=1);
+    const sys=Object.keys(o.f).sort().join(', ')||'Not identified';
+    return '<tr><td data-label="Year"><b>'+y+'</b></td><td data-label="Events">'+o.n+'</td>'+
+      '<td data-label="Sunk">'+(o.sunk||'&mdash;')+'</td><td data-label="Damaged or destroyed">'+(o.dd||'&mdash;')+'</td>'+
+      '<td data-label="Other">'+(o.oth||'&mdash;')+'</td><td data-label="Systems used">'+sys+'</td></tr>'; }).join('');
+  html+='<tr style="border-top:2px solid var(--accent3)"><td data-label="Year"><b>All</b></td>'+
+    '<td data-label="Events"><b>'+T.n+'</b></td><td data-label="Sunk"><b>'+T.sunk+'</b></td>'+
+    '<td data-label="Damaged or destroyed"><b>'+T.dd+'</b></td><td data-label="Other"><b>'+T.oth+'</b></td>'+
+    '<td data-label="Systems used">'+Object.keys(T.f).sort().join(', ')+'</td></tr>';
+  tb.innerHTML=html;
 }
 function renderUSV(){
   const s=document.getElementById('usv-search').value.toLowerCase();
@@ -2662,7 +2719,7 @@ const EMBEDDED_USV=[
   {date:'2026-09-12',target:'Russian USV (Orcan-type)',type:'Unmanned surface vessel',model:'Sargan-3000',loc:'Black Sea',damage:'Sunk',notes:'First naval engagement in history fought entirely between unmanned boats. A Sargan-3000 armed with a Protector 12.7mm remote weapon station, operated by the Navy with HUR, detected and sank an explosive-laden Russian drone boat. The Navy released 81 seconds of footage. Announced 12 September; the Kyiv Independent could not independently verify it.',src:'https://kyivindependent.com/first-ever-battle-ukrainian-naval-drone-destroys-russian-unmanned-boat-in-black-sea-navy-says/',srcl:'Kyiv Independent'},
   {date:'2026-11-22',target:'Merkury',type:'Corvette (Project 20380 Steregushchiy)',model:'Unknown USV (x7, mothership-launched)',loc:'Naval base, Benghazi, Libya',damage:'Sunk',notes:'First Russian warship sunk by naval drone outside the Black Sea, and the furthest-reach USV operation of the war at roughly 2,500 km. Zelensky said seven Ukrainian-made naval drones were used and confirmed the operation on 23 November; the SBU said the craft were transported to the area and launched from a mother ship. The corvette, commissioned in 2023, was alongside for refuelling and resupply under a cooperation agreement with the Benghazi-based Government of National Stability and was due to return to Russia. Satellite imagery shows the hull capsized. Zelensky also claimed a Ka-27 helicopter destroyed. AP reported at least four drones intercepted and two hits. The GNS said the ship was struck by unmanned vehicles and opened a joint investigation with Russia. Peskov said Russia had taken note of the statement.',src:'https://abcnews.com/International/ukrainian-naval-drones-sank-russias-merkury-warship-libya/story?id=138369738',srcl:'ABC News'},
   {date:'2026-11-22',target:'MV Angara',type:'Dry cargo vessel',model:'Unknown USV',loc:'Off Benghazi, Libya',damage:'Damaged',notes:'Struck in the same operation as the Merkury. The SBU said maritime drones hit the vessel at sea and released video of a drone closing on it near Benghazi. Zelensky said Russia used the ship to move weapons and reported the target as hit. Earlier reporting named the vessel Ascalon; Zelensky corrected this to Angara. No damage assessment or casualty figures have been published.',src:'https://www.twz.com/sea/ukraines-campaign-against-russian-naval-assets-far-beyond-the-black-sea-enters-a-new-phase',srcl:'TWZ'},
-  {date:'2026-12-01',target:'Skadovsk and Zaliznyi port facilities',type:'Shore infrastructure (occupied Kherson oblast)',model:'Magura USV + Barakuda USV, with mothership-launched bomber quadcopters',loc:'Skadovsk and Zaliznyi, occupied Kherson oblast',damage:'Damaged',notes:'First combined robot-boat and air raid on the occupied Black Sea coast. Port facilities, logistics infrastructure and fuel and munitions storage were reported hit at both locations. Run by the 40th Separate Marine Brigade&#39;s Barakuda unit with a military intelligence unit, more than 200 km from the likely launch sites. Zaliznyi was hit by bomber quadcopters launched from a USV acting as a carrier; Skadovsk by drone-launched rockets followed by kamikaze boat strikes. Shore fire was light and apparently ineffective. No damage assessment or casualty figures published; footage shows one craft detonating after firing at a shore target, consistent with a one-way strike rather than a loss.',src:'https://www.kyivpost.com/post/91852',srcl:'Kyiv Post'},
+  {date:'2026-12-01',target:'Skadovsk and Zaliznyi port facilities',type:'Shore infrastructure (occupied Kherson oblast)',model:'Magura + Barakuda',loc:'Skadovsk and Zaliznyi, occupied Kherson oblast',damage:'Damaged',notes:'First combined robot-boat and air raid on the occupied Black Sea coast. Port facilities, logistics infrastructure and fuel and munitions storage were reported hit at both locations. Run by the 40th Separate Marine Brigade&#39;s Barakuda unit with a military intelligence unit, more than 200 km from the likely launch sites. Zaliznyi was hit by bomber quadcopters launched from a USV acting as a carrier; Skadovsk by drone-launched rockets followed by kamikaze boat strikes. Shore fire was light and apparently ineffective. No damage assessment or casualty figures published; footage shows one craft detonating after firing at a shore target, consistent with a one-way strike rather than a loss.',src:'https://www.kyivpost.com/post/91852',srcl:'Kyiv Post'},
 ];
 const EMBEDDED_UGV=[
   {date:"2023-04-22",side:"Ukraine",system:"Ratel S",op:"First combat UGV strike on Russian positions",loc:"Donetsk Oblast",outcome:"Destroyed target",notes:"63rd Mechanised Brigade. First self-destructing UGV strike confirmed.",src:"https://jamestown.org/ukraine-becomes-world-leader-in-unmanned-ground-vehicles/",srcl:"Jamestown"},
