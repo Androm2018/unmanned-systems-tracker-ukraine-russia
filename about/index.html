@@ -25,13 +25,13 @@
   --bg3:         #111a13;
   --border:      #253d2a;
   --border2:     #1e3022;
-  --accent:      #3a7d44;
+  --accent:      #478f51;
   --accent2:     #4e9e5a;
   --accent3:     #6bbf78;
   --glowb:       rgba(107,191,120,0.06);
   --text:        #c8d8c0;
   --text2:       #8aaa88;
-  --text3:       #526650;
+  --text3:       #6e876b;
   --mono:        'Share Tech Mono', monospace;
   --head:        'Barlow Condensed', sans-serif;
   --body:        'Barlow', sans-serif;
@@ -64,19 +64,19 @@ header{background:var(--bg2);border-bottom:1px solid var(--border);padding:0 14p
 nav{display:flex;align-items:stretch;flex:1;overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;scrollbar-width:none}
 nav::-webkit-scrollbar{display:none}
 .intro-stats::-webkit-scrollbar{display:none}
-.nav-tab{font-family:var(--head);font-weight:700;font-size:0.5rem;letter-spacing:0.03em;text-transform:uppercase;color:var(--text3);padding:0 5px;border:none;background:none;cursor:pointer;transition:color 0.2s;display:flex;align-items:center;justify-content:center;gap:3px;border-bottom:3px solid transparent;margin-bottom:-1px;white-space:nowrap;flex:1}
+.nav-tab{font-family:var(--head);font-weight:700;font-size:0.75rem;letter-spacing:0.03em;text-transform:uppercase;color:var(--text3);padding:0 5px;border:none;background:none;cursor:pointer;transition:color 0.2s;display:flex;align-items:center;justify-content:center;gap:3px;border-bottom:3px solid transparent;margin-bottom:-1px;white-space:nowrap;flex:1}
 .nav-tab:hover{color:var(--text2)}
 .nav-tab.active{color:var(--accent3);border-bottom-color:var(--accent)}
-.tab-count{font-family:var(--mono);font-size:0.58rem;background:var(--bg3);border:1px solid var(--border);padding:1px 5px;border-radius:2px;color:var(--text3);line-height:1.4}
+.tab-count{font-family:var(--mono);font-size:0.75rem;background:var(--bg3);border:1px solid var(--border);padding:1px 5px;border-radius:2px;color:var(--text3);line-height:1.4}
 .nav-tab.active .tab-count{color:var(--accent3);border-color:var(--accent)}
-.header-right{margin-left:auto;display:flex;align-items:center;gap:6px;padding-left:10px;border-left:1px solid var(--border);font-family:var(--mono);font-size:0.54rem;color:var(--text3);flex-shrink:0}
-.share-btn{display:flex;align-items:center;gap:4px;padding:3px 7px;border:1px solid var(--border);background:none;color:var(--text3);font-family:var(--mono);font-size:0.48rem;letter-spacing:0.06em;cursor:pointer;transition:all 0.15s;text-decoration:none;white-space:nowrap}
+.header-right{margin-left:auto;display:flex;align-items:center;gap:6px;padding-left:10px;border-left:1px solid var(--border);font-family:var(--mono);font-size:0.75rem;color:var(--text3);flex-shrink:0}
+.share-btn{display:flex;align-items:center;gap:4px;padding:3px 7px;border:1px solid var(--border);background:none;color:var(--text3);font-family:var(--mono);font-size:0.75rem;letter-spacing:0.06em;cursor:pointer;transition:all 0.15s;text-decoration:none;white-space:nowrap}
 .share-btn:hover{border-color:var(--accent);color:var(--accent3);background:var(--glowb)}
 .tab-footer-nav{display:flex;gap:8px;flex-wrap:wrap;padding:16px 0 4px;border-top:1px solid var(--border2);margin-top:24px}
-.tab-footer-nav .btn{font-size:0.58rem;padding:5px 12px;opacity:0.8}
+.tab-footer-nav .btn{font-size:0.75rem;padding:5px 12px;opacity:0.8}
 .tab-footer-nav .btn:hover{opacity:1}
 .share-btn svg{width:11px;height:11px;fill:currentColor;flex-shrink:0}
-#back-to-top{position:fixed;bottom:24px;right:24px;background:var(--accent3);color:#080d0a;border:none;font-family:var(--head);font-weight:700;font-size:0.65rem;letter-spacing:0.1em;padding:8px 14px;cursor:pointer;display:none;z-index:999;transition:opacity 0.2s}
+#back-to-top{position:fixed;bottom:24px;right:24px;background:var(--accent3);color:#080d0a;border:none;font-family:var(--head);font-weight:700;font-size:0.75rem;letter-spacing:0.1em;padding:8px 14px;cursor:pointer;display:none;z-index:999;transition:opacity 0.2s}
 #back-to-top:hover{background:#7dd68a}
 .live-dot{width:6px;height:6px;border-radius:50%;background:var(--accent3);animation:pulse 2s ease-in-out infinite;flex-shrink:0}
 @keyframes pulse{0%,100%{opacity:1}50%{opacity:0.3}}
@@ -91,41 +91,41 @@ main{padding:28px 32px;max-width:1600px;margin:0 auto}
 .section-header{display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:22px;padding-bottom:14px;border-bottom:1px solid var(--border2)}
 .section-title{font-family:var(--head);font-weight:900;font-size:1.55rem;letter-spacing:0.08em;text-transform:uppercase;color:#fff;line-height:1}
 .section-title span{color:var(--accent3);font-weight:300}
-.section-sub{font-family:var(--mono);font-size:0.62rem;color:var(--text3);letter-spacing:0.06em;margin-top:5px}
+.section-sub{font-family:var(--mono);font-size:0.75rem;color:var(--text3);letter-spacing:0.06em;margin-top:5px}
 
 /* ── CONTROLS ── */
 .controls{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:16px}
 .ctrl-group{display:flex;align-items:center;gap:7px}
-.ctrl-label{font-family:var(--mono);font-size:0.6rem;color:var(--text3);letter-spacing:0.08em;text-transform:uppercase}
-input[type="text"],select{font-family:var(--mono);font-size:0.7rem;background:var(--bg3);border:1px solid var(--border);color:var(--text);padding:6px 10px;border-radius:2px;outline:none;transition:border-color 0.15s}
+.ctrl-label{font-family:var(--mono);font-size:0.75rem;color:var(--text3);letter-spacing:0.08em;text-transform:uppercase}
+input[type="text"],select{font-family:var(--mono);font-size:0.75rem;background:var(--bg3);border:1px solid var(--border);color:var(--text);padding:6px 10px;border-radius:2px;outline:none;transition:border-color 0.15s}
 input[type="text"]{width:190px}
 input[type="text"]:focus,select:focus{border-color:var(--accent)}
 select option{background:var(--bg3)}
-.btn{font-family:var(--mono);font-size:0.62rem;letter-spacing:0.06em;padding:6px 13px;border-radius:2px;cursor:pointer;border:1px solid var(--border);background:var(--bg3);color:var(--text2);transition:all 0.15s;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+.btn{font-family:var(--mono);font-size:0.75rem;letter-spacing:0.06em;padding:6px 13px;border-radius:2px;cursor:pointer;border:1px solid var(--border);background:var(--bg3);color:var(--text2);transition:all 0.15s;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
 .btn:hover{border-color:var(--accent);color:var(--accent3)}
 .btn-accent{background:var(--accent);border-color:var(--accent2);color:#fff}
 .btn-accent:hover{background:var(--accent2);color:#fff}
-.btn-donate{background:#1a5c38;border-color:#2a8c56;color:#6bbf78;font-size:0.7rem;padding:8px 18px}
+.btn-donate{background:#1a5c38;border-color:#2a8c56;color:#6bbf78;font-size:0.75rem;padding:8px 18px}
 .btn-donate:hover{background:#2a8c56;border-color:#6bbf78;color:#fff}
-.result-count{margin-left:auto;font-family:var(--mono);font-size:0.62rem;color:var(--text3)}
+.result-count{margin-left:auto;font-family:var(--mono);font-size:0.75rem;color:var(--text3)}
 .result-count b{color:var(--accent3)}
 
 /* ── TABLE ── */
 .table-wrap{overflow-x:auto}
 table{width:100%;border-collapse:collapse;font-size:0.77rem}td{overflow:hidden;text-overflow:ellipsis}
-thead th{font-family:var(--head);font-weight:700;font-size:0.62rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--text3);padding:9px 13px;text-align:left;background:var(--bg2);border-bottom:2px solid var(--accent);white-space:nowrap;cursor:pointer;user-select:none}
+thead th{font-family:var(--head);font-weight:700;font-size:0.75rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--text3);padding:9px 13px;text-align:left;background:var(--bg2);border-bottom:2px solid var(--accent);white-space:nowrap;cursor:pointer;user-select:none}
 thead th:hover{color:var(--text2)}
 thead th.sorted{color:var(--accent3)}
 tbody tr{border-bottom:1px solid var(--border2);transition:background 0.1s}
 tbody tr:hover{background:var(--glowb)}
 tbody td{padding:9px 13px;vertical-align:top}
-.cell-date{font-family:var(--mono);font-size:0.65rem;color:var(--text3);white-space:nowrap}
+.cell-date{font-family:var(--mono);font-size:0.75rem;color:var(--text3);white-space:nowrap}
 .cell-target{font-weight:600;color:#e0ead8;font-family:var(--head);font-size:0.88rem;letter-spacing:0.02em}
-.cell-type,.cell-loc,.cell-notes{font-size:0.7rem;color:var(--text2);line-height:1.5}
+.cell-type,.cell-loc,.cell-notes{font-size:0.75rem;color:var(--text2);line-height:1.5}
 .cell-notes{max-width:300px}
 
 /* ── BADGES ── */
-.badge{display:inline-block;padding:2px 8px;border-radius:1px;font-family:var(--mono);font-size:0.6rem;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;white-space:nowrap}
+.badge{display:inline-block;padding:2px 8px;border-radius:1px;font-family:var(--mono);font-size:0.75rem;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;white-space:nowrap}
 .b-sunk    {background:var(--redbg);   color:#e74c3c;border:1px solid var(--redborder)}
 .b-damaged {background:var(--amberbg); color:#f0c040;border:1px solid var(--amberborder)}
 .b-destroyed{background:var(--greenbg);color:#2ecc71;border:1px solid var(--greenborder)}
@@ -134,8 +134,8 @@ tbody td{padding:9px 13px;vertical-align:top}
 .b-unknown {background:var(--bg3);     color:var(--text3);border:1px solid var(--border)}
 .b-ua{background:rgba(58,125,68,0.15);color:var(--accent3);border:1px solid var(--border)}
 .b-ru{background:rgba(192,57,43,0.10);color:#e07070;border:1px solid rgba(192,57,43,0.25)}
-.model-tag{display:inline-block;padding:2px 7px;background:var(--bg3);border:1px solid var(--border);border-radius:1px;font-family:var(--mono);font-size:0.6rem;color:var(--accent3);white-space:nowrap}
-a.src-link{font-family:var(--mono);font-size:0.6rem;color:var(--accent);text-decoration:none;border-bottom:1px solid var(--border);transition:color 0.15s,border-color 0.15s}
+.model-tag{display:inline-block;padding:2px 7px;background:var(--bg3);border:1px solid var(--border);border-radius:1px;font-family:var(--mono);font-size:0.75rem;color:var(--accent3);white-space:nowrap}
+a.src-link{font-family:var(--mono);font-size:0.75rem;color:var(--accent);text-decoration:none;border-bottom:1px solid var(--border);transition:color 0.15s,border-color 0.15s}
 a.src-link:hover{color:var(--accent3);border-color:var(--accent3)}
 
 /* ── STATE BOXES ── */
@@ -148,15 +148,15 @@ a.src-link:hover{color:var(--accent3);border-color:var(--accent3)}
 .kb-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px;margin-bottom:28px}
 .kb-card{background:var(--bg2);border:1px solid var(--border);border-top:3px solid var(--accent);padding:22px;position:relative;overflow:hidden}
 .kb-card::before{content:attr(data-icon);position:absolute;right:14px;top:10px;font-size:2.2rem;opacity:0.055;line-height:1}
-.kb-card-label{font-family:var(--mono);font-size:0.58rem;letter-spacing:0.14em;text-transform:uppercase;color:var(--text3);margin-bottom:7px}
+.kb-card-label{font-family:var(--mono);font-size:0.75rem;letter-spacing:0.14em;text-transform:uppercase;color:var(--text3);margin-bottom:7px}
 .kb-card-value{font-family:var(--head);font-weight:900;font-size:2.5rem;line-height:1;letter-spacing:-0.01em}
 .kb-card-value.red  {color:#e74c3c}
 .kb-card-value.amber{color:#f0c040}
 .kb-card-value.green{color:var(--accent3)}
 .kb-card-value.blue {color:var(--blue)}
-.kb-card-sub{font-family:var(--body);font-size:0.7rem;color:var(--text3);margin-top:5px;line-height:1.4}
-.kb-card-source{font-family:var(--mono);font-size:0.56rem;color:var(--text3);margin-top:10px;padding-top:8px;border-top:1px solid var(--border2)}
-.kb-section-title{font-family:var(--head);font-weight:700;font-size:0.72rem;letter-spacing:0.18em;text-transform:uppercase;color:var(--text3);margin:26px 0 13px;display:flex;align-items:center;gap:12px}
+.kb-card-sub{font-family:var(--body);font-size:0.75rem;color:var(--text3);margin-top:5px;line-height:1.4}
+.kb-card-source{font-family:var(--mono);font-size:0.75rem;color:var(--text3);margin-top:10px;padding-top:8px;border-top:1px solid var(--border2)}
+.kb-section-title{font-family:var(--head);font-weight:700;font-size:0.75rem;letter-spacing:0.18em;text-transform:uppercase;color:var(--text3);margin:26px 0 13px;display:flex;align-items:center;gap:12px}
 .kb-section-title::after{content:'';flex:1;height:1px;background:var(--border2)}
 .stat-rows{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:26px}
 .stat-row{background:var(--bg2);border:1px solid var(--border2);display:flex;align-items:center;padding:12px 16px;gap:14px}
@@ -165,7 +165,7 @@ a.src-link:hover{color:var(--accent3);border-color:var(--accent3)}
 .stat-row-val.r{color:#e74c3c}
 .stat-row-val.a{color:#f0c040}
 .stat-row-val.g{color:var(--accent3)}
-.disclaimer{background:var(--bg2);border:1px solid var(--border);border-left:3px solid var(--amber);padding:13px 16px;font-family:var(--mono);font-size:0.62rem;color:var(--text3);line-height:1.7;margin-bottom:24px}
+.disclaimer{background:var(--bg2);border:1px solid var(--border);border-left:3px solid var(--amber);padding:13px 16px;font-family:var(--mono);font-size:0.75rem;color:var(--text3);line-height:1.7;margin-bottom:24px}
 .disclaimer b{color:var(--amber)}
 
 /* ── INTRO ── */
@@ -173,7 +173,7 @@ a.src-link:hover{color:var(--accent3);border-color:var(--accent3)}
 @media(max-width:1200px){.intro-hero{grid-template-columns:1fr 360px}}@media(max-width:900px){.intro-hero{grid-template-columns:1fr}}
 @media(max-width:800px){.intro-hero{grid-template-columns:1fr}}
 
-.intro-kicker{font-family:var(--mono);font-size:0.6rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--accent3);margin-bottom:14px}
+.intro-kicker{font-family:var(--mono);font-size:0.75rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--accent3);margin-bottom:14px}
 .intro-headline{font-family:var(--head);font-weight:900;font-size:2.2rem;letter-spacing:0.04em;text-transform:uppercase;color:#fff;line-height:0.95;margin-bottom:12px}
 .intro-headline em{color:var(--accent3);font-style:normal;font-weight:300}
 .intro-lead{font-family:var(--body);font-size:0.82rem;color:var(--text2);line-height:1.6;max-width:680px;margin-bottom:0}
@@ -181,7 +181,7 @@ a.src-link:hover{color:var(--accent3);border-color:var(--accent3)}
 .intro-stat{flex:0 0 calc(100%/7);min-width:140px;padding:14px 10px;border-right:1px solid var(--border);box-sizing:border-box;cursor:pointer;transition:background 0.15s,transform 0.1s}
 .intro-stat:hover{background:var(--glowb)}
 .intro-stat:active{transform:scale(0.98)}
-.intro-stat .intro-stat-hint{font-family:var(--mono);font-size:0.48rem;color:var(--border2);letter-spacing:0.08em;margin-top:3px;transition:color 0.15s;opacity:0}
+.intro-stat .intro-stat-hint{font-family:var(--mono);font-size:0.75rem;color:var(--border2);letter-spacing:0.08em;margin-top:3px;transition:color 0.15s;opacity:0}
 .intro-stat:hover .intro-stat-hint{opacity:1;color:var(--accent3)}
 .intro-stat:last-child{border-right:none}
 .intro-stat-val{font-family:var(--head);font-weight:900;font-size:1.5rem;line-height:1}
@@ -189,7 +189,7 @@ a.src-link:hover{color:var(--accent3);border-color:var(--accent3)}
 .intro-stat-val.r{color:#e74c3c}
 .intro-stat-val.a{color:#f0c040}
 .intro-stat-val.b{color:var(--blue)}
-.intro-stat-label{font-family:var(--mono);font-size:0.56rem;color:var(--text3);letter-spacing:0.1em;text-transform:uppercase;margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.intro-stat-label{font-family:var(--mono);font-size:0.75rem;color:var(--text3);letter-spacing:0.1em;text-transform:uppercase;margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 
 /* ── INTRO PAGE CARDS ── */
 .intro-pages{display:grid;grid-template-columns:repeat(7,1fr);gap:1px;background:var(--border);border:1px solid var(--border);margin-bottom:32px;overflow:hidden}
@@ -198,15 +198,15 @@ a.src-link:hover{color:var(--accent3);border-color:var(--accent3)}
 .intro-page-card.full-width{grid-column:1/-1}
 .ipc-header{display:flex;align-items:center;gap:8px;margin-bottom:6px}
 .ipc-icon{font-size:1.1rem;flex-shrink:0}
-.ipc-title{font-family:var(--head);font-weight:700;font-size:0.72rem;letter-spacing:0.08em;text-transform:uppercase;color:#fff}
-.ipc-count{font-family:var(--mono);font-size:0.58rem;color:var(--accent3);margin-left:auto;border:1px solid var(--border);padding:2px 7px;white-space:nowrap}
-.ipc-desc{font-family:var(--body);font-size:0.68rem;color:var(--text2);line-height:1.55;margin:0}
+.ipc-title{font-family:var(--head);font-weight:700;font-size:0.75rem;letter-spacing:0.08em;text-transform:uppercase;color:#fff}
+.ipc-count{font-family:var(--mono);font-size:0.75rem;color:var(--accent3);margin-left:auto;border:1px solid var(--border);padding:2px 7px;white-space:nowrap}
+.ipc-desc{font-family:var(--body);font-size:0.75rem;color:var(--text2);line-height:1.55;margin:0}
 .ipc-columns{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
-.ipc-col-label{font-family:var(--mono);font-size:0.58rem;color:var(--text3);letter-spacing:0.08em;text-transform:uppercase;margin-bottom:4px}
-.ipc-col-text{font-family:var(--body);font-size:0.72rem;color:var(--text2);line-height:1.55}
-.ipc-nav-hint{font-family:var(--mono);font-size:0.56rem;color:var(--accent);letter-spacing:0.06em;margin-top:10px}
+.ipc-col-label{font-family:var(--mono);font-size:0.75rem;color:var(--text3);letter-spacing:0.08em;text-transform:uppercase;margin-bottom:4px}
+.ipc-col-text{font-family:var(--body);font-size:0.75rem;color:var(--text2);line-height:1.55}
+.ipc-nav-hint{font-family:var(--mono);font-size:0.75rem;color:var(--accent);letter-spacing:0.06em;margin-top:10px}
 .ipc-nav-hint:hover{color:var(--accent3)}.intro-page-card.full-width{grid-column:span 1}
-.ipc-tag{display:inline-block;font-family:var(--mono);font-size:0.56rem;padding:1px 6px;border-radius:1px;margin-right:4px;margin-bottom:3px;border:1px solid var(--border);color:var(--text3);background:var(--bg3)}
+.ipc-tag{display:inline-block;font-family:var(--mono);font-size:0.75rem;padding:1px 6px;border-radius:1px;margin-right:4px;margin-bottom:3px;border:1px solid var(--border);color:var(--text3);background:var(--bg3)}
 
 /* ── METHODOLOGY / SOURCES ── */
 .intro-methodology{background:var(--bg2);border:1px solid var(--border);padding:26px 28px;margin-bottom:28px}
@@ -215,14 +215,14 @@ a.src-link:hover{color:var(--accent3);border-color:var(--accent3)}
 .intro-methodology p:last-of-type{margin-bottom:0}
 .intro-methodology b{color:var(--text2)}
 .source-chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:14px}
-.source-chip{font-family:var(--mono);font-size:0.57rem;background:var(--bg3);border:1px solid var(--border);padding:3px 8px;border-radius:1px;color:var(--text3);letter-spacing:0.04em}
-.intro-footer{font-family:var(--mono);font-size:0.58rem;color:var(--text3);line-height:1.8;padding-top:18px;border-top:1px solid var(--border2)}
+.source-chip{font-family:var(--mono);font-size:0.75rem;background:var(--bg3);border:1px solid var(--border);padding:3px 8px;border-radius:1px;color:var(--text3);letter-spacing:0.04em}
+.intro-footer{font-family:var(--mono);font-size:0.75rem;color:var(--text3);line-height:1.8;padding-top:18px;border-top:1px solid var(--border2)}
 
 /* ── EMPTY STATE ── */
 .empty-state{text-align:center;padding:70px 32px;border:1px dashed var(--border);margin-top:8px}
 .empty-icon{font-size:2.8rem;margin-bottom:14px;opacity:0.35}
 .empty-title{font-family:var(--head);font-weight:700;font-size:1.05rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--text3);margin-bottom:8px}
-.empty-desc{font-family:var(--mono);font-size:0.63rem;color:var(--text3);line-height:1.85;max-width:500px;margin:0 auto}
+.empty-desc{font-family:var(--mono);font-size:0.75rem;color:var(--text3);line-height:1.85;max-width:500px;margin:0 auto}
 
 /* ── OSINT SOURCES PAGE ── */
 .sources-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:32px}
@@ -231,28 +231,28 @@ a.src-link:hover{color:var(--accent3);border-color:var(--accent3)}
 .source-card-header{display:flex;align-items:flex-start;gap:12px;margin-bottom:10px}
 .source-card-icon{font-size:1.5rem;flex-shrink:0;line-height:1}
 .source-card-name{font-family:var(--head);font-weight:700;font-size:1rem;letter-spacing:0.06em;text-transform:uppercase;color:#fff;line-height:1}
-.source-card-type{font-family:var(--mono);font-size:0.56rem;color:var(--text3);letter-spacing:0.08em;margin-top:3px;text-transform:uppercase}
+.source-card-type{font-family:var(--mono);font-size:0.75rem;color:var(--text3);letter-spacing:0.08em;margin-top:3px;text-transform:uppercase}
 .source-card-desc{font-family:var(--body);font-size:0.76rem;color:var(--text2);line-height:1.65;margin-bottom:12px}
-.source-card-link{font-family:var(--mono);font-size:0.6rem;color:var(--accent);text-decoration:none;border-bottom:1px solid var(--border);transition:all 0.15s;display:inline-block}
+.source-card-link{font-family:var(--mono);font-size:0.75rem;color:var(--accent);text-decoration:none;border-bottom:1px solid var(--border);transition:all 0.15s;display:inline-block}
 .source-card-link:hover{color:var(--accent3);border-color:var(--accent3)}
 .donate-block{background:linear-gradient(135deg,#0a1f12 0%,#0f2d18 50%,#0a1f12 100%);border:1px solid #2a6b3a;border-left:4px solid var(--accent3);padding:32px;margin-bottom:32px;position:relative;overflow:hidden}
 .donate-block::before{content:'🇺🇦';position:absolute;right:24px;top:50%;transform:translateY(-50%);font-size:5rem;opacity:0.07}
 .donate-title{font-family:var(--head);font-weight:900;font-size:1.4rem;letter-spacing:0.08em;text-transform:uppercase;color:#fff;margin-bottom:6px}
-.donate-sub{font-family:var(--mono);font-size:0.6rem;color:var(--accent3);letter-spacing:0.1em;text-transform:uppercase;margin-bottom:14px}
+.donate-sub{font-family:var(--mono);font-size:0.75rem;color:var(--accent3);letter-spacing:0.1em;text-transform:uppercase;margin-bottom:14px}
 .donate-desc{font-family:var(--body);font-size:0.82rem;color:var(--text2);line-height:1.7;max-width:620px;margin-bottom:20px}
 .donate-btn{display:inline-flex;align-items:center;gap:8px;background:var(--accent3);color:#080d0a;font-family:var(--head);font-weight:700;font-size:0.9rem;letter-spacing:0.1em;text-transform:uppercase;padding:12px 24px;text-decoration:none;transition:all 0.18s;border:none;cursor:pointer}
 .donate-btn:hover{background:#fff;color:#080d0a}
-.donate-note{font-family:var(--mono);font-size:0.58rem;color:var(--text3);margin-top:10px;line-height:1.6}
+.donate-note{font-family:var(--mono);font-size:0.75rem;color:var(--text3);margin-top:10px;line-height:1.6}
 
 /* ── AIR DEFENCE TAB ── */
 .ad-stat-strip{display:grid;grid-template-columns:repeat(6,1fr);gap:1px;background:var(--border);border:1px solid var(--border);margin-bottom:20px}
 .ad-stat-cell{background:var(--bg2);padding:14px 16px;display:flex;flex-direction:column;gap:4px}
 .ad-stat-val{font-family:var(--head);font-weight:900;font-size:1.5rem;line-height:1;color:#fff}
-.ad-stat-lbl{font-family:var(--mono);font-size:0.54rem;color:var(--text3);letter-spacing:0.1em;text-transform:uppercase}
+.ad-stat-lbl{font-family:var(--mono);font-size:0.75rem;color:var(--text3);letter-spacing:0.1em;text-transform:uppercase}
 .ad-weapon-grid{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--border);border:1px solid var(--border);margin-bottom:20px}
 .ad-weapon-col{background:var(--bg2)}
 .ad-weapon-header{display:flex;padding:7px 14px;border-bottom:1px solid var(--border);background:var(--bg3)}
-.ad-weapon-header span{font-family:var(--mono);font-size:0.57rem;color:var(--text3);letter-spacing:0.1em;text-transform:uppercase}
+.ad-weapon-header span{font-family:var(--mono);font-size:0.75rem;color:var(--text3);letter-spacing:0.1em;text-transform:uppercase}
 .ad-weapon-row{display:flex;align-items:center;padding:8px 14px;border-bottom:1px solid var(--border2);gap:10px}
 .ad-weapon-row:last-child{border-bottom:none}
 .ad-weapon-row:hover{background:var(--glowb)}
@@ -260,7 +260,7 @@ a.src-link:hover{color:var(--accent3);border-color:var(--accent3)}
 .ad-weapon-num{font-family:var(--head);font-weight:700;font-size:0.88rem;flex-shrink:0;width:70px;text-align:right}
 .ad-weapon-bar{height:4px;background:var(--border2);border-radius:2px;margin-top:3px;overflow:hidden}
 .ad-weapon-bar-fill{height:100%;border-radius:2px;transition:width 0.6s ease}
-.ad-rate-badge{font-family:var(--mono);font-size:0.6rem;padding:2px 7px;border-radius:2px;flex-shrink:0}
+.ad-rate-badge{font-family:var(--mono);font-size:0.75rem;padding:2px 7px;border-radius:2px;flex-shrink:0}
 .ad-rate-good{background:rgba(107,191,120,0.15);color:var(--accent3);border:1px solid var(--accent)}
 .ad-rate-mid{background:rgba(240,192,64,0.15);color:#f0c040;border:1px solid #f0c040}
 .ad-rate-bad{background:rgba(231,76,60,0.15);color:#e74c3c;border:1px solid #e74c3c}
@@ -268,19 +268,19 @@ a.src-link:hover{color:var(--accent3);border-color:var(--accent3)}
   .intro-stat{padding:10px 6px!important}.ad-stat-strip{grid-template-columns:repeat(3,1fr)}.ad-weapon-grid{grid-template-columns:1fr}}
 /* ── AD UNITS ── */
 .ad-unit{margin:24px 0;text-align:center;opacity:0.85}
-.ad-unit-label{font-family:var(--mono);font-size:0.5rem;color:var(--text3);letter-spacing:0.1em;text-transform:uppercase;margin-bottom:4px}
+.ad-unit-label{font-family:var(--mono);font-size:0.75rem;color:var(--text3);letter-spacing:0.1em;text-transform:uppercase;margin-bottom:4px}
 
 /* ── UAV KILLBOARD ── */
 .uav-stat-cell{background:var(--bg2);padding:14px 16px;display:flex;flex-direction:column;gap:4px}
 .uav-stat-val{font-family:var(--head);font-weight:900;font-size:1.6rem;line-height:1;color:#fff}
-.uav-stat-lbl{font-family:var(--mono);font-size:0.56rem;color:var(--text3);letter-spacing:0.1em;text-transform:uppercase}
+.uav-stat-lbl{font-family:var(--mono);font-size:0.75rem;color:var(--text3);letter-spacing:0.1em;text-transform:uppercase}
 .uav-cat-row{display:flex;align-items:center;padding:8px 14px;border-bottom:1px solid var(--border2);gap:10px;transition:background 0.1s}
 .uav-cat-row:last-child{border-bottom:none}
 .uav-cat-row:hover{background:var(--glowb)}
 .uav-cat-row.highlighted{background:rgba(107,191,120,0.07)}
 .uav-cat-name{font-family:var(--body);font-size:0.76rem;color:var(--text2);flex:1;min-width:0}
 .uav-cat-header{display:flex;padding:6px 14px;border-bottom:1px solid var(--border);background:var(--bg2)}
-.uav-cat-header span{font-family:var(--mono);font-size:0.58rem;color:var(--text3);letter-spacing:0.1em;text-transform:uppercase}
+.uav-cat-header span{font-family:var(--mono);font-size:0.75rem;color:var(--text3);letter-spacing:0.1em;text-transform:uppercase}
 .uav-cat-header .uav-num-col{width:70px;text-align:right}
 .uav-num-col{width:70px;text-align:right;font-family:var(--head);font-weight:700;font-size:0.9rem;flex-shrink:0}
 .uav-num-damaged{color:var(--amber)}
@@ -323,7 +323,7 @@ a.src-link:hover{color:var(--accent3);border-color:var(--accent3)}
   .nav-tab{flex:0 0 auto!important;min-width:fit-content!important}
   nav::-webkit-scrollbar{display:none}
 .intro-stats::-webkit-scrollbar{display:none}
-  .nav-tab{padding:0 10px;font-size:0.6rem;letter-spacing:0.04em;flex:0 0 auto;min-width:fit-content}
+  .nav-tab{padding:0 10px;font-size:0.75rem;letter-spacing:0.04em;flex:0 0 auto;min-width:fit-content}
   /* Main layout */
   main{padding:14px 12px}
   /* Intro */
@@ -341,8 +341,8 @@ a.src-link:hover{color:var(--accent3);border-color:var(--accent3)}
   .section-header{flex-direction:column;align-items:flex-start;gap:10px}
   /* Tables: horizontal scroll with touch */
   .table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:0 -12px;padding:0 12px}
-  table{table-layout:auto;min-width:560px;font-size:0.7rem}
-  thead th{padding:7px 10px;font-size:0.58rem}
+  table{table-layout:auto;min-width:560px;font-size:0.75rem}
+  thead th{padding:7px 10px;font-size:0.75rem}
   tbody td{padding:7px 10px}
   /* Kill board cards */
   .kb-grid{grid-template-columns:1fr}
@@ -361,13 +361,13 @@ a.src-link:hover{color:var(--accent3);border-color:var(--accent3)}
   .intro-page-card{padding:16px}
   .ipc-title{font-size:0.85rem}
   /* Disclaimer */
-  .disclaimer{font-size:0.58rem}
+  .disclaimer{font-size:0.75rem}
 }
 
 /* ── VERY SMALL (iPhone SE etc.) ── */
 @media(max-width:375px){
-  .logo-text h1{font-size:0.68rem}
-  .nav-tab{font-size:0.55rem;padding:0 8px}
+  .logo-text h1{font-size:0.75rem}
+  .nav-tab{font-size:0.75rem;padding:0 8px}
   .intro-headline{font-size:1.35rem}
   #uav-stat-strip{grid-template-columns:1fr 1fr}
 }
@@ -378,7 +378,7 @@ body{background:var(--bg);color:var(--text);min-height:100vh}
 .page-header{background:var(--bg2);border-bottom:1px solid var(--border);padding:0 28px;display:flex;align-items:center;min-height:54px;gap:16px;position:sticky;top:0;z-index:200}
 .page-header-logo{font-family:var(--head);font-weight:900;font-size:0.9rem;letter-spacing:0.14em;text-transform:uppercase;color:#fff;text-decoration:none}
 .page-header-logo span{color:var(--accent3);font-weight:300}
-.page-header-back{margin-left:auto;font-family:var(--mono);font-size:0.58rem;color:var(--accent3);text-decoration:none;border:1px solid var(--border);padding:4px 10px;transition:border-color 0.2s}
+.page-header-back{margin-left:auto;font-family:var(--mono);font-size:0.75rem;color:var(--accent3);text-decoration:none;border:1px solid var(--border);padding:4px 10px;transition:border-color 0.2s}
 .page-header-back:hover{border-color:var(--accent3);color:#fff}
 .page-hero{padding:28px 32px 20px;border-bottom:1px solid var(--border2);margin-bottom:28px}
 .page-hero h1{font-family:var(--head);font-weight:900;font-size:2.2rem;letter-spacing:0.06em;text-transform:uppercase;color:#fff;line-height:1;margin-bottom:8px}
@@ -386,13 +386,20 @@ body{background:var(--bg);color:var(--text);min-height:100vh}
 .page-hero p{font-family:var(--body);font-size:0.85rem;color:var(--text2);line-height:1.7;max-width:720px}
 .page-content{padding:0 32px 48px}
 .data-section{margin-bottom:32px}
-.data-section-title{font-family:var(--mono);font-size:0.56rem;color:var(--text3);letter-spacing:0.14em;text-transform:uppercase;margin-bottom:14px;padding-bottom:8px;border-bottom:1px solid var(--border2)}
+.data-section-title{font-family:var(--mono);font-size:0.75rem;color:var(--text3);letter-spacing:0.14em;text-transform:uppercase;margin-bottom:14px;padding-bottom:8px;border-bottom:1px solid var(--border2)}
 .insight-block{background:var(--bg2);border:1px solid var(--border);border-left:3px solid var(--accent3);padding:16px 20px;margin-bottom:14px}
-.insight-label{font-family:var(--mono);font-size:0.52rem;color:var(--accent3);letter-spacing:0.1em;text-transform:uppercase;margin-bottom:6px}
+.insight-label{font-family:var(--mono);font-size:0.75rem;color:var(--accent3);letter-spacing:0.1em;text-transform:uppercase;margin-bottom:6px}
 .insight-text{font-family:var(--body);font-size:0.78rem;color:var(--text2);line-height:1.7}
-.page-footer{background:var(--bg2);border-top:1px solid var(--border);padding:16px 32px;font-family:var(--mono);font-size:0.5rem;color:var(--text3);display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+.page-footer{background:var(--bg2);border-top:1px solid var(--border);padding:16px 32px;font-family:var(--mono);font-size:0.75rem;color:var(--text3);display:flex;gap:16px;flex-wrap:wrap;align-items:center}
 .page-footer a{color:var(--accent3);text-decoration:none}
 @media(max-width:600px){.page-hero,.page-content{padding-left:16px;padding-right:16px}.page-header{padding:0 14px}.page-footer{padding:12px 16px}}
+
+/* Keyboard focus. The browser default resolves to a near-black ring on a
+   near-black ground, so it was invisible site-wide. --accent3 measures
+   8.72:1 against --bg. :focus-visible keeps it off mouse interaction. */
+:focus-visible{outline:2px solid var(--accent3);outline-offset:2px;border-radius:1px}
+a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible,
+th[onclick]:focus-visible,[role="button"]:focus-visible{outline:2px solid var(--accent3);outline-offset:2px}
 </style>
 </head>
 <body>
@@ -403,7 +410,7 @@ body{background:var(--bg);color:var(--text);min-height:100vh}
 <!-- ══ HERO ══════════════════════════════════════════════════════════ -->
 <div style="padding:52px 40px 44px;border-bottom:1px solid var(--border);position:relative;overflow:hidden">
   <div style="position:absolute;inset:0;background-image:linear-gradient(var(--border2) 1px,transparent 1px),linear-gradient(90deg,var(--border2) 1px,transparent 1px);background-size:60px 60px;opacity:0.25;pointer-events:none"></div>
-  <div style="font-family:var(--mono);font-size:0.46rem;color:var(--accent3);letter-spacing:0.24em;text-transform:uppercase;margin-bottom:16px;position:relative;z-index:1">About the Tracker</div>
+  <div style="font-family:var(--mono);font-size:0.75rem;color:var(--accent3);letter-spacing:0.24em;text-transform:uppercase;margin-bottom:16px;position:relative;z-index:1">About the Tracker</div>
   <h1 style="font-family:var(--head);font-weight:900;font-size:clamp(2.2rem,5vw,4rem);line-height:0.92;letter-spacing:-0.02em;text-transform:uppercase;color:#fff;margin-bottom:20px;position:relative;z-index:1;max-width:18ch">Ukraine War <span style="color:var(--accent3)">Unmanned Systems</span> Tracker</h1>
   <p style="font-family:var(--body);font-size:0.92rem;color:var(--text2);line-height:1.72;max-width:64ch;position:relative;z-index:1;font-weight:300">An independent open-source research project tracking drone warfare, naval drone operations, ground robot deployments, and Russian losses in Ukraine. The data presented here is <strong style="color:var(--text)">compiled and curated</strong> from publicly available sources — not independently generated. The analytical work on top of it is original.</p>
 </div>
@@ -412,13 +419,13 @@ body{background:var(--bg);color:var(--text);min-height:100vh}
 <div style="display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--border);margin:32px 40px 0">
 
   <div style="background:var(--bg2);padding:28px 28px">
-    <div style="font-family:var(--mono);font-size:0.42rem;color:var(--accent3);letter-spacing:0.18em;text-transform:uppercase;margin-bottom:12px">What this is</div>
+    <div style="font-family:var(--mono);font-size:0.75rem;color:var(--accent3);letter-spacing:0.18em;text-transform:uppercase;margin-bottom:12px">What this is</div>
     <p style="font-family:var(--body);font-size:0.82rem;color:var(--text2);line-height:1.72;margin-bottom:14px">The tracker is a structured database of open-source intelligence on unmanned systems in the Russia-Ukraine war, maintained alongside doctoral research at King's College London. Its value lies in the curation, structuring, and analysis of data that exists across hundreds of disparate public sources — not in any claim to original data collection.</p>
     <p style="font-family:var(--body);font-size:0.82rem;color:var(--text2);line-height:1.72">All primary data comes from Ukrainian government bodies, open-source researchers, verified video evidence, and credible media reporting. Every entry carries source citations. Where sources conflict, the more conservative assessment is applied.</p>
   </div>
 
   <div style="background:var(--bg2);padding:28px 28px">
-    <div style="font-family:var(--mono);font-size:0.42rem;color:var(--accent3);letter-spacing:0.18em;text-transform:uppercase;margin-bottom:12px">What this isn't</div>
+    <div style="font-family:var(--mono);font-size:0.75rem;color:var(--accent3);letter-spacing:0.18em;text-transform:uppercase;margin-bottom:12px">What this isn't</div>
     <p style="font-family:var(--body);font-size:0.82rem;color:var(--text2);line-height:1.72;margin-bottom:14px">This tracker does not conduct original fieldwork, interview combatants, or have access to classified or government-restricted information. It is not affiliated with any military, government, or intelligence organisation. It does not claim to be comprehensive — particularly for recent events where open-source coverage is still developing.</p>
     <p style="font-family:var(--body);font-size:0.82rem;color:var(--text2);line-height:1.72">The original analyses in the Analyses and Deep Strike Research tabs are working findings — data-driven but not peer-reviewed. They should be treated as research-in-progress, not authoritative conclusions.</p>
   </div>
@@ -427,31 +434,31 @@ body{background:var(--bg);color:var(--text);min-height:100vh}
 
 <!-- ══ ABOUT THE AUTHOR ════════════════════════════════════════════════ -->
 <div style="margin:1px 40px 0;background:var(--bg2);border:1px solid var(--border);border-top:none;padding:28px 28px">
-  <div style="font-family:var(--mono);font-size:0.42rem;color:var(--accent3);letter-spacing:0.18em;text-transform:uppercase;margin-bottom:16px">About the author</div>
+  <div style="font-family:var(--mono);font-size:0.75rem;color:var(--accent3);letter-spacing:0.18em;text-transform:uppercase;margin-bottom:16px">About the author</div>
   <div style="display:grid;grid-template-columns:1fr auto;gap:32px;align-items:start">
     <div>
       <div style="font-family:var(--head);font-weight:900;font-size:1.4rem;text-transform:uppercase;color:#fff;letter-spacing:0.04em;margin-bottom:6px">Andro Mathewson</div>
-      <div style="font-family:var(--mono);font-size:0.46rem;color:var(--accent3);letter-spacing:0.1em;margin-bottom:16px">PhD Candidate in War Studies · King's College London</div>
+      <div style="font-family:var(--mono);font-size:0.75rem;color:var(--accent3);letter-spacing:0.1em;margin-bottom:16px">PhD Candidate in War Studies · King's College London</div>
       <p style="font-family:var(--body);font-size:0.82rem;color:var(--text2);line-height:1.72;margin-bottom:14px">Doctoral researcher specialising in the strategic impact of emerging military technologies, with a focus on unmanned systems in the Russia-Ukraine conflict. Dissertation: <em>The Strategic Impact of Emerging Military Technologies</em>, examining how FPV drones, unmanned surface vessels, and unmanned ground vehicles have influenced strategic outcomes.</p>
       <p style="font-family:var(--body);font-size:0.82rem;color:var(--text2);line-height:1.72;margin-bottom:20px">This tracker began as a research tool for the dissertation and has since developed into a public-facing database. The analytical framework behind the original analyses — a two-variable matrix of technological effectiveness and perceived threat — is drawn directly from the doctoral research.</p>
       <div style="display:flex;flex-wrap:wrap;gap:6px">
-        <span style="font-family:var(--mono);font-size:0.38rem;color:var(--text3);border:1px solid var(--border);padding:3px 8px">2024 Bellingcat Tech Fellow</span>
-        <span style="font-family:var(--mono);font-size:0.38rem;color:var(--text3);border:1px solid var(--border);padding:3px 8px">Junior Associate Fellow · NATO Defense College</span>
-        <span style="font-family:var(--mono);font-size:0.38rem;color:var(--text3);border:1px solid var(--border);padding:3px 8px">Centre for Information Resilience</span>
-        <span style="font-family:var(--mono);font-size:0.38rem;color:var(--text3);border:1px solid var(--border);padding:3px 8px">Scottish International Education Trust</span>
+        <span style="font-family:var(--mono);font-size:0.75rem;color:var(--text3);border:1px solid var(--border);padding:3px 8px">2024 Bellingcat Tech Fellow</span>
+        <span style="font-family:var(--mono);font-size:0.75rem;color:var(--text3);border:1px solid var(--border);padding:3px 8px">Junior Associate Fellow · NATO Defense College</span>
+        <span style="font-family:var(--mono);font-size:0.75rem;color:var(--text3);border:1px solid var(--border);padding:3px 8px">Centre for Information Resilience</span>
+        <span style="font-family:var(--mono);font-size:0.75rem;color:var(--text3);border:1px solid var(--border);padding:3px 8px">Scottish International Education Trust</span>
       </div>
     </div>
     <div style="flex-shrink:0;min-width:180px">
-      <div style="font-family:var(--mono);font-size:0.38rem;color:var(--text3);letter-spacing:0.1em;text-transform:uppercase;margin-bottom:10px">Published in</div>
+      <div style="font-family:var(--mono);font-size:0.75rem;color:var(--text3);letter-spacing:0.1em;text-transform:uppercase;margin-bottom:10px">Published in</div>
       <div style="display:flex;flex-direction:column;gap:5px">
-        <span style="font-family:var(--mono);font-size:0.42rem;color:var(--text2)">Bellingcat</span>
-        <span style="font-family:var(--mono);font-size:0.42rem;color:var(--text2)">Military Times</span>
-        <span style="font-family:var(--mono);font-size:0.42rem;color:var(--text2)">Modern War Institute · West Point</span>
-        <span style="font-family:var(--mono);font-size:0.42rem;color:var(--text2)">Bulletin of the Atomic Scientists</span>
-        <span style="font-family:var(--mono);font-size:0.42rem;color:var(--text2)">The National Interest</span>
-        <span style="font-family:var(--mono);font-size:0.42rem;color:var(--text2)">Wavell Room</span>
-        <span style="font-family:var(--mono);font-size:0.42rem;color:var(--text2)">Internationale Politik</span>
-        <span style="font-family:var(--mono);font-size:0.42rem;color:var(--text2)">The Arctic Institute</span>
+        <span style="font-family:var(--mono);font-size:0.75rem;color:var(--text2)">Bellingcat</span>
+        <span style="font-family:var(--mono);font-size:0.75rem;color:var(--text2)">Military Times</span>
+        <span style="font-family:var(--mono);font-size:0.75rem;color:var(--text2)">Modern War Institute · West Point</span>
+        <span style="font-family:var(--mono);font-size:0.75rem;color:var(--text2)">Bulletin of the Atomic Scientists</span>
+        <span style="font-family:var(--mono);font-size:0.75rem;color:var(--text2)">The National Interest</span>
+        <span style="font-family:var(--mono);font-size:0.75rem;color:var(--text2)">Wavell Room</span>
+        <span style="font-family:var(--mono);font-size:0.75rem;color:var(--text2)">Internationale Politik</span>
+        <span style="font-family:var(--mono);font-size:0.75rem;color:var(--text2)">The Arctic Institute</span>
       </div>
     </div>
   </div>
@@ -459,7 +466,7 @@ body{background:var(--bg);color:var(--text);min-height:100vh}
 
 <!-- ══ DATA SOURCES ════════════════════════════════════════════════════ -->
 <div style="margin:32px 40px 0;display:flex;align-items:center;gap:16px">
-  <span style="font-family:var(--mono);font-size:0.42rem;color:var(--text3);letter-spacing:0.2em;text-transform:uppercase;white-space:nowrap">Data sources &amp; attribution</span>
+  <span style="font-family:var(--mono);font-size:0.75rem;color:var(--text3);letter-spacing:0.2em;text-transform:uppercase;white-space:nowrap">Data sources &amp; attribution</span>
   <div style="flex:1;height:1px;background:var(--border)"></div>
 </div>
 
@@ -469,62 +476,62 @@ body{background:var(--bg);color:var(--text);min-height:100vh}
   </div>
   <div style="display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--border)">
     <div style="background:var(--bg);padding:16px 20px">
-      <div style="font-family:var(--mono);font-size:0.38rem;color:var(--accent3);letter-spacing:0.1em;text-transform:uppercase;margin-bottom:8px">UAV Kill Board</div>
+      <div style="font-family:var(--mono);font-size:0.75rem;color:var(--accent3);letter-spacing:0.1em;text-transform:uppercase;margin-bottom:8px">UAV Kill Board</div>
       <div style="font-family:var(--body);font-size:0.78rem;color:var(--text2);line-height:1.6;margin-bottom:4px"><strong style="color:var(--text)">USF Pidrakhuyka</strong> — Unmanned Systems Forces of Ukraine verified kill data</div>
-      <div style="font-family:var(--mono);font-size:0.38rem;color:var(--text3)">Strike flights, personnel hit, vehicle and equipment destruction · Updated manually each quarter</div>
+      <div style="font-family:var(--mono);font-size:0.75rem;color:var(--text3)">Strike flights, personnel hit, vehicle and equipment destruction · Updated manually each quarter</div>
     </div>
     <div style="background:var(--bg);padding:16px 20px">
-      <div style="font-family:var(--mono);font-size:0.38rem;color:var(--accent3);letter-spacing:0.1em;text-transform:uppercase;margin-bottom:8px">Air Defence</div>
+      <div style="font-family:var(--mono);font-size:0.75rem;color:var(--accent3);letter-spacing:0.1em;text-transform:uppercase;margin-bottom:8px">Air Defence</div>
       <div style="font-family:var(--body);font-size:0.78rem;color:var(--text2);line-height:1.6;margin-bottom:4px"><strong style="color:var(--text)">Petro Ivaniuk</strong> — Ukrainian Air Force daily reports, compiled via Kaggle</div>
-      <div style="font-family:var(--mono);font-size:0.38rem;color:var(--text3)">Weapons launched, intercepted, weapon type breakdown · Auto-updated daily</div>
+      <div style="font-family:var(--mono);font-size:0.75rem;color:var(--text3)">Weapons launched, intercepted, weapon type breakdown · Auto-updated daily</div>
     </div>
     <div style="background:var(--bg);padding:16px 20px">
-      <div style="font-family:var(--mono);font-size:0.38rem;color:var(--accent3);letter-spacing:0.1em;text-transform:uppercase;margin-bottom:8px">Territorial Advance</div>
+      <div style="font-family:var(--mono);font-size:0.75rem;color:var(--accent3);letter-spacing:0.1em;text-transform:uppercase;margin-bottom:8px">Territorial Advance</div>
       <div style="font-family:var(--body);font-size:0.78rem;color:var(--text2);line-height:1.6;margin-bottom:4px"><strong style="color:var(--text)">Black Bird Group / DeepState</strong> — Net monthly territorial change in km²</div>
-      <div style="font-family:var(--mono);font-size:0.38rem;color:var(--text3)">Russian-controlled Ukrainian territory · Updated quarterly</div>
+      <div style="font-family:var(--mono);font-size:0.75rem;color:var(--text3)">Russian-controlled Ukrainian territory · Updated quarterly</div>
     </div>
     <div style="background:var(--bg);padding:16px 20px">
-      <div style="font-family:var(--mono);font-size:0.38rem;color:var(--accent3);letter-spacing:0.1em;text-transform:uppercase;margin-bottom:8px">Russian KIA</div>
+      <div style="font-family:var(--mono);font-size:0.75rem;color:var(--accent3);letter-spacing:0.1em;text-transform:uppercase;margin-bottom:8px">Russian KIA</div>
       <div style="font-family:var(--body);font-size:0.78rem;color:var(--text2);line-height:1.6;margin-bottom:4px"><strong style="color:var(--text)">Mediazona / BBC News</strong> — Confirmed deaths cross-checked against Russia's National Probate Registry</div>
-      <div style="font-family:var(--mono);font-size:0.38rem;color:var(--text3)">Most rigorous publicly available methodology · Always a floor figure</div>
+      <div style="font-family:var(--mono);font-size:0.75rem;color:var(--text3)">Most rigorous publicly available methodology · Always a floor figure</div>
     </div>
     <div style="background:var(--bg);padding:16px 20px">
-      <div style="font-family:var(--mono);font-size:0.38rem;color:var(--accent3);letter-spacing:0.1em;text-transform:uppercase;margin-bottom:8px">Equipment Losses</div>
+      <div style="font-family:var(--mono);font-size:0.75rem;color:var(--accent3);letter-spacing:0.1em;text-transform:uppercase;margin-bottom:8px">Equipment Losses</div>
       <div style="font-family:var(--body);font-size:0.78rem;color:var(--text2);line-height:1.6;margin-bottom:4px"><strong style="color:var(--text)">Oryx</strong> — Photo-confirmed equipment losses with source imagery</div>
-      <div style="font-family:var(--mono);font-size:0.38rem;color:var(--text3)">Gold standard for equipment loss confirmation · Updated as imagery emerges</div>
+      <div style="font-family:var(--mono);font-size:0.75rem;color:var(--text3)">Gold standard for equipment loss confirmation · Updated as imagery emerges</div>
     </div>
     <div style="background:var(--bg);padding:16px 20px">
-      <div style="font-family:var(--mono);font-size:0.38rem;color:var(--accent3);letter-spacing:0.1em;text-transform:uppercase;margin-bottom:8px">Deep Strike Research</div>
+      <div style="font-family:var(--mono);font-size:0.75rem;color:var(--accent3);letter-spacing:0.1em;text-transform:uppercase;margin-bottom:8px">Deep Strike Research</div>
       <div style="font-family:var(--body);font-size:0.78rem;color:var(--text2);line-height:1.6;margin-bottom:4px"><strong style="color:var(--text)">@dronbomber</strong> (OSINT confirmed strikes) · <strong style="color:var(--text)">@mod_russia</strong> (intercept claims)</div>
-      <div style="font-family:var(--mono);font-size:0.38rem;color:var(--text3)">Original corridor analysis uses these as numerator/denominator for penetration rates</div>
+      <div style="font-family:var(--mono);font-size:0.75rem;color:var(--text3)">Original corridor analysis uses these as numerator/denominator for penetration rates</div>
     </div>
   </div>
 </div>
 
 <!-- ══ METHODOLOGY ══════════════════════════════════════════════════════ -->
 <div style="margin:32px 40px 0;display:flex;align-items:center;gap:16px">
-  <span style="font-family:var(--mono);font-size:0.42rem;color:var(--text3);letter-spacing:0.2em;text-transform:uppercase;white-space:nowrap">Methodology</span>
+  <span style="font-family:var(--mono);font-size:0.75rem;color:var(--text3);letter-spacing:0.2em;text-transform:uppercase;white-space:nowrap">Methodology</span>
   <div style="flex:1;height:1px;background:var(--border)"></div>
 </div>
 
 <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:1px;background:var(--border);margin:16px 40px 0">
   <div style="background:var(--bg2);padding:20px 20px">
-    <div style="font-family:var(--mono);font-size:0.4rem;color:var(--accent3);letter-spacing:0.12em;text-transform:uppercase;margin-bottom:8px">Inclusion criteria</div>
+    <div style="font-family:var(--mono);font-size:0.75rem;color:var(--accent3);letter-spacing:0.12em;text-transform:uppercase;margin-bottom:8px">Inclusion criteria</div>
     <p style="font-family:var(--body);font-size:0.76rem;color:var(--text2);line-height:1.65">Events are included where there is at least one credible open-source report — an official Ukrainian military or intelligence statement, verified video evidence, or reporting by two or more independent outlets. Russian acknowledgement is noted but not required.</p>
   </div>
   <div style="background:var(--bg2);padding:20px 20px">
-    <div style="font-family:var(--mono);font-size:0.4rem;color:var(--accent3);letter-spacing:0.12em;text-transform:uppercase;margin-bottom:8px">Damage classification</div>
+    <div style="font-family:var(--mono);font-size:0.75rem;color:var(--accent3);letter-spacing:0.12em;text-transform:uppercase;margin-bottom:8px">Damage classification</div>
     <p style="font-family:var(--body);font-size:0.76rem;color:var(--text2);line-height:1.65"><strong style="color:var(--text)">Sunk</strong> = total loss on seabed. <strong style="color:var(--text)">Destroyed</strong> = total loss confirmed. <strong style="color:var(--text)">Damaged</strong> = partial damage, target repairable. <strong style="color:var(--text)">Shot Down</strong> = aerial asset destroyed in flight. <strong style="color:var(--text)">Disrupted</strong> = operation temporarily affected.</p>
   </div>
   <div style="background:var(--bg2);padding:20px 20px">
-    <div style="font-family:var(--mono);font-size:0.4rem;color:var(--accent3);letter-spacing:0.12em;text-transform:uppercase;margin-bottom:8px">Uncertainty &amp; limitations</div>
+    <div style="font-family:var(--mono);font-size:0.75rem;color:var(--accent3);letter-spacing:0.12em;text-transform:uppercase;margin-bottom:8px">Uncertainty &amp; limitations</div>
     <p style="font-family:var(--body);font-size:0.76rem;color:var(--text2);line-height:1.65">Active conflict reporting is inherently incomplete. Russian-side data systematically underreports losses. Ukrainian official figures may overstate. All quantitative analyses carry methodology notes flagging known limitations, sample size constraints, and confounding variables.</p>
   </div>
 </div>
 
 <!-- ══ CITATION GUIDANCE ═══════════════════════════════════════════════ -->
 <div style="margin:32px 40px 0;display:flex;align-items:center;gap:16px">
-  <span style="font-family:var(--mono);font-size:0.42rem;color:var(--text3);letter-spacing:0.2em;text-transform:uppercase;white-space:nowrap">How to cite this work</span>
+  <span style="font-family:var(--mono);font-size:0.75rem;color:var(--text3);letter-spacing:0.2em;text-transform:uppercase;white-space:nowrap">How to cite this work</span>
   <div style="flex:1;height:1px;background:var(--border)"></div>
 </div>
 
@@ -535,26 +542,26 @@ body{background:var(--bg);color:var(--text);min-height:100vh}
   </div>
 
   <div style="padding:20px 20px;border-bottom:1px solid var(--border)">
-    <div style="font-family:var(--mono);font-size:0.4rem;color:var(--accent3);letter-spacing:0.12em;text-transform:uppercase;margin-bottom:10px">Citing the tracker (general)</div>
-    <div style="background:var(--bg3);border:1px solid var(--border);padding:12px 16px;font-family:var(--mono);font-size:0.52rem;color:var(--text2);line-height:1.7">
+    <div style="font-family:var(--mono);font-size:0.75rem;color:var(--accent3);letter-spacing:0.12em;text-transform:uppercase;margin-bottom:10px">Citing the tracker (general)</div>
+    <div style="background:var(--bg3);border:1px solid var(--border);padding:12px 16px;font-family:var(--mono);font-size:0.75rem;color:var(--text2);line-height:1.7">
       Mathewson, A. (2024–2026). <em>Ukraine War Unmanned Systems Tracker</em>. King's College London, Department of War Studies. Retrieved [date] from https://unmannedsystemstracker.com
     </div>
   </div>
 
   <div style="padding:20px 20px;border-bottom:1px solid var(--border)">
-    <div style="font-family:var(--mono);font-size:0.4rem;color:var(--accent3);letter-spacing:0.12em;text-transform:uppercase;margin-bottom:10px">Citing the original analyses</div>
-    <div style="background:var(--bg3);border:1px solid var(--border);padding:12px 16px;font-family:var(--mono);font-size:0.52rem;color:var(--text2);line-height:1.7">
+    <div style="font-family:var(--mono);font-size:0.75rem;color:var(--accent3);letter-spacing:0.12em;text-transform:uppercase;margin-bottom:10px">Citing the original analyses</div>
+    <div style="background:var(--bg3);border:1px solid var(--border);padding:12px 16px;font-family:var(--mono);font-size:0.75rem;color:var(--text2);line-height:1.7">
       Mathewson, A. (2025). '[Analysis title]'. In <em>Ukraine War Unmanned Systems Tracker</em>. King's College London, Department of War Studies. https://unmannedsystemstracker.com/#analyses
     </div>
   </div>
 
   <div style="padding:20px 20px;border-bottom:1px solid var(--border)">
-    <div style="font-family:var(--mono);font-size:0.4rem;color:var(--accent3);letter-spacing:0.12em;text-transform:uppercase;margin-bottom:10px">Citing underlying primary data</div>
+    <div style="font-family:var(--mono);font-size:0.75rem;color:var(--accent3);letter-spacing:0.12em;text-transform:uppercase;margin-bottom:10px">Citing underlying primary data</div>
     <div style="font-family:var(--body);font-size:0.78rem;color:var(--text2);line-height:1.65">When citing air defence figures, cite <strong style="color:var(--text)">Petro Ivaniuk / Ukrainian Air Force</strong> as the primary source. For KIA figures, cite <strong style="color:var(--text)">Mediazona / BBC News</strong>. For equipment losses, cite <strong style="color:var(--text)">Oryx</strong>. For territorial data, cite <strong style="color:var(--text)">Black Bird Group / DeepState</strong>. For UAV kill board data, cite <strong style="color:var(--text)">USF Pidrakhuyka</strong>. This tracker compiles these sources and should be credited as such, not as a replacement for citing the originators.</div>
   </div>
 
   <div style="padding:20px 20px">
-    <div style="font-family:var(--mono);font-size:0.4rem;color:var(--accent3);letter-spacing:0.12em;text-transform:uppercase;margin-bottom:10px">For media use</div>
+    <div style="font-family:var(--mono);font-size:0.75rem;color:var(--accent3);letter-spacing:0.12em;text-transform:uppercase;margin-bottom:10px">For media use</div>
     <div style="font-family:var(--body);font-size:0.78rem;color:var(--text2);line-height:1.65">Journalists may cite the tracker and its analyses freely with attribution. For comment, context, or interview requests, contact via the <a href="/#sources" style="color:var(--accent3)">Sources tab</a>. The tracker is available for research collaboration and data partnership — please get in touch to discuss.</div>
   </div>
 </div>
@@ -562,59 +569,59 @@ body{background:var(--bg);color:var(--text);min-height:100vh}
 
 <!-- ══ UPDATE LOG ══════════════════════════════════════════════════════ -->
 <div style="margin:0 40px 0;display:flex;align-items:center;gap:16px">
-  <span style="font-family:var(--mono);font-size:0.42rem;color:var(--text3);letter-spacing:0.2em;text-transform:uppercase;white-space:nowrap">Update log</span>
+  <span style="font-family:var(--mono);font-size:0.75rem;color:var(--text3);letter-spacing:0.2em;text-transform:uppercase;white-space:nowrap">Update log</span>
   <div style="flex:1;height:1px;background:var(--border)"></div>
 </div>
 
 <div style="margin:16px 40px 40px;border:1px solid var(--border)">
 
   <div style="display:grid;grid-template-columns:120px 1fr;border-bottom:1px solid var(--border);background:var(--bg2)">
-    <div style="padding:8px 14px;font-family:var(--mono);font-size:0.38rem;color:var(--text3);letter-spacing:0.1em;text-transform:uppercase;border-right:1px solid var(--border)">Date</div>
-    <div style="padding:8px 14px;font-family:var(--mono);font-size:0.38rem;color:var(--text3);letter-spacing:0.1em;text-transform:uppercase">Changes</div>
+    <div style="padding:8px 14px;font-family:var(--mono);font-size:0.75rem;color:var(--text3);letter-spacing:0.1em;text-transform:uppercase;border-right:1px solid var(--border)">Date</div>
+    <div style="padding:8px 14px;font-family:var(--mono);font-size:0.75rem;color:var(--text3);letter-spacing:0.1em;text-transform:uppercase">Changes</div>
   </div>
 
   <div style="display:grid;grid-template-columns:120px 1fr;border-bottom:1px solid var(--border2)">
-    <div style="padding:10px 14px;font-family:var(--mono);font-size:0.44rem;color:var(--accent3);border-right:1px solid var(--border2);line-height:1.5">Jul 2026</div>
+    <div style="padding:10px 14px;font-family:var(--mono);font-size:0.75rem;color:var(--accent3);border-right:1px solid var(--border2);line-height:1.5">Jul 2026</div>
     <div style="padding:10px 14px;font-family:var(--body);font-size:0.76rem;color:var(--text2);line-height:1.6">USV tab updated with new entries: FSB Patrol Ship Izumrud (sunk), shadow fleet tankers Louise 1 &amp; Banda, and Avero. Air defence chart split into drones, cruise missiles, and ballistic (Iskander/Kinzhal) — separate interception rates for each. Stat strip expanded to 8 cells. About page and citation guidance added.</div>
   </div>
 
   <div style="display:grid;grid-template-columns:120px 1fr;border-bottom:1px solid var(--border2)">
-    <div style="padding:10px 14px;font-family:var(--mono);font-size:0.44rem;color:var(--text2);border-right:1px solid var(--border2);line-height:1.5">Jun 2026</div>
+    <div style="padding:10px 14px;font-family:var(--mono);font-size:0.75rem;color:var(--text2);border-right:1px solid var(--border2);line-height:1.5">Jun 2026</div>
     <div style="padding:10px 14px;font-family:var(--body);font-size:0.76rem;color:var(--text2);line-height:1.6">Kill board updated with June 2026 data: 977,020 cumulative strike flights. Ukrainian Naval Forces June summary added to USV tab. Cross-tab comparison tool added to intro page. Date range slider added to air defence chart. Explainer page launched covering UAVs, FPVs, USVs and UGVs.</div>
   </div>
 
   <div style="display:grid;grid-template-columns:120px 1fr;border-bottom:1px solid var(--border2)">
-    <div style="padding:10px 14px;font-family:var(--mono);font-size:0.44rem;color:var(--text2);border-right:1px solid var(--border2);line-height:1.5">Jul 2026</div>
+    <div style="padding:10px 14px;font-family:var(--mono);font-size:0.75rem;color:var(--text2);border-right:1px solid var(--border2);line-height:1.5">Jul 2026</div>
     <div style="padding:10px 14px;font-family:var(--body);font-size:0.76rem;color:var(--text2);line-height:1.6">Kill board updated to July 1 2026 data (since USF creation): 977,020 strike flights, 109,162 personnel hit, 57,802 killed. June 2026 monthly data added to UAV efficiency and lethality charts. Territorial advance updated with May 2026 (−47 km², Russia's second net territorial loss).</div>
   </div>
 
   <div style="display:grid;grid-template-columns:120px 1fr;border-bottom:1px solid var(--border2)">
-    <div style="padding:10px 14px;font-family:var(--mono);font-size:0.44rem;color:var(--text2);border-right:1px solid var(--border2);line-height:1.5">May 2026</div>
+    <div style="padding:10px 14px;font-family:var(--mono);font-size:0.75rem;color:var(--text2);border-right:1px solid var(--border2);line-height:1.5">May 2026</div>
     <div style="padding:10px 14px;font-family:var(--body);font-size:0.76rem;color:var(--text2);line-height:1.6">Kill board updated: 863,911 strike flights. Territorial advance: April 2026 added (94 km²). Russian KIA updated to 217,800+ (Mediazona, May 2026) and ~352,000 statistical estimate (Meduza). UK intelligence estimate (~500,000) added as third KIA figure. Oryx equipment losses updated to 23,556. Logistics Lockdown analysis added to Deep Strike Research tab. Analysis 7 (jet-powered vs piston Shaheds) added to Analyses tab.</div>
   </div>
 
   <div style="display:grid;grid-template-columns:120px 1fr;border-bottom:1px solid var(--border2)">
-    <div style="padding:10px 14px;font-family:var(--mono);font-size:0.44rem;color:var(--text2);border-right:1px solid var(--border2);line-height:1.5">Feb–Apr 2026</div>
+    <div style="padding:10px 14px;font-family:var(--mono);font-size:0.75rem;color:var(--text2);border-right:1px solid var(--border2);line-height:1.5">Feb–Apr 2026</div>
     <div style="padding:10px 14px;font-family:var(--body);font-size:0.76rem;color:var(--text2);line-height:1.6">Major redesign of intro page: fullscreen hero, scroll animations, cross-tab compare chart. Attack frequency section on Air Defence tab rebuilt as interactive Chart.js bar chart with monthly/annual toggle and colour-coded intensity. Analyses tab converted to two-column grid with Interception / Targeting / Strategy filter. All six analyses strengthened with additional methodology caveats following peer review.</div>
   </div>
 
   <div style="display:grid;grid-template-columns:120px 1fr;border-bottom:1px solid var(--border2)">
-    <div style="padding:10px 14px;font-family:var(--mono);font-size:0.44rem;color:var(--text2);border-right:1px solid var(--border2);line-height:1.5">Jan 2026</div>
+    <div style="padding:10px 14px;font-family:var(--mono);font-size:0.75rem;color:var(--text2);border-right:1px solid var(--border2);line-height:1.5">Jan 2026</div>
     <div style="padding:10px 14px;font-family:var(--body);font-size:0.76rem;color:var(--text2);line-height:1.6">Quarterly data update: UAV kill board, territorial advance (Jan–Dec 2025), Russian losses. Deep Strike Research tab updated with Northern/Baltic corridor correction — route confirmed as overland via Bryansk/Pskov, not Baltic Sea. Inflation factor caveat updated. Seven SEO landing pages confirmed indexed in Google Search Console.</div>
   </div>
 
   <div style="display:grid;grid-template-columns:120px 1fr;border-bottom:1px solid var(--border2)">
-    <div style="padding:10px 14px;font-family:var(--mono);font-size:0.44rem;color:var(--text2);border-right:1px solid var(--border2);line-height:1.5">Oct–Dec 2025</div>
+    <div style="padding:10px 14px;font-family:var(--mono);font-size:0.75rem;color:var(--text2);border-right:1px solid var(--border2);line-height:1.5">Oct–Dec 2025</div>
     <div style="padding:10px 14px;font-family:var(--body);font-size:0.76rem;color:var(--text2);line-height:1.6">Deep Strike Research tab launched (password-protected): corridor analysis covering Southern, Central, Eastern/Volga, Northern/Baltic, Deep East, and Black Sea corridors. Penetration rates, AD attrition effect, and strike range distribution analysis. Operation Spiderweb case study added.</div>
   </div>
 
   <div style="display:grid;grid-template-columns:120px 1fr;border-bottom:1px solid var(--border2)">
-    <div style="padding:10px 14px;font-family:var(--mono);font-size:0.44rem;color:var(--text2);border-right:1px solid var(--border2);line-height:1.5">Jul–Sep 2025</div>
+    <div style="padding:10px 14px;font-family:var(--mono);font-size:0.75rem;color:var(--text2);border-right:1px solid var(--border2);line-height:1.5">Jul–Sep 2025</div>
     <div style="padding:10px 14px;font-family:var(--body);font-size:0.76rem;color:var(--text2);line-height:1.6">Analyses tab launched with six original analyses: weather vs interception rates, saturation thresholds, Shahed decoy hypothesis, weapon mix evolution, geographic dispersion, and Russian vs Ukrainian targeting doctrine. Air defence data auto-update pipeline built (daily via GitHub Actions + Google Apps Script).</div>
   </div>
 
   <div style="display:grid;grid-template-columns:120px 1fr">
-    <div style="padding:10px 14px;font-family:var(--mono);font-size:0.44rem;color:var(--text2);border-right:1px solid var(--border2);line-height:1.5">2024–early 2025</div>
+    <div style="padding:10px 14px;font-family:var(--mono);font-size:0.75rem;color:var(--text2);border-right:1px solid var(--border2);line-height:1.5">2024–early 2025</div>
     <div style="padding:10px 14px;font-family:var(--body);font-size:0.76rem;color:var(--text2);line-height:1.6">Initial launch of tracker with USV Strikes, UGV Operations, UAV Kill Board, Air Defence, and Russian Losses tabs. Google Sheets backend with Apps Script API proxy. First SEO sub-pages deployed. CC BY-NC 4.0 license applied.</div>
   </div>
 
@@ -622,7 +629,7 @@ body{background:var(--bg);color:var(--text);min-height:100vh}
 
 <!-- ══ LICENSE ═════════════════════════════════════════════════════════ -->
 <div style="margin:32px 40px 0;display:flex;align-items:center;gap:16px">
-  <span style="font-family:var(--mono);font-size:0.42rem;color:var(--text3);letter-spacing:0.2em;text-transform:uppercase;white-space:nowrap">License</span>
+  <span style="font-family:var(--mono);font-size:0.75rem;color:var(--text3);letter-spacing:0.2em;text-transform:uppercase;white-space:nowrap">License</span>
   <div style="flex:1;height:1px;background:var(--border)"></div>
 </div>
 
@@ -630,7 +637,7 @@ body{background:var(--bg);color:var(--text);min-height:100vh}
   <div style="font-family:var(--head);font-weight:700;font-size:0.9rem;text-transform:uppercase;color:#fff;margin-bottom:8px;letter-spacing:0.04em">Creative Commons BY-NC 4.0</div>
   <p style="font-family:var(--body);font-size:0.78rem;color:var(--text2);line-height:1.65;margin-bottom:12px">The original work on this site — code, analytical findings, curation methodology, and written content — is licensed under <strong style="color:var(--text)">Creative Commons Attribution-NonCommercial 4.0 International</strong>. You may share and adapt it for non-commercial purposes with attribution. Commercial use requires explicit written permission.</p>
   <p style="font-family:var(--body);font-size:0.78rem;color:var(--text2);line-height:1.65;margin-bottom:12px">This license covers the <em>original contribution</em> — the compilation, curation, analysis, and code. It does not and cannot cover the underlying primary data from third-party sources (Ukrainian Air Force figures, Mediazona KIA counts, Oryx photo-confirmed losses), which remain subject to their originators' own terms.</p>
-  <a href="https://creativecommons.org/licenses/by-nc/4.0/" target="_blank" style="font-family:var(--mono);font-size:0.42rem;color:var(--accent3);letter-spacing:0.08em;text-transform:uppercase">→ Full license text</a>
+  <a href="https://creativecommons.org/licenses/by-nc/4.0/" target="_blank" style="font-family:var(--mono);font-size:0.75rem;color:var(--accent3);letter-spacing:0.08em;text-transform:uppercase">→ Full license text</a>
 </div>
 
 <footer class="page-footer">

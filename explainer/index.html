@@ -7,7 +7,7 @@
 <meta name="description" content="A plain-language guide to UAVs, FPV drones, USVs and UGVs as deployed in the Russia-Ukraine war. What they are, how they work, and why they matter.">
 <link rel="canonical" href="https://unmannedsystemstracker.com/explainer/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Mono:ital,wght@0,300;0,400;0,500;1,300&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Barlow+Condensed:wght@300;400;600;700;900&family=Barlow:wght@300;400;500;600&display=swap" rel="stylesheet">
 
 <style>
@@ -15,11 +15,11 @@
 :root{
   --bg:#080d0a;--bg2:#0d1410;--bg3:#111a13;
   --border:#253d2a;--border2:#1e3022;
-  --accent3:#6bbf78;--text:#c8d8c0;--text2:#9abf92;--text3:#637a60;
+  --accent3:#6bbf78;--text:#c8d8c0;--text2:#9abf92;--text3:#6e876b;
   --amber:#d4a017;--red:#e74c3c;--blue:#5dade2;
   --M:'Share Tech Mono',monospace;
   --H:'Syne','Barlow Condensed',sans-serif;
-  --B:'DM Sans','Barlow',sans-serif;
+  --B:'Barlow',sans-serif;
 }
 html{scroll-behavior:smooth}
 body{background:var(--bg);color:var(--text);font-family:var(--B);-webkit-font-smoothing:antialiased;font-weight:300}
@@ -39,9 +39,9 @@ a:hover{text-decoration:underline}
   border-radius:50%;display:grid;place-items:center;flex-shrink:0;
 }
 .hdr-dot::after{content:'';width:6px;height:6px;background:var(--accent3);border-radius:50%}
-.hdr-name{font-family:var(--H);font-weight:800;font-size:0.7rem;letter-spacing:0.14em;text-transform:uppercase;color:#fff;line-height:1.1}
-.hdr-name small{display:block;color:var(--accent3);font-weight:400;font-size:0.46rem;letter-spacing:0.12em}
-.hdr-nav-link{font-family:var(--M);font-size:0.46rem;color:var(--text3);letter-spacing:0.1em;text-transform:uppercase}
+.hdr-name{font-family:var(--H);font-weight:800;font-size:0.75rem;letter-spacing:0.14em;text-transform:uppercase;color:#fff;line-height:1.1}
+.hdr-name small{display:block;color:var(--accent3);font-weight:400;font-size:0.75rem;letter-spacing:0.12em}
+.hdr-nav-link{font-family:var(--M);font-size:0.75rem;color:var(--text3);letter-spacing:0.1em;text-transform:uppercase}
 .hdr-nav-link:hover{color:var(--accent3);text-decoration:none}
 
 /* ── HERO ────────────────────────────────── */
@@ -60,7 +60,7 @@ a:hover{text-decoration:underline}
   background:radial-gradient(circle,rgba(107,191,120,0.07) 0%,transparent 70%);
   top:-100px;right:-100px;pointer-events:none;
 }
-.hero-kicker{font-family:var(--M);font-size:0.46rem;color:var(--accent3);letter-spacing:0.24em;text-transform:uppercase;margin-bottom:18px;position:relative;z-index:1}
+.hero-kicker{font-family:var(--M);font-size:0.75rem;color:var(--accent3);letter-spacing:0.24em;text-transform:uppercase;margin-bottom:18px;position:relative;z-index:1}
 .hero-h1{
   font-family:var(--H);font-weight:800;
   font-size:clamp(2.4rem,5vw,4.5rem);
@@ -69,7 +69,7 @@ a:hover{text-decoration:underline}
 }
 .hero-h1 em{color:var(--accent3);font-style:normal}
 .hero-desc{font-size:0.95rem;color:var(--text2);line-height:1.75;max-width:60ch;margin-bottom:32px;position:relative;z-index:1}
-.hero-author{font-family:var(--M);font-size:0.44rem;color:var(--text3);letter-spacing:0.08em;position:relative;z-index:1}
+.hero-author{font-family:var(--M);font-size:0.75rem;color:var(--text3);letter-spacing:0.08em;position:relative;z-index:1}
 .hero-author a{color:var(--accent3)}
 
 /* ── STICKY NAV ──────────────────────────── */
@@ -81,7 +81,7 @@ a:hover{text-decoration:underline}
 }
 .section-nav::-webkit-scrollbar{display:none}
 .snav-item{
-  font-family:var(--M);font-size:0.46rem;letter-spacing:0.12em;text-transform:uppercase;
+  font-family:var(--M);font-size:0.75rem;letter-spacing:0.12em;text-transform:uppercase;
   color:var(--text3);padding:14px 20px;white-space:nowrap;
   border-bottom:2px solid transparent;transition:color 0.15s,border-color 0.15s;
   display:flex;align-items:center;gap:8px;
@@ -95,7 +95,7 @@ a:hover{text-decoration:underline}
 .section-inner{max-width:1200px;margin:0 auto;padding:56px 40px}
 
 .section-eyebrow{
-  font-family:var(--M);font-size:0.44rem;color:var(--accent3);
+  font-family:var(--M);font-size:0.75rem;color:var(--accent3);
   letter-spacing:0.24em;text-transform:uppercase;margin-bottom:14px;
   display:flex;align-items:center;gap:12px;
 }
@@ -107,7 +107,7 @@ a:hover{text-decoration:underline}
   margin-bottom:8px;
 }
 .section-h2 em{color:var(--accent3);font-style:normal}
-.section-subtitle{font-family:var(--M);font-size:0.5rem;color:var(--text3);letter-spacing:0.08em;margin-bottom:36px}
+.section-subtitle{font-family:var(--M);font-size:0.75rem;color:var(--text3);letter-spacing:0.08em;margin-bottom:36px}
 
 /* ── INTRO PARAGRAPH ─────────────────────── */
 .lead{font-size:1rem;line-height:1.75;color:var(--text2);margin-bottom:28px;max-width:72ch}
@@ -119,13 +119,13 @@ a:hover{text-decoration:underline}
   gap:1px;background:var(--border);margin:32px 0;
 }
 .spec-cell{background:var(--bg2);padding:18px 18px}
-.spec-label{font-family:var(--M);font-size:0.38rem;color:var(--text3);letter-spacing:0.1em;text-transform:uppercase;margin-bottom:6px}
+.spec-label{font-family:var(--M);font-size:0.75rem;color:var(--text3);letter-spacing:0.1em;text-transform:uppercase;margin-bottom:6px}
 .spec-val{font-family:var(--H);font-weight:700;font-size:1.2rem;color:#fff;line-height:1;margin-bottom:4px}
 .spec-val.g{color:var(--accent3)}
 .spec-val.a{color:var(--amber)}
 .spec-val.r{color:var(--red)}
 .spec-val.b{color:var(--blue)}
-.spec-note{font-family:var(--M);font-size:0.38rem;color:var(--text3)}
+.spec-note{font-family:var(--M);font-size:0.75rem;color:var(--text3)}
 
 /* ── CONTENT GRID (2 col) ────────────────── */
 .content-grid{display:grid;grid-template-columns:1fr 1fr;gap:32px;margin:32px 0;align-items:start}
@@ -135,7 +135,7 @@ a:hover{text-decoration:underline}
 .info-card{background:var(--bg2);border:1px solid var(--border);padding:22px 22px}
 .info-card-head{font-family:var(--H);font-weight:700;font-size:0.9rem;text-transform:uppercase;color:#fff;letter-spacing:0.04em;margin-bottom:8px}
 .info-card-text{font-size:0.78rem;line-height:1.65;color:var(--text2)}
-.info-card-tag{display:inline-block;font-family:var(--M);font-size:0.36rem;letter-spacing:0.1em;text-transform:uppercase;padding:2px 7px;border:1px solid var(--border);color:var(--text3);margin-bottom:10px}
+.info-card-tag{display:inline-block;font-family:var(--M);font-size:0.75rem;letter-spacing:0.1em;text-transform:uppercase;padding:2px 7px;border:1px solid var(--border);color:var(--text3);margin-bottom:10px}
 .info-card-tag.g{border-color:rgba(107,191,120,0.4);color:var(--accent3);background:rgba(107,191,120,0.07)}
 .info-card-tag.r{border-color:rgba(231,76,60,0.4);color:var(--red);background:rgba(231,76,60,0.07)}
 .info-card-tag.a{border-color:rgba(212,160,23,0.4);color:var(--amber);background:rgba(212,160,23,0.07)}
@@ -146,7 +146,7 @@ a:hover{text-decoration:underline}
   border-left:3px solid var(--accent3);padding:16px 20px;
   background:rgba(107,191,120,0.04);margin:24px 0;
 }
-.callout-label{font-family:var(--M);font-size:0.4rem;color:var(--accent3);letter-spacing:0.12em;text-transform:uppercase;margin-bottom:6px}
+.callout-label{font-family:var(--M);font-size:0.75rem;color:var(--accent3);letter-spacing:0.12em;text-transform:uppercase;margin-bottom:6px}
 .callout-text{font-size:0.82rem;line-height:1.65;color:var(--text2)}
 .callout.amber{border-left-color:var(--amber);background:rgba(212,160,23,0.04)}
 .callout.amber .callout-label{color:var(--amber)}
@@ -160,18 +160,18 @@ a:hover{text-decoration:underline}
 .tl-item:last-child::before{display:none}
 .tl-dot{width:16px;height:16px;border:1.5px solid var(--accent3);border-radius:50%;flex-shrink:0;background:var(--bg);position:relative;z-index:1;margin-top:2px}
 .tl-content{}
-.tl-date{font-family:var(--M);font-size:0.4rem;color:var(--accent3);letter-spacing:0.1em;text-transform:uppercase;margin-bottom:4px}
+.tl-date{font-family:var(--M);font-size:0.75rem;color:var(--accent3);letter-spacing:0.1em;text-transform:uppercase;margin-bottom:4px}
 .tl-text{font-size:0.78rem;line-height:1.6;color:var(--text2)}
 
 /* ── COMPARISON TABLE ────────────────────── */
 .comp-table{width:100%;border-collapse:collapse;margin:24px 0}
-.comp-table th{font-family:var(--M);font-size:0.38rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--text3);padding:8px 14px;text-align:left;background:var(--bg2);border-bottom:1px solid var(--border)}
+.comp-table th{font-family:var(--M);font-size:0.75rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--text3);padding:8px 14px;text-align:left;background:var(--bg2);border-bottom:1px solid var(--border)}
 .comp-table td{font-size:0.75rem;color:var(--text2);padding:8px 14px;border-bottom:1px solid var(--border2);line-height:1.5}
 .comp-table tr:hover td{background:var(--bg2)}
 
 /* ── SECTION DIVIDER ─────────────────────── */
 .sdiv{display:flex;align-items:center;gap:16px;margin:40px 0 32px}
-.sdiv-label{font-family:var(--M);font-size:0.42rem;color:var(--text3);letter-spacing:0.18em;text-transform:uppercase;white-space:nowrap}
+.sdiv-label{font-family:var(--M);font-size:0.75rem;color:var(--text3);letter-spacing:0.18em;text-transform:uppercase;white-space:nowrap}
 .sdiv-line{flex:1;height:1px;background:var(--border)}
 
 /* ── TRACKER LINK ────────────────────────── */
@@ -181,10 +181,10 @@ a:hover{text-decoration:underline}
   padding:20px 24px;display:flex;align-items:center;justify-content:space-between;
   gap:20px;margin:32px 0;flex-wrap:wrap;
 }
-.tracker-cta-text{font-family:var(--M);font-size:0.48rem;color:var(--text2);letter-spacing:0.06em}
+.tracker-cta-text{font-family:var(--M);font-size:0.75rem;color:var(--text2);letter-spacing:0.06em}
 .tracker-cta-text strong{color:#fff}
 .tracker-cta-btn{
-  font-family:var(--M);font-size:0.46rem;letter-spacing:0.12em;text-transform:uppercase;
+  font-family:var(--M);font-size:0.75rem;letter-spacing:0.12em;text-transform:uppercase;
   background:var(--accent3);color:#050a04;padding:9px 18px;flex-shrink:0;
   transition:opacity 0.15s;font-weight:600;
 }
@@ -192,8 +192,8 @@ a:hover{text-decoration:underline}
 
 /* ── FOOTER ──────────────────────────────── */
 footer{background:var(--bg2);border-top:1px solid var(--border);padding:20px 40px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
-.foot-copy{font-family:var(--M);font-size:0.4rem;color:var(--text3);letter-spacing:0.06em;line-height:1.7}
-.foot-links{display:flex;gap:16px;font-family:var(--M);font-size:0.42rem}
+.foot-copy{font-family:var(--M);font-size:0.75rem;color:var(--text3);letter-spacing:0.06em;line-height:1.7}
+.foot-links{display:flex;gap:16px;font-family:var(--M);font-size:0.75rem}
 .foot-links a{color:var(--text3)}
 .foot-links a:hover{color:var(--accent3);text-decoration:none}
 
@@ -211,6 +211,13 @@ footer{background:var(--bg2);border-top:1px solid var(--border);padding:20px 40p
   .spec-grid{grid-template-columns:1fr 1fr}
   .tracker-cta{flex-direction:column;align-items:flex-start}
 }
+
+/* Keyboard focus. The browser default resolves to a near-black ring on a
+   near-black ground, so it was invisible site-wide. --accent3 measures
+   8.72:1 against --bg. :focus-visible keeps it off mouse interaction. */
+:focus-visible{outline:2px solid var(--accent3);outline-offset:2px;border-radius:1px}
+a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible,
+th[onclick]:focus-visible,[role="button"]:focus-visible{outline:2px solid var(--accent3);outline-offset:2px}
 </style>
 </head>
 <body>
@@ -653,19 +660,19 @@ footer{background:var(--bg2);border-top:1px solid var(--border);padding:20px 40p
         <div class="info-card-tag">Database</div>
         <div class="info-card-head">Ukraine War Unmanned Systems Tracker</div>
         <div class="info-card-text">The full database behind this explainer — 230+ USV events, 24,500+ UGV missions, 863,000+ UAV strike flights, 100,000+ air defence records, and original analyses. Free to access.</div>
-        <div style="margin-top:12px"><a href="/" style="font-family:var(--M);font-size:0.42rem;letter-spacing:0.08em;text-transform:uppercase">→ unmannedsystemstracker.com</a></div>
+        <div style="margin-top:12px"><a href="/" style="font-family:var(--M);font-size:0.75rem;letter-spacing:0.08em;text-transform:uppercase">→ unmannedsystemstracker.com</a></div>
       </div>
       <div class="info-card">
         <div class="info-card-tag">Academic</div>
         <div class="info-card-head">War Studies, King's College London</div>
         <div class="info-card-text">The institutional home of this research. KCL's War Studies department has produced some of the most rigorous academic analysis of the Ukraine conflict, including work on emerging military technologies.</div>
-        <div style="margin-top:12px"><a href="https://www.kcl.ac.uk/war-studies" target="_blank" style="font-family:var(--M);font-size:0.42rem;letter-spacing:0.08em;text-transform:uppercase">→ kcl.ac.uk/war-studies</a></div>
+        <div style="margin-top:12px"><a href="https://www.kcl.ac.uk/war-studies" target="_blank" style="font-family:var(--M);font-size:0.75rem;letter-spacing:0.08em;text-transform:uppercase">→ kcl.ac.uk/war-studies</a></div>
       </div>
       <div class="info-card">
         <div class="info-card-tag">OSINT</div>
         <div class="info-card-head">Key data sources</div>
         <div class="info-card-text">USF Pidrakhuyka (UAV kill board) · Petro Ivaniuk / Kaggle (air defence) · Black Bird Group / DeepState (territorial) · Mediazona / BBC (KIA) · Oryx (equipment losses) · @dronbomber (confirmed strikes)</div>
-        <div style="margin-top:12px"><a href="/#sources" style="font-family:var(--M);font-size:0.42rem;letter-spacing:0.08em;text-transform:uppercase">→ Full sources list</a></div>
+        <div style="margin-top:12px"><a href="/#sources" style="font-family:var(--M);font-size:0.75rem;letter-spacing:0.08em;text-transform:uppercase">→ Full sources list</a></div>
       </div>
     </div>
   </div>

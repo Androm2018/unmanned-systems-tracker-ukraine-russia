@@ -10,14 +10,21 @@
   *{box-sizing:border-box;margin:0;padding:0}
   body{font-family:'Georgia',serif;background:#0d1410;color:#c8d8c0;max-width:760px;margin:0 auto;padding:40px 24px 80px}
   header{border-bottom:1px solid #253d2a;padding-bottom:20px;margin-bottom:36px}
-  header a{font-family:'Share Tech Mono',monospace;font-size:0.72rem;color:#6bbf78;text-decoration:none;letter-spacing:0.1em}
+  header a{font-family:'Share Tech Mono',monospace;font-size:0.75rem;color:#6bbf78;text-decoration:none;letter-spacing:0.1em}
   h1{font-family:'Share Tech Mono',monospace;font-size:1.2rem;color:#ffffff;letter-spacing:0.12em;text-transform:uppercase;margin:20px 0 8px}
-  .meta{font-family:'Share Tech Mono',monospace;font-size:0.58rem;color:#526650;letter-spacing:0.08em;margin-bottom:32px}
+  .meta{font-family:'Share Tech Mono',monospace;font-size:0.75rem;color:#6e876b;letter-spacing:0.08em;margin-bottom:32px}
   h2{font-family:'Share Tech Mono',monospace;font-size:0.75rem;color:#6bbf78;letter-spacing:0.1em;text-transform:uppercase;margin:28px 0 10px}
   p{font-size:0.88rem;line-height:1.8;color:#8aaa88;margin-bottom:14px}
   a{color:#6bbf78;text-decoration:none;border-bottom:1px solid #253d2a}
   a:hover{color:#c8d8c0}
-  footer{margin-top:48px;padding-top:20px;border-top:1px solid #1e3022;font-family:'Share Tech Mono',monospace;font-size:0.55rem;color:#526650;letter-spacing:0.08em}
+  footer{margin-top:48px;padding-top:20px;border-top:1px solid #1e3022;font-family:'Share Tech Mono',monospace;font-size:0.75rem;color:#6e876b;letter-spacing:0.08em}
+
+/* Keyboard focus. The browser default resolves to a near-black ring on a
+   near-black ground, so it was invisible site-wide. --accent3 measures
+   8.72:1 against --bg. :focus-visible keeps it off mouse interaction. */
+:focus-visible{outline:2px solid var(--accent3);outline-offset:2px;border-radius:1px}
+a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible,
+th[onclick]:focus-visible,[role="button"]:focus-visible{outline:2px solid var(--accent3);outline-offset:2px}
 </style>
 </head>
 <body>
