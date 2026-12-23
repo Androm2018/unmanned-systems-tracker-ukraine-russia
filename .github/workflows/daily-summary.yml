@@ -1,0 +1,56 @@
+name: Daily summary and post drafts
+
+# Updates data/daily.json (the website's latest-day panel) and writes post
+# drafts to the run's summary page. It does not publish to X or LinkedIn.
+
+on:
+  schedule:
+    # Several tries: the Air Force summary is late after large attacks.
+    - cron: '40 8 * * *'
+    - cron: '40 11 * * *'
+    - cron: '40 15 * * *'
+    - cron: '40 19 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency: daily-summary
+
+jobs:
+  summary:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Install
+        working-directory: scripts
+        run: |
+          npm install
+          npx playwright install chromium --with-deps
+
+      - name: Test
+        working-directory: scripts
+        run: node --test
+
+      - name: Collect figures and write drafts
+        working-directory: scripts
+        run: node daily-summary.js
+
+      - name: Commit if changed
+        run: |
+          git config user.name  "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add data/daily.json
+          if git diff --staged --quiet; then
+            echo "No changes"
+          else
+            git commit -m "Update daily summary"
+            git pull --rebase origin main
+            git push
+          fi

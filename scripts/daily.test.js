@@ -1,0 +1,59 @@
+// Run with: node --test
+const test = require('node:test');
+const assert = require('node:assert');
+const { parseSummary } = require('./air-force');
+const { validate, toNumber, kyivYesterday } = require('./usf-killboard');
+const { draftX, draftLinkedIn, xLength, shift } = require('./draft-posts');
+
+const post = (day, attack, result) =>
+  `У ніч на ${day} грудня (з 18:00) противник атакував ${attack}. Повітряний напад відбивали авіація. За попередніми даними, станом на 07:30 збито/подавлено ${result}. Атака триває, до 10 ударних БпЛА ще в повітрі.`;
+
+test('counts missiles written as words, digits, or not counted', () => {
+  const word = parseSummary(post(19, 'трьома балістичними ракетами із Воронезької області, а також 155 ударними БпЛА типу Shahed (127 із них — реактивні)', '126 ворожих БпЛА'), '2026-12-19T05:33:49+00:00');
+  assert.deepEqual([word.drones, word.dronesDowned, word.missiles, word.missilesUncounted], [155, 126, 3, false]);
+  const mixed = parseSummary(post('05', 'балістичними ракетами Іскандер-М/С-400 із Брянської обл., 25 крилатими ракетами Х-101, а також 123 ударними БпЛА', '25 крилатих ракет та 92 ворожі БпЛА'), '2026-12-05T08:15:23+00:00');
+  assert.deepEqual([mixed.drones, mixed.dronesDowned, mixed.missiles, mixed.missilesUncounted], [123, 92, 25, true]);
+});
+
+test('ignores posts that are not that morning\'s summary', () => {
+  assert.equal(parseSummary('Реактивний БпЛА курсом на Київ', '2026-12-19T05:00:00+00:00'), null);
+  assert.equal(parseSummary(post(18, '10 ударними БпЛА', '5 ворожих БпЛА'), '2026-12-19T05:00:00+00:00'), null);
+});
+
+test('rejects a killboard read while its numbers are still counting up', () => {
+  const categories = Array.from({ length: 25 }, (_, i) => ({ name: `c${i}`, hit: 40, destroyed: 10 }));
+  const good = { hit: 1000, destroyed: 250, strike: 3000, recon: 1500, personnel: 300, killed: 100, wounded: 200, categories };
+  assert.deepEqual(validate(good), []);
+  assert.ok(validate({ ...good, hit: 640 }).length);
+  assert.ok(validate({ ...good, strike: null }).length);
+  assert.equal(toNumber('1 779'), 1779);
+});
+
+test('uses the Kyiv date, not the UTC date', () => {
+  assert.equal(kyivYesterday(new Date('2026-12-22T23:30:00Z')), '2026-12-22');
+});
+
+test('every X variant fits, carries both links and has no em dash', () => {
+  for (let i = 0; i < 12; i++) {
+    const date = shift('2026-12-20', i);
+    const x = draftX(
+      { date, drones: 1311, dronesDowned: 1230, missiles: 136, missilesUncounted: true },
+      { date: shift(date, -1), strike: 14235, hit: 11779, destroyed: 1675 });
+    assert.ok(xLength(x) <= 280, `${xLength(x)}: ${x}`);
+    assert.match(x, /unmannedsystemstracker\.com/);
+    assert.match(x, /u24\.gov\.ua/);
+    assert.doesNotMatch(x, /—/);
+  }
+});
+
+test('LinkedIn draft needs seven full days', () => {
+  const store = { usf: {}, airForce: {} };
+  for (let i = 0; i < 7; i++) {
+    const d = shift('2026-12-20', i);
+    store.airForce[shift(d, 1)] = { date: shift(d, 1), drones: 100 + i, dronesDowned: 80, missiles: 0 };
+    store.usf[d] = { date: d, strike: 4000, hit: 2000 };
+  }
+  assert.match(draftLinkedIn(store, '2026-12-27'), /launched 721 drones/);
+  delete store.usf['2026-12-22'];
+  assert.equal(draftLinkedIn(store, '2026-12-27'), null);
+});

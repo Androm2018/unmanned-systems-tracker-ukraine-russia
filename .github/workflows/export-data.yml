@@ -9,7 +9,7 @@ on:
     - cron: '30 6 * * *'        # daily, 06:30 UTC (after the USF scraper)
   workflow_dispatch:             # allow manual runs
   workflow_run:
-    workflows: ["Scrape Air Defence Data"]    # rename to match your existing scraper workflow
+    workflows: ["Scrape Air Defence Data", "Scrape USF Kill Board"]
     types: [completed]
 
 permissions:

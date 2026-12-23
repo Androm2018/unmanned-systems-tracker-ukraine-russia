@@ -1,0 +1,314 @@
+{
+ "usf": {
+  "2026-12-22": {
+   "date": "2026-12-22",
+   "hit": 1779,
+   "destroyed": 675,
+   "strike": 4235,
+   "recon": 2193,
+   "personnel": 436,
+   "killed": 168,
+   "wounded": 268,
+   "categories": [
+    {
+     "name": "Enemy personnel",
+     "hit": 436,
+     "destroyed": 168
+    },
+    {
+     "name": "Drone launch positions",
+     "hit": 67,
+     "destroyed": 0
+    },
+    {
+     "name": "Antennas",
+     "hit": 110,
+     "destroyed": 46
+    },
+    {
+     "name": "SAMs, SPADs",
+     "hit": 0,
+     "destroyed": 0
+    },
+    {
+     "name": "Aircraft and helicopters",
+     "hit": 0,
+     "destroyed": 0
+    },
+    {
+     "name": "Vessels",
+     "hit": 0,
+     "destroyed": 0
+    },
+    {
+     "name": "Power hubs",
+     "hit": 0,
+     "destroyed": 0
+    },
+    {
+     "name": "Radars, ELINT, comms (systems)",
+     "hit": 0,
+     "destroyed": 0
+    },
+    {
+     "name": "EW (system)",
+     "hit": 0,
+     "destroyed": 0
+    },
+    {
+     "name": "EW and Radars (mounted & portable)",
+     "hit": 11,
+     "destroyed": 5
+    },
+    {
+     "name": "Enemy fixed-wing UAVs",
+     "hit": 267,
+     "destroyed": 262
+    },
+    {
+     "name": "Shaheds and Gerberas",
+     "hit": 4,
+     "destroyed": 3
+    },
+    {
+     "name": "Tanks",
+     "hit": 0,
+     "destroyed": 0
+    },
+    {
+     "name": "AFVs (APCs, IFVs)",
+     "hit": 9,
+     "destroyed": 4
+    },
+    {
+     "name": "Guns, howitzers",
+     "hit": 3,
+     "destroyed": 0
+    },
+    {
+     "name": "Self-propelled artillery",
+     "hit": 0,
+     "destroyed": 0
+    },
+    {
+     "name": "Mortars",
+     "hit": 0,
+     "destroyed": 0
+    },
+    {
+     "name": "MLRS",
+     "hit": 0,
+     "destroyed": 0
+    },
+    {
+     "name": "Logistics, Engr. & special vehicles, refuelers etc.",
+     "hit": 76,
+     "destroyed": 12
+    },
+    {
+     "name": "Motorcycles and military buggies",
+     "hit": 21,
+     "destroyed": 3
+    },
+    {
+     "name": "Ammo, fuel and equipment depots",
+     "hit": 15,
+     "destroyed": 5
+    },
+    {
+     "name": "Tactical infrastructure",
+     "hit": 8,
+     "destroyed": 0
+    },
+    {
+     "name": "Shelters and dugouts",
+     "hit": 564,
+     "destroyed": 15
+    },
+    {
+     "name": "Network equipment and cameras",
+     "hit": 9,
+     "destroyed": 2
+    },
+    {
+     "name": "Enemy multirotor drones",
+     "hit": 149,
+     "destroyed": 141
+    },
+    {
+     "name": "Enemy UGVs",
+     "hit": 1,
+     "destroyed": 0
+    },
+    {
+     "name": "Other",
+     "hit": 29,
+     "destroyed": 9
+    }
+   ]
+  }
+ },
+ "airForce": {
+  "2026-12-03": {
+   "date": "2026-12-03",
+   "url": "https://t.me/kpszsu/101499",
+   "drones": 88,
+   "dronesDowned": 76,
+   "missiles": 0,
+   "missilesUncounted": false
+  },
+  "2026-12-04": {
+   "date": "2026-12-04",
+   "url": "https://t.me/kpszsu/101900",
+   "drones": 71,
+   "dronesDowned": 44,
+   "missiles": 0,
+   "missilesUncounted": false
+  },
+  "2026-12-05": {
+   "date": "2026-12-05",
+   "url": "https://t.me/kpszsu/102213",
+   "drones": 123,
+   "dronesDowned": 92,
+   "missiles": 25,
+   "missilesUncounted": true
+  },
+  "2026-12-06": {
+   "date": "2026-12-06",
+   "url": "https://t.me/kpszsu/102372",
+   "drones": 127,
+   "dronesDowned": 117,
+   "missiles": 0,
+   "missilesUncounted": false
+  },
+  "2026-12-07": {
+   "date": "2026-12-07",
+   "url": "https://t.me/kpszsu/102782",
+   "drones": 114,
+   "dronesDowned": 88,
+   "missiles": 0,
+   "missilesUncounted": false
+  },
+  "2026-12-08": {
+   "date": "2026-12-08",
+   "url": "https://t.me/kpszsu/103050",
+   "drones": 129,
+   "dronesDowned": 96,
+   "missiles": 0,
+   "missilesUncounted": false
+  },
+  "2026-12-09": {
+   "date": "2026-12-09",
+   "url": "https://t.me/kpszsu/103235",
+   "drones": 76,
+   "dronesDowned": 50,
+   "missiles": 0,
+   "missilesUncounted": true
+  },
+  "2026-12-10": {
+   "date": "2026-12-10",
+   "url": "https://t.me/kpszsu/103731",
+   "drones": 105,
+   "dronesDowned": 81,
+   "missiles": 0,
+   "missilesUncounted": false
+  },
+  "2026-12-11": {
+   "date": "2026-12-11",
+   "url": "https://t.me/kpszsu/104043",
+   "drones": 158,
+   "dronesDowned": 130,
+   "missiles": 36,
+   "missilesUncounted": true
+  },
+  "2026-12-12": {
+   "date": "2026-12-12",
+   "url": "https://t.me/kpszsu/104241",
+   "drones": 151,
+   "dronesDowned": 134,
+   "missiles": 0,
+   "missilesUncounted": false
+  },
+  "2026-12-13": {
+   "date": "2026-12-13",
+   "url": "https://t.me/kpszsu/104675",
+   "drones": 105,
+   "dronesDowned": 80,
+   "missiles": 0,
+   "missilesUncounted": false
+  },
+  "2026-12-14": {
+   "date": "2026-12-14",
+   "url": "https://t.me/kpszsu/104918",
+   "drones": 123,
+   "dronesDowned": 93,
+   "missiles": 0,
+   "missilesUncounted": false
+  },
+  "2026-12-15": {
+   "date": "2026-12-15",
+   "url": "https://t.me/kpszsu/105080",
+   "drones": 131,
+   "dronesDowned": 113,
+   "missiles": 0,
+   "missilesUncounted": false
+  },
+  "2026-12-16": {
+   "date": "2026-12-16",
+   "url": "https://t.me/kpszsu/105463",
+   "drones": 140,
+   "dronesDowned": 116,
+   "missiles": 0,
+   "missilesUncounted": true
+  },
+  "2026-12-17": {
+   "date": "2026-12-17",
+   "url": "https://t.me/kpszsu/105695",
+   "drones": 152,
+   "dronesDowned": 105,
+   "missiles": 0,
+   "missilesUncounted": false
+  },
+  "2026-12-18": {
+   "date": "2026-12-18",
+   "url": "https://t.me/kpszsu/105874",
+   "drones": 192,
+   "dronesDowned": 153,
+   "missiles": 0,
+   "missilesUncounted": false
+  },
+  "2026-12-19": {
+   "date": "2026-12-19",
+   "url": "https://t.me/kpszsu/106308",
+   "drones": 155,
+   "dronesDowned": 126,
+   "missiles": 3,
+   "missilesUncounted": false
+  },
+  "2026-12-20": {
+   "date": "2026-12-20",
+   "url": "https://t.me/kpszsu/106591",
+   "drones": 311,
+   "dronesDowned": 230,
+   "missiles": 0,
+   "missilesUncounted": false
+  },
+  "2026-12-21": {
+   "date": "2026-12-21",
+   "url": "https://t.me/kpszsu/106752",
+   "drones": 126,
+   "dronesDowned": 101,
+   "missiles": 0,
+   "missilesUncounted": false
+  },
+  "2026-12-22": {
+   "date": "2026-12-22",
+   "url": "https://t.me/kpszsu/106931",
+   "drones": 154,
+   "dronesDowned": 114,
+   "missiles": 0,
+   "missilesUncounted": false
+  }
+ },
+ "drafted": {}
+}
