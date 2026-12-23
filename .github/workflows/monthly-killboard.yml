@@ -1,0 +1,51 @@
+name: Monthly killboard totals
+
+# Collects the finished month on the 2nd and re-checks the last three months,
+# then again on the 16th, because USF sometimes revises its figures.
+
+on:
+  schedule:
+    - cron: '20 9 2,16 * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  monthly:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Install
+        working-directory: scripts
+        run: |
+          npm install
+          npx playwright install chromium --with-deps
+
+      - name: Test
+        working-directory: scripts
+        run: node --test
+
+      - name: Read month totals
+        working-directory: scripts
+        run: node monthly-killboard.js
+
+      - name: Commit if changed
+        if: always()
+        run: |
+          git config user.name  "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add -A data/killboard-monthly.json
+          if git diff --staged --quiet; then
+            echo "No changes"
+          else
+            git commit -m "Update monthly killboard totals"
+            git pull --rebase origin main
+            git push
+          fi

@@ -1,7 +1,8 @@
 /**
- * USF Pidrakhuyka reader, shared by scrape-usf.js and daily-summary.js.
+ * USF Pidrakhuyka reader, shared by scrape-usf.js, daily-summary.js and
+ * monthly-killboard.js.
  *
- * Reads the PREVIOUS day, not the current one. The default page shows the day
+ * For daily figures, read the PREVIOUS day, not the current one. The default page shows the day
  * in progress, so a morning scrape of it records only a few hours of activity.
  *
  * The numbers count up from zero when the page loads. We therefore wait until
@@ -11,7 +12,6 @@
 const { chromium } = require('@playwright/test');
 
 const BASE_URL = 'https://sbs-group.army/en/subdivision/usf_grouping';
-const PREV_DAY_URL = `${BASE_URL}/?period=prev_day`;
 
 // Labels have changed before ("damaged targets" became "targets hit" and
 // "strike flights" became "strike missions"), so accept both.
@@ -102,7 +102,7 @@ function readPage() {
   return { spans, rows };
 }
 
-async function attempt() {
+async function attempt(period) {
   const browser = await chromium.launch({
     headless: true,
     args: ['--no-sandbox', '--disable-setuid-sandbox'],
@@ -111,8 +111,7 @@ async function attempt() {
     const page = await browser.newPage({
       locale: 'en-US', timezoneId: 'Europe/Kyiv', viewport: { width: 1280, height: 900 },
     });
-    const date = kyivYesterday();
-    await page.goto(PREV_DAY_URL, { waitUntil: 'domcontentloaded', timeout: 60000 });
+    await page.goto(`${BASE_URL}/?period=${period}`, { waitUntil: 'domcontentloaded', timeout: 60000 });
 
     // Settled = valid, and identical across three reads two seconds apart.
     let last = '', same = 0, problems = ['page never settled'];
@@ -124,9 +123,8 @@ async function attempt() {
       last = now;
       problems = validate(data);
       if (same >= 2 && !problems.length) {
-        if (!page.url().includes('prev_day')) throw new Error(`site left the previous-day view: ${page.url()}`);
-        if (kyivYesterday() !== date) throw new Error('midnight passed in Kyiv during the scrape');
-        return { date, ...data };
+        if (!page.url().includes(`period=${period}`)) throw new Error(`site left the ${period} view: ${page.url()}`);
+        return data;
       }
     }
     throw new Error(`killboard failed checks: ${problems.join('; ')}`);
@@ -135,16 +133,24 @@ async function attempt() {
   }
 }
 
-async function scrapePreviousDay(tries = 3) {
+/** Reads one view of the killboard, such as "monthly_11" or "yearly_2025". */
+async function scrapePeriod(period, tries = 3) {
   for (let i = 1; ; i++) {
     try {
-      return await attempt();
+      return await attempt(period);
     } catch (err) {
-      console.error(`Killboard attempt ${i} failed: ${err.message}`);
+      console.error(`Killboard ${period}, attempt ${i} failed: ${err.message}`);
       if (i >= tries) throw err;
       await new Promise(r => setTimeout(r, 5000 * i));
     }
   }
 }
 
-module.exports = { BASE_URL, scrapePreviousDay, parseKillboard, validate, kyivYesterday, toNumber };
+async function scrapePreviousDay() {
+  const date = kyivYesterday();
+  const data = await scrapePeriod('prev_day');
+  if (kyivYesterday() !== date) throw new Error('midnight passed in Kyiv during the scrape');
+  return { date, ...data };
+}
+
+module.exports = { BASE_URL, scrapePeriod, scrapePreviousDay, parseKillboard, validate, kyivYesterday, toNumber };

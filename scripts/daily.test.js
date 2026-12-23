@@ -58,3 +58,19 @@ test('LinkedIn draft needs seven full days', () => {
   delete store.usf['2026-12-22'];
   assert.equal(draftLinkedIn(store, '2026-12-27'), null);
 });
+
+test('monthly job picks finished months only, across the new year', () => {
+  const { finishedMonths } = require('./monthly-killboard');
+  assert.deepEqual(finishedMonths('2027-01-01', 3), ['2026-12', '2026-11', '2026-10']);
+  assert.deepEqual(finishedMonths('2026-03-15'), ['2026-02', '2026-01']);
+});
+
+test('monthly job rejects a reading that looks like another month', () => {
+  const { suspicious } = require('./monthly-killboard');
+  const m = { hit: 60000, destroyed: 20000, strike: 130000, recon: 60000, personnel: 20000, killed: 7000, wounded: 13000 };
+  const store = { months: { '2026-11': m } };
+  assert.equal(suspicious('2026-11', { ...m, hit: 60100 }, store, {}), null);
+  assert.match(suspicious('2026-11', { ...m, hit: 40000 }, store, {}), /over 10%/);
+  assert.match(suspicious('2026-12', m, store, {}), /identical/);
+  assert.match(suspicious('2026-12', { ...m, hit: 5000 }, store, { a: { date: '2026-12-22', hit: 9000 } }), /daily scrapes/);
+});
