@@ -91,3 +91,26 @@ test('territory: nets gains and losses, rejects gaps and holds large revisions',
   assert.equal(store.months['2024-02'].net, 117.97);
   assert.equal(store.revisions.length, 1);
 });
+
+test('X request signing matches the published OAuth 1.0a example', () => {
+  const { oauthHeader } = require('./publish-post');
+  const h = oauthHeader('POST', 'https://api.x.com/1.1/statuses/update.json', {
+    apiKey: 'xvz1evFS4wEEPTGEFPHBog', apiSecret: 'kAcSOqF21Fu85e7zjz7ZN2U4ZRhfV3WpwPAoE3Z7kBw',
+    token: '370773112-GmHxMAgYyLbNEtIKZeRNFsMKPR9EyMZeS9weJAEb', tokenSecret: 'LswwdoUaIvS8ltyTt5jkRh4J50vUPVVHtR2YPi5kE',
+  }, 'kYjzVBB8Y0ZFabxSWbWovY3uYSQ2pTgmZeNu2VS4cg', 1318622958,
+  { status: 'Hello Ladies + Gentlemen, a signed OAuth request!', include_entities: 'true' });
+  // Value from docs.x.com, "Creating a signature".
+  assert.ok(h.includes(`oauth_signature="${encodeURIComponent('Ls93hJiZbQ3akF3HF3x1Bz8/zU4=')}"`), h);
+});
+
+test('publishing refuses old, missing and already posted drafts', () => {
+  const { pickDraft } = require('./publish-post');
+  const d = { '2026-12-28': { x: 'a', linkedin: 'b' }, '2026-12-29': { x: 'c' } };
+  assert.deepEqual(pickDraft(d, 'x', '2026-12-29'), { date: '2026-12-29', text: 'c' });
+  assert.equal(pickDraft(d, 'linkedin', '2026-12-30').text, 'b');
+  assert.throws(() => pickDraft(d, 'x', '2026-12-30'), /too old/);
+  assert.throws(() => pickDraft(d, 'linkedin', '2026-12-31'), /too old/);
+  assert.throws(() => pickDraft({}, 'x', '2026-12-29'), /no x draft/);
+  d['2026-12-29'].posted = { x: { url: 'u' } };
+  assert.throws(() => pickDraft(d, 'x', '2026-12-29'), /already posted/);
+});

@@ -1,7 +1,8 @@
 name: Daily summary and post drafts
 
 # Updates data/daily.json (the website's latest-day panel) and writes post
-# drafts to the run's summary page. It does not publish to X or LinkedIn.
+# drafts to the run's summary page. It does not publish to X or LinkedIn:
+# that is publish-post.yml, which only runs when someone presses the button.
 
 on:
   schedule:
@@ -46,7 +47,7 @@ jobs:
         run: |
           git config user.name  "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add data/daily.json
+          git add data/daily.json data/drafts.json
           if git diff --staged --quiet; then
             echo "No changes"
           else
