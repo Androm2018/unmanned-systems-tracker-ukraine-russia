@@ -30,20 +30,24 @@ function draftX(a, u) {
   const stopped = a.dronesDowned === null ? '' : ` Air defences stopped ${n(a.dronesDowned)} of the drones.`;
   const attack = [
     `Russia launched ${n(a.drones)} drones${m} at Ukraine overnight into ${day(a.date)}.${stopped}`,
-    `${n(a.drones)} drones${m}. That is what Russia launched at Ukraine overnight into ${day(a.date)}.${stopped}`,
+    `Overnight into ${day(a.date)}, Russia sent ${n(a.drones)} drones${m}.${stopped}`,
     `Overnight into ${day(a.date)}, Ukraine faced ${n(a.drones)} drones${m}.${stopped}`,
   ];
+  // Targets hit per strike mission. One mission can hit more than one target,
+  // so this is a ratio, not the share of missions that succeeded.
+  const rate = `Hit rate: ${Math.round((u.hit / u.strike) * 100)}%.`;
   const reply = [
-    `On ${day(u.date)}, Ukraine's drone forces reported ${n(u.strike)} strike missions and ${n(u.hit)} targets hit.`,
-    `Ukraine's drone forces reported ${n(u.hit)} targets hit on ${day(u.date)}, from ${n(u.strike)} strike missions.`,
-    `Ukraine's drone forces flew ${n(u.strike)} strike missions on ${day(u.date)}, by their count. Targets hit: ${n(u.hit)}.`,
-    `Targets hit by Ukraine's drone forces on ${day(u.date)}: ${n(u.hit)}, of which ${n(u.destroyed)} destroyed, by their count.`,
+    `On ${day(u.date)}, Ukraine's drone forces reported ${n(u.strike)} strike missions and ${n(u.hit)} targets hit. ${rate}`,
+    `Ukraine's drone forces reported ${n(u.hit)} targets hit on ${day(u.date)}, from ${n(u.strike)} strike missions. ${rate}`,
+    `Ukraine's drone forces flew ${n(u.strike)} strike missions on ${day(u.date)}, by their count. Targets hit: ${n(u.hit)}. ${rate}`,
+    `By their count, Ukraine's drone forces hit ${n(u.hit)} targets in ${n(u.strike)} strike missions on ${day(u.date)}. ${rate}`,
   ];
   // Two lists of different lengths give twelve combinations before a repeat.
   const k = Math.round(Date.parse(`${a.date}T12:00:00Z`) / 864e5);
   const links = `Data: ${SITE}\nDonate: ${DONATE}`;
-  const text = `${attack[k % attack.length]}\n\n${reply[k % reply.length]}\n\n${links}`;
-  if (xLength(text) <= 280) return text;
+  const build = i => `${attack[i % attack.length]}\n\n${reply[i % reply.length]}\n\n${links}`;
+  // Start from today's variant and take the first that fits.
+  for (let i = k; i < k + 12; i++) if (xLength(build(i)) <= 280) return build(i);
   const short = `Overnight into ${day(a.date)}: ${n(a.drones)} drones${m} launched at Ukraine.\n\n${reply[0]}\n\n${links}`;
   if (xLength(short) > 280) throw new Error('X draft is over 280 characters');
   return short;

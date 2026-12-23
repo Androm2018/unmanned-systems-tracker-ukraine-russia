@@ -42,6 +42,7 @@ test('every X variant fits, carries both links and has no em dash', () => {
     assert.ok(xLength(x) <= 280, `${xLength(x)}: ${x}`);
     assert.match(x, /unmannedsystemstracker\.com/);
     assert.match(x, /u24\.gov\.ua/);
+    assert.match(x, /Hit rate: 83%\./);
     assert.doesNotMatch(x, /—/);
   }
 });
