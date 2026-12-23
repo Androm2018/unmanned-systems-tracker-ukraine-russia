@@ -14,7 +14,7 @@ A public OSINT intelligence product tracking unmanned systems and related data f
 - **UGV Operations** — Ground robot combat missions logged via Ukraine's DELTA battlefield management system
 - **UAV Kill Board** — USF Pidrakhuyka-verified FPV strike flights, personnel hits, and vehicle destructions
 - **Air Defence** — 100,000+ aerial attacks on Ukraine tracked by weapon type, with daily auto-updating
-- **Russian Losses & Advance** — Confirmed KIA (Mediazona/BBC), equipment losses (Oryx), and territorial advance (Black Bird Group / DeepState)
+- **Russian Losses & Advance** — Confirmed KIA (Mediazona/BBC), equipment losses (Oryx), and territorial advance (DeepState)
 - **Original Analyses** — Six data-driven research analyses on interception rates, saturation thresholds, targeting doctrine, and more
 - **Deep Strike Research** — Password-protected working research on Ukrainian long-range corridor analysis and Logistics Lockdown campaign
 

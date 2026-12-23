@@ -4,11 +4,11 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Russian Losses & Advance — Ukraine War Unmanned Systems Tracker</title>
-<meta name="description" content="Russian military equipment losses, personnel KIA, air defence attrition, and territorial advance data. Sourced from Mediazona/BBC, Oryx, DIA, CSIS and Black Bird Group. Updated quarterly.">
+<meta name="description" content="Russian military equipment losses, personnel KIA, air defence attrition, and territorial advance data. Sourced from Mediazona/BBC, Oryx, DIA, CSIS and DeepState.">
 <meta name="author" content="Andro Mathewson">
 <link rel="canonical" href="https://unmannedsystemstracker.com/russian-losses/">
 <meta property="og:title" content="Russian Losses & Advance — Ukraine War Unmanned Systems Tracker">
-<meta property="og:description" content="Russian military equipment losses, personnel KIA, air defence attrition, and territorial advance data. Sourced from Mediazona/BBC, Oryx, DIA, CSIS and Black Bird Group. Updated quarterly.">
+<meta property="og:description" content="Russian military equipment losses, personnel KIA, air defence attrition, and territorial advance data. Sourced from Mediazona/BBC, Oryx, DIA, CSIS and DeepState.">
 <meta property="og:image" content="https://unmannedsystemstracker.com/preview.png">
 <meta property="og:url" content="https://unmannedsystemstracker.com/russian-losses/">
 <meta property="og:type" content="website">
@@ -415,18 +415,18 @@ th[onclick]:focus-visible,[role="button"]:focus-visible{outline:2px solid var(--
   <div class="data-section">
     <div class="data-section-title">Key findings</div>
     <div class="insight-block"><div class="insight-label">200,000+ confirmed Russian KIA</div><div class="insight-text">Mediazona/BBC News has confirmed over 200,186 Russian soldiers killed by name — using obituaries, social media, and official sources cross-referenced against the National Probate Registry. Statistical modelling by Meduza/Mediazona suggests actual total deaths are 3–5× higher. These figures make the Russia-Ukraine war the deadliest conflict in Europe since the Second World War.</div></div>
-    <div class="insight-block"><div class="insight-label">Territorial advance compressing</div><div class="insight-text">Russian net monthly territorial advance fell from a peak of 750 km² in November 2024 to 25 km² in March 2026, with February 2026 recording a net Russian loss of 37 km² — the first month of negative advance in the dataset. The compression correlates with the scaling of Ukrainian FPV operations and USF institutional development.</div></div>
+    <div class="insight-block"><div class="insight-label">Territorial advance compressing</div><div class="insight-text">Russia gained a net 1,048 km² of Ukrainian territory between January and November 2026. Over the same months of 2025 it gained 3,894 km². The monthly peak was 731 km² in November 2024. The low was 5 km² in August 2026, when Russia took 133 km² and Ukraine retook 128. The advance has slowed but not reversed: no month since January 2024 shows a net Russian loss, and November 2026 rose to 108 km². The slowdown coincides with the scaling of Ukrainian FPV operations and USF institutional development. That is a correlation, not proof of cause. Source: DeepState Map, processed by visua.no.</div></div>
     <div class="insight-block"><div class="insight-label">Air defence attrition accelerating</div><div class="insight-text">Verified Ukrainian strikes on Russian air defence infrastructure have destroyed or damaged hundreds of SAM launchers, radars, and command systems since 2022. Progressive degradation of Russia's layered air defence has enabled Ukrainian long-range drone operations to penetrate deeper into Russian territory at higher success rates.</div></div>
   </div>
 
   <div class="data-section">
     <div class="data-section-title">Live data — losses and advance</div>
-    <div id="kb-grid" class="kb-grid"><div class="state-box"><div class="spinner"></div><br>Loading…</div></div>
+    <div id="kb-grid"><a class="btn" href="/#rl" style="text-decoration:none">Open the live losses and territory charts →</a></div>
   </div>
 
   <div class="data-section">
     <div class="data-section-title">Methodology & data sources</div>
-    <p style="font-family:var(--body);font-size:0.78rem;color:var(--text3);line-height:1.7">Personnel KIA: Mediazona/BBC News confirmed-by-name list. Statistical estimates: Meduza/Mediazona probate registry model. Equipment losses: Oryx photo-confirmed (ceased 2025), supplemented by DIA and CSIS estimates. Territorial advance: Black Bird Group / DeepState, updated quarterly. Data compiled by Andro Mathewson, PhD Candidate in War Studies, King's College London.</p>
+    <p style="font-family:var(--body);font-size:0.78rem;color:var(--text3);line-height:1.7">Personnel KIA: Mediazona/BBC News confirmed-by-name list. Statistical estimates: Meduza/Mediazona probate registry model. Equipment losses: Oryx photo-confirmed (ceased 2025), supplemented by DIA and CSIS estimates. Territorial advance: DeepState Map, processed by visua.no, updated monthly. Data compiled by Andro Mathewson, PhD Candidate in War Studies, King's College London.</p>
   </div>
 </div>
 <script>
@@ -683,10 +683,7 @@ function renderKillBoard(){
     <canvas id="territorial-chart" height="110"></canvas>
   </div>
   <div style="font-family:var(--mono);font-size:0.75rem;color:var(--text3);margin-bottom:24px;line-height:1.7">
-    Source: <a href="https://x.com/JohnH105/status/2041507796378656972" target="_blank" rel="noopener" class="src-link">Black Bird Group, March 2026 ↗</a> · Based on DeepState / ISW data · km² net monthly change in Russian-controlled Ukrainian territory ·
-    <span style="color:#e74c3c">■</span> Russian gain &nbsp;
-    <span style="color:#6bbf78">■</span> Ukrainian gain ·
-    Updated manually each quarter alongside killboard data · Last updated: Q1 2026
+    Source: <a href="https://visua.no/en/charts/deepstate-gross-flows/" target="_blank" rel="noopener" class="src-link">DeepState Map, processed by visua.no ↗</a> (CC BY 4.0) · net km² change in Russian-controlled Ukrainian territory
   </div>
 
     <div class="kb-section-title">EQUIPMENT BREAKDOWN (ORYX PHOTO-CONFIRMED)</div>

@@ -21,7 +21,7 @@ Under the following terms:
 Full license text: https://creativecommons.org/licenses/by-nc/4.0/legalcode
 
 Note on data sources: Raw data from third-party sources (Ukrainian Air Force,
-Mediazona/BBC, Petro Ivaniuk, Black Bird Group, USF Pidrakhuyka) is subject
+Mediazona/BBC, Petro Ivaniuk, DeepState, visua.no, USF Pidrakhuyka) is subject
 to their respective licenses and terms of use. This license applies to
 original analytical work, code, and curation by Andro Mathewson.
 
