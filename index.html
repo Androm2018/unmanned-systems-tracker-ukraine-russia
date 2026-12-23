@@ -1119,7 +1119,7 @@ th[onclick]:focus-visible,[role="button"]:focus-visible{outline:2px solid var(--
       <div class="stat-v" id="is-rl-kia">490,000+</div>
       <div class="stat-l">Russian military dead</div>
       <div class="stat-note">Leaked Rosstat death registry, analysed by Mediazona and Meduza &middot; registered to 29 Sep 2026</div>
-      <div class="stat-note">~700,000 once delayed and missing registrations are allowed for &middot; 285,023 named and verified individually</div>
+      <div class="stat-note">~720,000 estimated dead, including the missing and deaths not yet registered &middot; 300,131 named and verified individually</div>
     </div>
   </div>
 
@@ -1427,7 +1427,7 @@ th[onclick]:focus-visible,[role="button"]:focus-visible{outline:2px solid var(--
   <div class="section-header">
     <div>
       <div class="section-title">Russian <span>Losses</span></div>
-      <div class="section-sub">CONFIRMED & ESTIMATED RUSSIAN MILITARY EQUIPMENT AND PERSONNEL LOSSES · FEBRUARY 2022 TO PRESENT · <span id="rl-indicator" style="color:var(--accent3)">—</span> &nbsp;·&nbsp; <span style="color:var(--accent3)">UPDATED: Nov 2026</span></div>
+      <div class="section-sub">CONFIRMED & ESTIMATED RUSSIAN MILITARY EQUIPMENT AND PERSONNEL LOSSES · FEBRUARY 2022 TO PRESENT · <span id="rl-indicator" style="color:var(--accent3)">—</span> &nbsp;·&nbsp; <span style="color:var(--accent3)">UPDATED: Dec 2026</span></div>
     </div>
   </div>
   <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px">
@@ -1435,7 +1435,7 @@ th[onclick]:focus-visible,[role="button"]:focus-visible{outline:2px solid var(--
     <button class="btn" onclick="showTabById('usv')" style="font-size:0.75rem;padding:4px 10px">USV Strikes →</button>
     <button class="btn" onclick="showTabById('sources')" style="font-size:0.75rem;padding:4px 10px">Sources →</button>
   </div>
-  <div class="disclaimer">&#9888; <b>Notice.</b> Killed figures use the Mediazona and BBC News Russian confirmed-by-name method. Equipment losses use Oryx photo-confirmed figures where available, supplemented by DIA and CSIS estimates. Oryx stopped updating in 2025. All figures are floors, not ceilings.</div>
+  <div class="disclaimer">&#9888; <b>Notice.</b> Confirmed killed figures use the Mediazona and BBC News Russian by-name method. Equipment losses use Oryx photo-confirmed figures where available, supplemented by DIA and CSIS estimates. Oryx stopped updating in 2025. Counts are floors, not ceilings. Estimates are labelled as such.</div>
   <div class="kb-section-title">HEADLINE FIGURES</div>
   <div class="kb-grid" id="kb-cards"><div class="state-box" style="grid-column:1/-1"><div class="spinner"></div><br>LOADING…</div></div>
   <div id="kb-breakdown"></div>
@@ -1677,7 +1677,7 @@ th[onclick]:focus-visible,[role="button"]:focus-visible{outline:2px solid var(--
         <span class="source-card-icon">📊</span>
         <div><div class="source-card-name">Meduza</div><div class="source-card-type">Statistical KIA estimates</div></div>
       </div>
-      <p class="source-card-desc">Works with Mediazona on probate-registry and now death-registry estimates of total Russian deaths. The source for the 490,000 figure.</p>
+      <p class="source-card-desc">Works with Mediazona on probate-registry and now death-registry estimates of total Russian deaths. The source for the 490,000 and 720,000 figures.</p>
       <a href="https://meduza.io/en" target="_blank" rel="noopener" class="source-card-link">meduza.io ↗</a>
     </div>
     <div class="source-card">
@@ -2761,8 +2761,9 @@ const EMBEDDED_UGV=[
   {date:"2026-10-28",side:"Ukraine",system:"28 mixed UGVs",op:"Largest all-UGV ground assault recorded",loc:"Druzheliubivka, Kharkiv Oblast (Lyman axis)",outcome:"Assault repelled",notes:"At least 28 UGVs of the 3rd Assault Brigade advanced with no accompanying infantry: 8 kamikaze variants, 2 with automatic grenade launchers and 18 carrying pairs of single-shot grenade launchers. Russian forces spotted the column at distance and broke it up with FPV drones. It is not clear whether any robot reached firing range. Documented from Russian footage; Russian sources place it on the Lyman axis, Ukrainian reporting near Druzheliubivka.",src:"https://euromaidanpress.com/2026/11/06/28-ugv-assault/",srcl:"Euromaidan Press"},
 ];
 const EMBEDDED_KB=[
-    {section:"card",label:"Registered military deaths (Rosstat leak)",value:"490,000+",color:"red",sub:"Deaths officially registered in Russia's civil death registry and identified as military, to 29 September 2026. Meduza and Mediazona analysed the leaked dataset of 11.66 million records and state they are confident it is genuine: 95.1 per cent of soldiers on their own named list appear in it, 97 per cent of record numbers cited in court rulings were found, and the ratio of non-military male to female deaths holds at pre-war levels, which rules out civilian deaths being relabelled. The Insider, Novaya Gazeta Europe and IStories reached similar counts independently. Allowing for delayed registration and the missing, Meduza and Mediazona put the real toll at around 700,000, and at 720,000 or more by autumn 2026. The leak has not been authenticated by any party with access to the original systems.",source:"Mediazona / Meduza, 23 Nov 2026"},
-  {section:"card",label:"Confirmed KIA (named, verified)",value:"285,023",color:"red",sub:"Individual soldiers confirmed dead by name via obituaries, social media & official sources. As of 30 Oct 2026. BBC Russian and Mediazona put list coverage at 45 to 55 per cent of the dead, implying 518,000 to 633,000. This is a floor, not a total: it counts only the dead who could be individually identified, and the real figure is substantially higher.",source:"Mediazona / BBC News Russian \u00b7 200.zona.media \u00b7 Updated 23 Oct 2026"},
+    {section:"card",label:"Registered military deaths (Rosstat leak)",value:"490,000+",color:"red",sub:"Deaths officially registered in Russia's civil death registry and identified as military, to 29 September 2026. Meduza and Mediazona analysed the leaked dataset of 11.66 million records and state they are confident it is genuine: 95.1 per cent of soldiers on their own named list appear in it, 97 per cent of record numbers cited in court rulings were found, and the ratio of non-military male to female deaths holds at pre-war levels, which rules out civilian deaths being relabelled. The Insider, Novaya Gazeta Europe and IStories reached similar counts independently. This is a count of registrations, not the full toll: see the 720,000 estimate. The leak has not been authenticated by any party with access to the original systems.",source:"Mediazona / Meduza, 23 Nov 2026"},
+  {section:"card",label:"Estimated deaths incl. missing (Rosstat leak)",value:"~720,000",color:"red",sub:"Meduza and Mediazona estimate of all Russian military deaths by the start of autumn 2026. It starts from the 490,000 registered deaths and adds those not yet registered, mainly missing soldiers presumed dead. An estimate, not a count: registration lags by months, and the missing are modelled from notices posted by relatives.",source:"Meduza / Mediazona, 23 Nov 2026"},
+  {section:"card",label:"Confirmed KIA (named, verified)",value:"300,131",color:"red",sub:"Individual soldiers confirmed dead by name via obituaries, social media & official sources. As of 18 Dec 2026. Mediazona says the list covers less than half of the dead. This is a floor, not a total: it counts only the dead who could be individually identified, and the real figure is substantially higher.",source:"Mediazona / BBC News Russian \u00b7 200.zona.media \u00b7 Updated 18 Dec 2026"},
   {section:"card",label:"Statistical KIA estimate",value:"~352,000",color:"red",sub:"Total deaths estimated via National Probate Registry excess mortality model to end of 2025. Does not include foreign nationals fighting for Russia.",source:"Meduza / Mediazona probate registry analysis · May 2026"},
   {section:"card",label:"UK Intelligence estimate",value:"~500,000",color:"red",sub:"Highest on-the-record government estimate of total Russian military deaths since the war began. Includes killed and died of wounds.",source:"British Intelligence (GCHQ/DI) · May 2026"},
   {section:"card",label:"Modelled KIA estimate (The Economist)",value:"374,000\u2013770,000",color:"red",sub:"Statistical model combining Western intelligence, defence ministry and independent researcher data, cross-checked against The Economist's own war tracker. Total casualties including wounded estimated at 1.4\u20132.1 million. A modelled range, not a count: the width of the interval is the uncertainty, and it should not be compared like-for-like with the named figure above.",source:"The Economist \u00b7 30 Oct 2026"},
