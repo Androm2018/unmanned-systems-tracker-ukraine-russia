@@ -74,3 +74,20 @@ test('monthly job rejects a reading that looks like another month', () => {
   assert.match(suspicious('2026-12', m, store, {}), /identical/);
   assert.match(suspicious('2026-12', { ...m, hit: 5000 }, store, { a: { date: '2026-12-22', hit: 9000 } }), /daily scrapes/);
 });
+
+test('territory: nets gains and losses, rejects gaps and holds large revisions', () => {
+  const { parseCsv, checkComplete, merge } = require('./monthly-territory');
+  const head = 'month,gained_km2,lost_km2\n';
+  const m = parseCsv(head + '2023-12,79.50,-5.04\n2024-01,52.50,-12.04\n2024-02,125.70,-7.73');
+  assert.equal(m['2024-01'].net, 40.46);
+  assert.equal(m['2023-12'], undefined);
+  checkComplete(m);
+  assert.throws(() => checkComplete(parseCsv(head + '2024-01,1,-1\n2024-03,1,-1')), /2024-02 is missing/);
+  assert.throws(() => parseCsv(head + '2024-01,,-1'), /bad row/);
+  const store = { months: structuredClone(m), revisions: [] };
+  const fresh = parseCsv(head + '2024-01,54.50,-12.04\n2024-02,325.70,-7.73');
+  assert.equal(merge(store, fresh, '2026-12-23').length, 1);
+  assert.equal(store.months['2024-01'].net, 42.46);
+  assert.equal(store.months['2024-02'].net, 117.97);
+  assert.equal(store.revisions.length, 1);
+});

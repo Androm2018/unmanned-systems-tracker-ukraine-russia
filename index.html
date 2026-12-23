@@ -1134,14 +1134,14 @@ th[onclick]:focus-visible,[role="button"]:focus-visible{outline:2px solid var(--
     <span class="sdiv-num">01</span>
     <span class="sdiv-label">Key Trends</span>
     <div class="sdiv-line"></div>
-    <span style="font-family:var(--M2);font-size:0.75rem;color:var(--text3)">Jun 2025–Nov 2026</span>
+    <span style="font-family:var(--M2);font-size:0.75rem;color:var(--text3)"><span class="compare-range">Jun 2025–Nov 2026</span></span>
   </div>
 
   <div class="new-chart-panel reveal">
     <div class="new-chart-header" style="flex-direction:column;align-items:flex-start;gap:10px">
       <div style="display:flex;align-items:center;justify-content:space-between;width:100%;flex-wrap:wrap;gap:8px">
         <div class="new-chart-title">Compare tracker datasets</div>
-        <div style="font-family:var(--mono);font-size:0.75rem;color:var(--text3);letter-spacing:0.06em">Select two metrics · Jun 2025–Nov 2026</div>
+        <div style="font-family:var(--mono);font-size:0.75rem;color:var(--text3);letter-spacing:0.06em">Select two metrics · <span class="compare-range">Jun 2025–Nov 2026</span></div>
       </div>
       <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
         <div style="display:flex;align-items:center;gap:6px">
@@ -1908,6 +1908,11 @@ const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzWLX6DF8VxV41OQt4rU
 //  STATE
 // ═══════════════════════════════════════════════════════════
 let USV_DATA=[], UGV_DATA=[], UAV_DATA=[], KB_DATA=[], AIRDEF_DATA=[];
+// Net km² per month. Fallback copy of data/territory-monthly.json, refreshed by monthly-series.js.
+// base: km² occupied at the end of December 2023.
+var TERRITORY={base:110306,
+  months:['2024-01', '2024-02', '2024-03', '2024-04', '2024-05', '2024-06', '2024-07', '2024-08', '2024-09', '2024-10', '2024-11', '2024-12', '2025-01', '2025-02', '2025-03', '2025-04', '2025-05', '2025-06', '2025-07', '2025-08', '2025-09', '2025-10', '2025-11', '2025-12', '2026-01', '2026-02', '2026-03', '2026-04', '2026-05', '2026-06', '2026-07', '2026-08', '2026-09', '2026-10', '2026-11'],
+  net:[40, 118, 39, 131, 307, 115, 181, 363, 397, 503, 731, 394, 326, 192, 134, 187, 440, 557, 564, 464, 258, 267, 505, 446, 245, 126, 160, 141, 14, 84, 36, 5, 66, 63, 108]};
 // Neutralised = kinetically destroyed + suppressed by EW (not_reach_goal).
 // The Ukrainian Air Force reported these separately Oct 2024–Jul 2025 and merged
 // them into a single figure thereafter, so destroyed alone is not comparable over time.
@@ -2645,12 +2650,12 @@ function renderKillBoard(){
     </div>`).join('');
   document.getElementById('kb-breakdown').innerHTML=stats.length?`
     <!-- TERRITORIAL GAINS SECTION -->
-  <div class="kb-section-title" style="margin-top:28px">RUSSIAN NET MONTHLY TERRITORIAL ADVANCE · JAN 2024 – NOV 2026</div>
+  <div class="kb-section-title" style="margin-top:28px">RUSSIAN NET MONTHLY TERRITORIAL ADVANCE · <span id="terr-range">${typeof terrRange==='function'?terrRange():''}</span></div>
   <div style="background:var(--bg2);border:1px solid var(--border);padding:16px 18px;margin-bottom:6px">
     <canvas id="territorial-chart" height="110"></canvas>
   </div>
-  <div style="font-family:var(--mono);font-size:0.75rem;color:var(--text3);margin-bottom:24px;line-height:1.7">Source: <a href="https://visua.no/en/charts/deepstate-gross-flows/" target="_blank" rel="noopener" class="src-link">DeepState monthly flows &#8599;</a> &middot; net km&sup2; change in Russian-controlled territory &middot;
-    <span style="color:#e74c3c">&#9632;</span> Russian gain &nbsp;<span style="color:#6bbf78">&#9632;</span> Ukrainian gain &middot; December 2026<br>
+  <div style="font-family:var(--mono);font-size:0.75rem;color:var(--text3);margin-bottom:24px;line-height:1.7">Source: <a href="https://visua.no/en/charts/deepstate-gross-flows/" target="_blank" rel="noopener" class="src-link">DeepState Map, processed by visua.no &#8599;</a> (CC BY 4.0), updated monthly &middot; net km&sup2; change in Russian-controlled territory &middot;
+    <span style="color:#e74c3c">&#9632;</span> Russian gain &nbsp;<span style="color:#6bbf78">&#9632;</span> Ukrainian gain<br>
     <b>Corrected December 2026.</b> This chart showed gross Russian gains under a net heading from 26 November. July, August and September 2026 read 63, 124 and 154&nbsp;km&sup2;; the net figures are 36, 5 and 66. In August Russia took 133 and Ukraine retook 128. Rebuilt on net throughout, one source, replacing the Black Bird Group figures to May 2026.<br>
     <b>Method.</b> Each month's last DeepState map against the previous month's, geodesic km&sup2;, excluding Crimea, the pre-2022 LPR and DPR areas and Kursk. Reconciles to DeepState's published Jan&ndash;Nov 2026 totals of 1,590 gained and 542 lost. No month since January 2024 is a net Ukrainian gain on this measure. ISW and Molin count differently and do not reconcile.</div>
 
@@ -3691,6 +3696,10 @@ function buildCorridorChart(){
     }
   });
 }
+function terrRange(){
+  const f=m=>new Date(+m.slice(0,4),+m.slice(5)-1).toLocaleDateString('en-GB',{month:'long',year:'numeric'}).toUpperCase();
+  return f(TERRITORY.months[0])+' – '+f(TERRITORY.months[TERRITORY.months.length-1]);
+}
 function buildTerritorialChart(){
   const el=document.getElementById('territorial-chart');
   if(!el)return;
@@ -3700,9 +3709,10 @@ function buildTerritorialChart(){
   }
   if(el._chart)el._chart.destroy();
 
-  const labels=['2024-01', '2024-02', '2024-03', '2024-04', '2024-05', '2024-06', '2024-07', '2024-08', '2024-09', '2024-10', '2024-11', '2024-12', '2025-01', '2025-02', '2025-03', '2025-04', '2025-05', '2025-06', '2025-07', '2025-08', '2025-09', '2025-10', '2025-11', '2025-12', '2026-01', '2026-02', '2026-03', '2026-04', '2026-05', '2026-06', '2026-07', '2026-08', '2026-09', '2026-10', '2026-11'];
-  const changes=[40, 118, 39, 131, 307, 115, 181, 363, 397, 503, 731, 394, 326, 192, 134, 187, 440, 557, 564, 464, 258, 267, 505, 446, 245, 126, 160, 141, 14, 84, 36, 5, 66, 63, 108];
-  const totals=[110346, 110464, 110503, 110634, 110941, 111056, 111237, 111600, 111997, 112500, 113231, 113625, 113951, 114143, 114277, 114464, 114904, 115461, 116025, 116489, 116747, 117014, 117519, 117965, 118210, 118336, 118496, 118637, 118651, 118735, 118771, 118776, 118842, 118905, 119013];
+  const labels=TERRITORY.months;
+  const changes=TERRITORY.net;
+  let run=TERRITORY.base;
+  const totals=changes.map(v=>run+=v);
   const barColors=changes.map(v=>v<0?'rgba(107,191,120,0.85)':'rgba(231,76,60,0.75)');
 
   const fmtLabel=ym=>{
@@ -4444,15 +4454,15 @@ function filterAnalyses(cat, btn){
 // ═══════════════════════════════════════════════════════
 
 // Shared monthly data for compare tool
-const COMPARE_MONTHS = ['2025-06','2025-07','2025-08','2025-09','2025-10','2025-11','2025-12','2026-01','2026-02','2026-03','2026-04','2026-05','2026-06','2026-07','2026-08'];
+const COMPARE_MONTHS = ['2025-06','2025-07','2025-08','2025-09','2025-10','2025-11','2025-12','2026-01','2026-02','2026-03','2026-04','2026-05','2026-06','2026-07','2026-08','2026-09','2026-10','2026-11'];
 const COMPARE_LABELS = ['Jun 25','Jul 25','Aug 25','Sep 25','Oct 25','Nov 25','Dec 25','Jan 26','Feb 26','Mar 26','Apr 26','May 26','Jun 26','Jul 26','Aug 26','Sep 26','Oct 26','Nov 26'];
 
 const COMPARE_DATA = {
   terr:     [557, 564, 464, 258, 267, 505, 446, 245, 126, 160, 141, 14, 84, 36, 5, 66, 63, 108],
   pers:     [4521,5134,5354,6659,8060,8473,12037,9381,8672,10513,10581,9617,9866,11609,11010,13468,16796,20025],
   strikes:  [49874,55853,58778,60781,65514,64437,72091,71615,64390,86982,95172,113332,118954,128254,144326,151654,154080,129973],
-  intercept:[87,88,84,87,80,83,81,84,87,90,89,92,90,87,83,83,86,85],
-  launched: [5374,7853,4462,6022,5932,5802,5830,4979,6030,6757,8187,10098,7904,7519,7224,8111,7866,7059],
+  intercept:[87,88,84,87,80,83,81,84,87,90,89,92,90,87,83,83,86,84],
+  launched: [5374,6688,4462,6020,5932,5802,5830,4979,6030,8035,8187,10098,7904,7519,7207,8111,7866,7524],
 };
 
 const COMPARE_LABELS_MAP = {
@@ -4666,7 +4676,8 @@ function renderAirDefChartSlice(startIdx, endIdx){
   setTimeout(()=>targets.forEach(el=>el.classList.add('visible')),3000);
 })();
 </script>
-<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a69f0928ce3d6bb0',t:'MTc5NzI3MDQ2Nw=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a69f0928ce3d6bb0',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script><script src="/killboard-monthly.js" defer></script>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a69f0928ce3d6bb0',t:'MTc5NzI3MDQ2Nw=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a69f0928ce3d6bb0',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script><script src="/monthly-series.js" defer></script>
+<script src="/killboard-monthly.js" defer></script>
 <script src="/latest-day.js" defer></script>
 </body>
 </html>

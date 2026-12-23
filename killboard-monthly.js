@@ -53,13 +53,8 @@
       EMBEDDED_UAV.splice(0, EMBEDDED_UAV.length, ...build(store));
       UAV_DATA = EMBEDDED_UAV;
 
-      // The overview comparison chart holds one value per month label.
-      months.forEach(m => {
-        const i = COMPARE_LABELS.indexOf(fmt(m + '-01', { month: 'short' }).slice(0, 3) + ' ' + m.slice(2, 4));
-        if (i < 0) return;
-        COMPARE_DATA.pers[i] = store.months[m].personnel;
-        COMPARE_DATA.strikes[i] = store.months[m].strike;
-      });
+      setCompareSeries('pers', Object.fromEntries(months.map(m => [m, store.months[m].personnel])));
+      setCompareSeries('strikes', Object.fromEntries(months.map(m => [m, store.months[m].strike])));
 
       const [y, mo] = months[months.length - 1].split('-').map(Number);
       const end = new Date(Date.UTC(y, mo, 0, 12)).toISOString().slice(0, 10);
@@ -71,7 +66,6 @@
 
       renderUAV();
       buildUAVChart();
-      if (typeof buildCompareChart === 'function') buildCompareChart();
     } catch (e) {
       console.warn('Monthly killboard unavailable, using embedded figures:', e.message);
     }

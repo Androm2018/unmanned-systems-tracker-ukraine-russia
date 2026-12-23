@@ -1,0 +1,50 @@
+name: Monthly territory
+
+# visua.no publishes each month by about the middle of the next one, so try
+# several times. Later runs also pick up revisions to earlier months.
+
+on:
+  schedule:
+    - cron: '40 9 3,10,17,24 * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  territory:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Install
+        working-directory: scripts
+        run: |
+          npm install
+
+      - name: Test
+        working-directory: scripts
+        run: node --test
+
+      - name: Read monthly territory
+        working-directory: scripts
+        run: node monthly-territory.js
+
+      - name: Commit if changed
+        if: always()
+        run: |
+          git config user.name  "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add -A data/territory-monthly.json
+          if git diff --staged --quiet; then
+            echo "No changes"
+          else
+            git commit -m "Update monthly territory"
+            git pull --rebase origin main
+            git push
+          fi

@@ -44,9 +44,9 @@ Google Sheets (data backend)
 
 | Dataset | Source | Update cadence |
 |---|---|---|
-| UAV kill board | USF Pidrakhuyka | Manual — quarterly |
+| UAV kill board | USF Pidrakhuyka | Daily and monthly (automated) |
 | Air defence | Petro Ivaniuk / Ukrainian Air Force | Daily (automated) |
-| Territorial advance | Black Bird Group / DeepState | Manual — quarterly |
+| Territorial advance | DeepState Map, processed by visua.no (CC BY 4.0) | Monthly (automated) |
 | Russian KIA | Mediazona / BBC News | Manual — as published |
 | Equipment losses | Oryx | Manual — as published |
 | USV/UGV events | Compiled from OSINT sources | Manual — ongoing |
