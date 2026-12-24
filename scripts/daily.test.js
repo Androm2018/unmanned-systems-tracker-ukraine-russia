@@ -47,6 +47,17 @@ test('every X variant fits, carries both links and has no em dash', () => {
   }
 });
 
+test('X drafts fit when the Air Force gives exact hours', () => {
+  for (let i = 0; i < 12; i++) {
+    const date = shift('2026-12-20', i);
+    const x = draftX({ date, from: { day: shift(date, -1), time: '18:00' }, to: { day: date, time: '14:00' },
+      drones: 1311, dronesDowned: 1230, missiles: 136, missilesUncounted: true },
+    { date: shift(date, -1), strike: 14235, hit: 11779, destroyed: 1675 });
+    assert.ok(xLength(x) <= 280, String(xLength(x)));
+    assert.match(x, /1,230 drones stopped/);
+  }
+});
+
 test('LinkedIn draft needs seven full days', () => {
   const store = { usf: {}, airForce: {} };
   for (let i = 0; i < 7; i++) {
@@ -55,6 +66,8 @@ test('LinkedIn draft needs seven full days', () => {
     store.usf[d] = { date: d, strike: 4000, hit: 2000 };
   }
   assert.match(draftLinkedIn(store, '2026-12-27'), /launched 721 drones/);
+  delete store.airForce['2026-12-25'];
+  assert.match(draftLinkedIn(store, '2026-12-27'), /for 1 of the seven nights/);
   delete store.usf['2026-12-22'];
   assert.equal(draftLinkedIn(store, '2026-12-27'), null);
 });
@@ -105,12 +118,29 @@ test('X request signing matches the published OAuth 1.0a example', () => {
 
 test('publishing refuses old, missing and already posted drafts', () => {
   const { pickDraft } = require('./publish-post');
-  const d = { '2026-12-28': { x: 'a', linkedin: 'b' }, '2026-12-29': { x: 'c' } };
-  assert.deepEqual(pickDraft(d, 'x', '2026-12-29'), { date: '2026-12-29', text: 'c' });
-  assert.equal(pickDraft(d, 'linkedin', '2026-12-30').text, 'b');
-  assert.throws(() => pickDraft(d, 'x', '2026-12-30'), /too old/);
-  assert.throws(() => pickDraft(d, 'linkedin', '2026-12-31'), /too old/);
-  assert.throws(() => pickDraft({}, 'x', '2026-12-29'), /no x draft/);
-  d['2026-12-29'].posted = { x: { url: 'u' } };
-  assert.throws(() => pickDraft(d, 'x', '2026-12-29'), /already posted/);
+  const d = { '2027-01-04': { x: 'a', linkedin: 'b' }, '2027-01-05': { x: 'c' } };
+  assert.deepEqual(pickDraft(d, 'x', '2027-01-05'), { date: '2027-01-05', text: 'c' });
+  assert.equal(pickDraft(d, 'linkedin', '2027-01-06').text, 'b');
+  assert.throws(() => pickDraft(d, 'x', '2027-01-06'), /too old/);
+  assert.throws(() => pickDraft(d, 'linkedin', '2027-01-07'), /too old/);
+  assert.throws(() => pickDraft({ '2027-01-01': { x: 'a' } }, 'x', '2027-01-01'), /locked until 2027-01-02/);
+  assert.throws(() => pickDraft({}, 'x', '2027-01-05'), /no x draft/);
+  d['2027-01-05'].posted = { x: { url: 'u' } };
+  assert.throws(() => pickDraft(d, 'x', '2027-01-05'), /already posted/);
+});
+
+test('reads summaries that give exact hours', () => {
+  const big = parseSummary('У період з 18:00 22 грудня по 14:00 23 грудня противник завдав комбінованого удару по території Україні  із застосуванням:\n– балістичних (протикорабельних, зенітних) ракет Іскандер-М/С-400 із Брянської області;\n– 36 крилатих ракет Х-101  з повітряного простору;\n–  4 керованих авіаційних ракет Х-69;\n– 243 ударних БпЛА типу Shahed (180 із них – реактивні). Повітряний напад відбивали авіація, зенітні ракетні війська. За попередніми даними збито/подавлено 33 крилаті ракети Х-101, 4 керовані авіаційні ракети Х-69, 201 ворожий БпЛА типу Shahed', '2026-12-23T12:58:00+00:00');
+  assert.deepEqual([big.drones, big.dronesDowned, big.missiles, big.missilesUncounted], [243, 201, 40, true]);
+  assert.deepEqual(big.to, { day: '2026-12-23', time: '14:00' });
+  const truce = 'У період з 18:00 31 грудня по 23:00 31 грудня противник атакував 52 ударними БпЛА. Повітряний напад відбивали авіація. У вказаний період збито/подавлено 40 ворожих БпЛА';
+  assert.equal(parseSummary(truce, '2027-01-01T06:23:31+00:00').from.day, '2026-12-31');
+  assert.equal(parseSummary(truce.replace('18:00 31', '08:00 31'), '2027-01-01T06:23:31+00:00'), null);
+});
+
+test('quiet days get a killboard-only draft', () => {
+  const { draftQuietX } = require('./draft-posts');
+  const x = draftQuietX('2027-01-02', { date: '2027-01-01', strike: 14388, hit: 11461, destroyed: 477 });
+  assert.ok(xLength(x) <= 280, String(xLength(x)));
+  assert.match(x, /no attack summary for the night into 2 January/);
 });

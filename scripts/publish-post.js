@@ -11,6 +11,7 @@ const fs = require('fs');
 const path = require('path');
 
 const FILE = path.join(__dirname, '..', 'data', 'drafts.json');
+const START = '2027-01-02'; // no posts before this date
 const MAX_AGE_DAYS = { x: 0, linkedin: 2 };
 
 const enc = s => encodeURIComponent(s).replace(/[!'()*]/g, c => '%' + c.charCodeAt(0).toString(16).toUpperCase());
@@ -30,6 +31,7 @@ function oauthHeader(method, url, keys, nonce, timestamp, extra = {}) {
 
 /** Picks the draft to post, or throws with a reason not to. */
 function pickDraft(drafts, platform, today) {
+  if (today < START) throw new Error(`posting is locked until ${START}`);
   const date = Object.keys(drafts).filter(d => drafts[d][platform]).sort().pop();
   if (!date) throw new Error(`there is no ${platform} draft yet`);
   const age = Math.round((Date.parse(today) - Date.parse(date)) / 864e5);
@@ -111,7 +113,7 @@ async function main(action) {
   }
   if (!publishers[action]) throw new Error(`unknown action "${action}"`);
   const drafts = fs.existsSync(FILE) ? JSON.parse(fs.readFileSync(FILE, 'utf8')) : {};
-  const today = new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Kyiv' }).format(new Date());
+  const today = new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/London' }).format(new Date());
   const { date, text } = pickDraft(drafts, action, today);
   const url = await publishers[action](text);
   drafts[date].posted = { ...drafts[date].posted, [action]: { url, at: new Date().toISOString() } };
@@ -122,4 +124,4 @@ async function main(action) {
 if (require.main === module) {
   main(process.argv[2]).catch(err => { say(`Not posted: ${err.message}`); process.exit(1); });
 }
-module.exports = { oauthHeader, pickDraft };
+module.exports = { START, oauthHeader, pickDraft };

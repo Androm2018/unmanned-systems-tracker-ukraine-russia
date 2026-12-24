@@ -6,11 +6,9 @@ name: Daily summary and post drafts
 
 on:
   schedule:
-    # Several tries: the Air Force summary is late after large attacks.
-    - cron: '40 8 * * *'
-    - cron: '40 11 * * *'
-    - cron: '40 15 * * *'
-    - cron: '40 19 * * *'
+    # Hourly from early morning, because GitHub starts scheduled jobs hours late
+    # and skips some. Each run is harmless if there is nothing new.
+    - cron: '23 0-17 * * *'
   workflow_dispatch:
 
 permissions:
@@ -44,6 +42,7 @@ jobs:
         run: node daily-summary.js
 
       - name: Commit if changed
+        if: always()
         run: |
           git config user.name  "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"

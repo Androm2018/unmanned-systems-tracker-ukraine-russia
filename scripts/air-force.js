@@ -21,36 +21,65 @@ function plainText(html) {
     .replace(/[’ʼ`]/g, "'");
 }
 
-/** Parses one summary. Returns null if the post is not an overnight summary. */
-function parseSummary(text, postedAt, url) {
-  const when = text.match(/У ніч на\s+(\d{1,2})\s*([а-яіїєґ]+)/i);
-  if (!when) return null;
-  const month = MONTHS.indexOf(when[2].toLowerCase()) + 1;
-  if (!month) return null;
-  const date = `${postedAt.slice(0, 4)}-${String(month).padStart(2, '0')}-${when[1].padStart(2, '0')}`;
-  // The summary is posted the same morning. Anything else is a misread.
-  if (date !== postedAt.slice(0, 10)) return null;
+const pad = x => String(x).padStart(2, '0');
+const DAY_MONTH = String.raw`(\d{1,2})\s*([а-яіїєґ]+)`;
 
-  const attack = text.slice(text.search(/атакува/i)).split(/Повітряний напад/i)[0];
-  const result = text.split(/За попередніми даними/i)[1] || '';
+/**
+ * When the attack ran. Usually "У ніч на 22 грудня" (overnight into). After
+ * long attacks and around ceasefires it is "У період з 18:00 22 грудня по
+ * 14:00 23 грудня". Posts that start in the daytime are not overnight summaries.
+ */
+function attackWindow(text, postedAt) {
+  const date = postedAt.slice(0, 10);
+  const iso = (d, name) => {
+    const m = MONTHS.indexOf(name.toLowerCase()) + 1;
+    if (!m) return null;
+    // A December date in a January post belongs to the year before.
+    const year = Number(date.slice(0, 4)) - (m === 12 && date.slice(5, 7) === '01' ? 1 : 0);
+    return `${year}-${pad(m)}-${pad(d)}`;
+  };
+  const night = text.match(new RegExp(`У ніч на\\s+${DAY_MONTH}`, 'i'));
+  if (night) return iso(night[1], night[2]) === date ? { date } : null;
+
+  const span = text.match(new RegExp(`період з\\s+(\\d{1,2}:\\d{2})\\s+${DAY_MONTH}\\s+(?:по|до)\\s+(\\d{1,2}:\\d{2})\\s+${DAY_MONTH}`, 'i'));
+  if (!span) return null;
+  const from = { day: iso(span[2], span[3]), time: span[1] };
+  const to = { day: iso(span[5], span[6]), time: span[4] };
+  const eve = new Date(Date.parse(`${date}T12:00:00Z`) - 864e5).toISOString().slice(0, 10);
+  if (from.day !== eve || parseInt(from.time, 10) < 15 || !to.day || to.day > date) return null;
+  return { date, from, to };
+}
+
+/** Parses one summary. Returns null if the post is not an overnight summary. */
+function parseSummary(raw, postedAt, url) {
+  const when = attackWindow(raw, postedAt);
+  if (!when) return null;
+  const text = raw.replace(/\([^)]*\)/g, ' '); // asides such as "(180 of them jet-powered)"
+
+  const start = text.search(/атакува|завда(?:в|ли)/i);
+  const end = text.search(/Повітряний напад/i);
+  if (start < 0 || end < start) return null;
+  const attack = text.slice(start, end);
+  const after = text.slice(end);
+  const shot = after.search(/збито/i);
   const uav = /(\d+)\s+(?:[а-яіїєґ']+\s+){0,2}БпЛА/i;
 
   const launched = attack.match(uav);
   if (!launched) return null;
-  const downed = result.match(uav);
+  const downed = shot < 0 ? null : after.slice(shot).match(uav);
 
-  // Missiles: each mention of "ракетами/ракетою" either carries a count or not.
+  // Each mention of missiles either carries a count or does not.
   let missiles = 0, uncounted = false;
-  for (const m of attack.matchAll(/ракет(ами|ою)/gi)) {
+  for (const m of attack.matchAll(/ракет(ами|ою|и)?(?![а-яіїєґ'])/gi)) {
     const before = attack.slice(0, m.index).split(/[,;.:\n–—]|\s-\s/).pop().trim().split(/\s+/);
     const n = before.map(w => /^\d+$/.test(w) ? +w : WORDS[w.toLowerCase()]).find(Boolean);
     if (n) missiles += n;
-    else if (m[1].toLowerCase() === 'ою') missiles += 1;
+    else if ((m[1] || '').toLowerCase() === 'ою') missiles += 1;
     else uncounted = true;
   }
 
   const out = {
-    date, url, drones: +launched[1],
+    ...when, url, drones: +launched[1],
     dronesDowned: downed ? +downed[1] : null,
     missiles, missilesUncounted: uncounted,
   };
@@ -58,14 +87,25 @@ function parseSummary(text, postedAt, url) {
   return out;
 }
 
+/**
+ * Returns { summaries, unread }. "unread" lists posts headed "shot down /
+ * suppressed" that we could not parse, so that new wording gets noticed.
+ */
 function parseChannel(html) {
-  return html.split('tgme_widget_message_wrap').slice(1).map(block => {
+  const summaries = [], unread = [];
+  html.split('tgme_widget_message_wrap').slice(1).forEach(block => {
     const body = block.match(/js-message_text"[^>]*>([\s\S]*?)<\/div>/);
     const time = [...block.matchAll(/datetime="([^"]+)"/g)].pop();
     const post = block.match(/data-post="([^"]+)"/);
-    return body && time && post
-      ? parseSummary(plainText(body[1]), time[1], `https://t.me/${post[1]}`) : null;
-  }).filter(Boolean);
+    if (!body || !time || !post) return;
+    const text = plainText(body[1]), url = `https://t.me/${post[1]}`;
+    const s = parseSummary(text, time[1], url);
+    if (s) summaries.push({ ...s, posted: time[1] });
+    else if (/ЗБИТО\s*\/\s*ПОДАВЛЕНО/.test(text)) unread.push({ date: time[1].slice(0, 10), url });
+  });
+  // Later posts for the same date replace earlier ones.
+  summaries.sort((a, b) => a.posted.localeCompare(b.posted));
+  return { summaries: summaries.map(({ posted, ...s }) => s), unread };
 }
 
 async function fetchSummaries() {

@@ -37,7 +37,8 @@
       cell(fmt(u.strike), 'strike missions'), cell(fmt(u.hit), 'targets hit'), cell(fmt(u.destroyed), 'incl. destroyed')]));
     if (a) {
       const missiles = a.missilesUncounted ? (a.missiles ? fmt(a.missiles) + '+' : 'n/d') : fmt(a.missiles);
-      parts.push(strip('Russian overnight attack · into ' + longDate(a.date), [
+      const at = p => p.time + ' ' + longDate(p.day);
+      parts.push(strip(a.from ? 'Russian attack · ' + at(a.from) + ' to ' + at(a.to) : 'Russian overnight attack · into ' + longDate(a.date), [
         cell(fmt(a.drones), 'drones launched'), cell(fmt(a.dronesDowned), 'downed or jammed'), cell(missiles, 'missiles launched')]));
     }
     if (!parts.length) return;

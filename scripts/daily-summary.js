@@ -9,14 +9,21 @@ const fs = require('fs');
 const path = require('path');
 const { scrapePreviousDay, kyivYesterday } = require('./usf-killboard');
 const { fetchSummaries } = require('./air-force');
-const { draftX, draftLinkedIn, xLength, shift } = require('./draft-posts');
+const { draftX, draftQuietX, draftLinkedIn, xLength, shift } = require('./draft-posts');
 
 const FILE = path.join(__dirname, '..', 'data', 'daily.json');
 const DRAFTS = path.join(__dirname, '..', 'data', 'drafts.json'); // read by publish-post.js
 const PUBLISH = 'https://github.com/Androm2018/unmanned-systems-tracker-ukraine-russia/actions/workflows/publish-post.yml';
 const sorted = o => Object.fromEntries(Object.entries(o).sort(([a], [b]) => a.localeCompare(b)));
 
+const START = require('./publish-post').START;
+
 async function main() {
+  // GitHub often runs jobs hours late. Just after midnight in Kyiv there is
+  // nothing to report yet, and the killboard day has only just closed.
+  const kyivHour = Number(new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Kyiv', hour: '2-digit', hourCycle: 'h23' }).format(new Date()));
+  if (kyivHour < 7) return console.log('Too early in Kyiv. Nothing to do.');
+
   const store = fs.existsSync(FILE)
     ? JSON.parse(fs.readFileSync(FILE, 'utf8')) : { usf: {}, airForce: {} };
   delete store.drafted; // replaced by drafts.json
@@ -32,7 +39,9 @@ async function main() {
   } catch (err) { failures.push(`USF killboard: ${err.message}`); }
 
   try {
-    for (const s of await fetchSummaries()) store.airForce[s.date] = s;
+    const { summaries, unread } = await fetchSummaries();
+    for (const s of summaries) store.airForce[s.date] = s;
+    for (const p of unread.filter(p => p.date === today)) failures.push(`Air Force post not understood, please check it: ${p.url}`);
   } catch (err) { failures.push(`Air Force channel: ${err.message}`); }
 
   const report = [`# Drafts for ${today}`, ''];
@@ -41,6 +50,12 @@ async function main() {
   if (drafts[today]) {
     // Never rewritten: what you review is exactly what gets posted.
     report.push('Drafted earlier today:', '', '```text', drafts[today].x, '```', '', `Publish: ${PUBLISH}`);
+  } else if (!a && u && kyivHour >= 18 && !failures.length) {
+    // By evening, no summary means there is none. Say so, and post Ukraine's side.
+    const x = draftQuietX(today, u);
+    drafts[today] = { x };
+    report.push('No Air Force summary today, so this covers the killboard only.', '',
+      `## X (${xLength(x)}/280)`, '', '```text', x, '```', '', `Happy with it? Publish: ${PUBLISH}`);
   } else if (!a || !u) {
     if (!a) report.push('- No Air Force overnight summary yet. It is often late after a large attack.');
     if (!u) report.push('- No complete killboard for yesterday.');
@@ -49,15 +64,16 @@ async function main() {
     const x = draftX(a, u);
     drafts[today] = { x };
     report.push(`## X (${xLength(x)}/280)`, '', '```text', x, '```', '');
-    if (new Date(`${today}T12:00:00Z`).getUTCDay() === 1) {
-      const li = draftLinkedIn(store, today);
-      if (li) drafts[today].linkedin = li;
-      report.push('## LinkedIn (weekly)', '',
-        ...(li ? ['```text', li, '```'] : ['Skipped: fewer than seven complete days on file.']), '');
-    }
     report.push(`Check against: ${a.url} and https://sbs-group.army/en/subdivision/usf_grouping/?period=prev_day`);
     report.push('', `Happy with it? Publish: ${PUBLISH}`);
   }
+  // Weekly, on Mondays, once that day's X draft exists.
+  if (drafts[today] && !drafts[today].linkedin && new Date(`${today}T12:00:00Z`).getUTCDay() === 1) {
+    const li = draftLinkedIn(store, today);
+    if (li) drafts[today].linkedin = li;
+    report.push('', '## LinkedIn (weekly)', '', ...(li ? ['```text', li, '```'] : ['Skipped: not enough complete days on file.']));
+  }
+  if (today < START) report.push('', `Trial run. The publish button is locked until ${START}.`);
   if (failures.length) report.push('', '## Problems', '', ...failures.map(f => `- ${f}`));
 
   store.usf = sorted(store.usf);
@@ -69,7 +85,7 @@ async function main() {
   const text = report.join('\n') + '\n';
   console.log(text);
   if (process.env.GITHUB_STEP_SUMMARY) fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, text);
-  if (failures.length === 2) process.exitCode = 1;
+  if (failures.length) process.exitCode = 1; // GitHub emails the owner
 }
 
 main().catch(err => { console.error('Fatal error:', err); process.exit(1); });
