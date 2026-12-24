@@ -49,7 +49,7 @@ test('every X variant fits, carries both links and has no em dash', () => {
 
 test('X drafts fit when the Air Force gives exact hours', () => {
   for (let i = 0; i < 12; i++) {
-    const date = shift('2026-12-20', i);
+    const date = shift('2027-09-18', i);
     const x = draftX({ date, from: { day: shift(date, -1), time: '18:00' }, to: { day: date, time: '14:00' },
       drones: 1311, dronesDowned: 1230, missiles: 136, missilesUncounted: true },
     { date: shift(date, -1), strike: 14235, hit: 11779, destroyed: 1675 });

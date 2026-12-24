@@ -19,7 +19,8 @@ const clock = p => `${p.time} on ${day(p.day)}`;
 const when = a => {
   if (!a.from) return `overnight into ${day(a.date)}`;
   if (a.from.day === a.to.day) return `between ${a.from.time} and ${clock(a.to)}`;
-  return `between ${clock(a.from)} and ${clock(a.to)}`;
+  const at = p => Date.parse(`${p.day}T${p.time.padStart(5, '0')}:00Z`);
+  return `in the ${Math.round((at(a.to) - at(a.from)) / 36e5)} hours to ${clock(a.to)}`;
 };
 const capital = s => s[0].toUpperCase() + s.slice(1);
 
@@ -69,8 +70,8 @@ function draftX(a, u) {
   for (let i = k; i < k + 12; i++) if (xLength(build(i)) <= 280) return build(i);
   // Tighter wording for long time ranges.
   const stops = a.dronesDowned === null ? '' : ` ${n(a.dronesDowned)} drones stopped.`;
-  const short = `${n(a.drones)} drones${m} launched at Ukraine ${when(a)}.${stops}\n\n`
-    + `Ukraine's drone forces on ${day(u.date)}, by their count: ${n(u.strike)} strike missions, ${n(u.hit)} targets hit. Hit rate: ${Math.round((u.hit / u.strike) * 100)}%.\n\n${links}`;
+  const short = `${n(a.drones)} drones${m.replace(/at least ([\d,]+)/, '$1+')} launched at Ukraine ${when(a)}.${stops}\n\n`
+    + `Ukraine's drone forces: ${n(u.strike)} strike missions and ${n(u.hit)} targets hit on ${day(u.date)}. Hit rate: ${Math.round((u.hit / u.strike) * 100)}%.\n\n${SITE}\nDonate: ${DONATE}`;
   if (xLength(short) > 280) throw new Error('X draft is over 280 characters');
   return short;
 }
