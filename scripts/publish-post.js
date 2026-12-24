@@ -11,7 +11,7 @@ const fs = require('fs');
 const path = require('path');
 
 const FILE = path.join(__dirname, '..', 'data', 'drafts.json');
-const START = '2027-01-02'; // no posts before this date
+const START = '2027-01-04'; // no posts before this date
 const MAX_AGE_DAYS = { x: 0, linkedin: 2 };
 
 const enc = s => encodeURIComponent(s).replace(/[!'()*]/g, c => '%' + c.charCodeAt(0).toString(16).toUpperCase());

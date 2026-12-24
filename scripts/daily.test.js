@@ -123,7 +123,7 @@ test('publishing refuses old, missing and already posted drafts', () => {
   assert.equal(pickDraft(d, 'linkedin', '2027-01-06').text, 'b');
   assert.throws(() => pickDraft(d, 'x', '2027-01-06'), /too old/);
   assert.throws(() => pickDraft(d, 'linkedin', '2027-01-07'), /too old/);
-  assert.throws(() => pickDraft({ '2027-01-01': { x: 'a' } }, 'x', '2027-01-01'), /locked until 2027-01-02/);
+  assert.throws(() => pickDraft({ '2027-01-03': { x: 'a' } }, 'x', '2027-01-03'), /locked until 2027-01-04/);
   assert.throws(() => pickDraft({}, 'x', '2027-01-05'), /no x draft/);
   d['2027-01-05'].posted = { x: { url: 'u' } };
   assert.throws(() => pickDraft(d, 'x', '2027-01-05'), /already posted/);
