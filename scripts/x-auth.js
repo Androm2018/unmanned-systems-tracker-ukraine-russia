@@ -47,13 +47,15 @@ function currentRefreshToken(seed, secret, stored) {
 /** Returns an access token. `save` must keep the new refresh token safe first. */
 async function signIn({ id, secret, seed }, save) {
   const stored = fs.existsSync(STORE) ? fs.readFileSync(STORE, 'utf8') : null;
+  const token = currentRefreshToken(seed, secret, stored);
+  const origin = token === seed ? 'newly added to GitHub' : 'the same one as last time, renewed';
   const res = await fetch('https://api.x.com/2/oauth2/token', {
     method: 'POST', signal: AbortSignal.timeout(30000),
     headers: {
       Authorization: `Basic ${Buffer.from(`${encodeURIComponent(id)}:${encodeURIComponent(secret)}`).toString('base64')}`,
       'Content-Type': 'application/x-www-form-urlencoded',
     },
-    body: new URLSearchParams({ grant_type: 'refresh_token', refresh_token: currentRefreshToken(seed, secret, stored) }),
+    body: new URLSearchParams({ grant_type: 'refresh_token', refresh_token: token }),
   });
   const data = await res.json().catch(() => ({}));
   // Never print the reply itself: it can hold tokens, and these logs are public.
@@ -72,7 +74,7 @@ async function signIn({ id, secret, seed }, save) {
   await save(STORE);
 
   const missing = NEEDED.filter(s => !(data.scope || '').split(' ').includes(s));
-  if (data.scope && missing.length) throw new Error(`the X token lacks these permissions: ${missing.join(', ')}`);
+  if (data.scope && missing.length) throw new Error(`the X token lacks these permissions: ${missing.join(', ')}. It has: ${data.scope}. This token is ${origin}.`);
   return data.access_token;
 }
 
