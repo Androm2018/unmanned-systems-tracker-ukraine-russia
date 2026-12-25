@@ -36,6 +36,10 @@ function missilePhrase(a) {
 
 /** The Ukrainian half of the post, four ways. */
 function replies(u) {
+  if (u.strike === 0) {
+    const text = `Ukraine's drone forces reported no strike missions on ${day(u.date)}, and ${n(u.recon)} reconnaissance missions.`;
+    return [text, text, text, text];
+  }
   // Targets hit per strike mission. One mission can hit more than one target,
   // so this is a ratio, not the share of missions that succeeded.
   const rate = `Hit rate: ${Math.round((u.hit / u.strike) * 100)}%.`;
@@ -71,7 +75,7 @@ function draftX(a, u) {
   // Tighter wording for long time ranges.
   const stops = a.dronesDowned === null ? '' : ` ${n(a.dronesDowned)} drones stopped.`;
   const short = `${n(a.drones)} drones${m.replace(/at least ([\d,]+)/, '$1+')} launched at Ukraine ${when(a)}.${stops}\n\n`
-    + `Ukraine's drone forces: ${n(u.strike)} strike missions and ${n(u.hit)} targets hit on ${day(u.date)}. Hit rate: ${Math.round((u.hit / u.strike) * 100)}%.\n\n${SITE}\nDonate: ${DONATE}`;
+    + `${u.strike === 0 ? replies(u)[0] : `Ukraine's drone forces: ${n(u.strike)} strike missions and ${n(u.hit)} targets hit on ${day(u.date)}. Hit rate: ${Math.round((u.hit / u.strike) * 100)}%.`}\n\n${SITE}\nDonate: ${DONATE}`;
   if (xLength(short) > 280) throw new Error('X draft is over 280 characters');
   return short;
 }

@@ -144,3 +144,18 @@ test('quiet days get a killboard-only draft', () => {
   assert.ok(xLength(x) <= 280, String(xLength(x)));
   assert.match(x, /no attack summary for the night into 2 January/);
 });
+
+test('accepts a real ceasefire day but not an unloaded page', () => {
+  const { draftQuietX } = require('./draft-posts');
+  const categories = Array.from({ length: 27 }, (_, i) => ({ name: `c${i}`, hit: 0, destroyed: 0 }));
+  const quiet = { date: '2026-12-24', hit: 0, destroyed: 0, strike: 0, recon: 1703, personnel: 0, killed: 0, wounded: 0, categories };
+  assert.deepEqual(validate(quiet), []);
+  assert.ok(validate({ ...quiet, recon: 0 }).length);
+  assert.ok(validate({ ...quiet, hit: 5 }).length);
+  const long = { date: '2026-12-25', from: { day: '2026-12-24', time: '18:00' }, to: { day: '2026-12-25', time: '14:00' }, drones: 1311, dronesDowned: 1230, missiles: 136, missilesUncounted: true };
+  for (const x of [draftQuietX('2026-12-25', quiet), draftX(long, quiet), draftX({ date: '2026-12-25', drones: 20, dronesDowned: 10, missiles: 0 }, quiet)]) {
+    assert.ok(xLength(x) <= 280, String(xLength(x)));
+    assert.match(x, /no strike missions on 24 December/);
+    assert.doesNotMatch(x, /NaN|Hit rate/);
+  }
+});

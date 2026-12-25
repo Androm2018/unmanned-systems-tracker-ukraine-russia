@@ -68,7 +68,10 @@ function validate(d) {
   if (d.categories.length < 20) problems.push(`only ${d.categories.length} categories found`);
   if (problems.length) return problems;
 
-  if (d.hit === 0 || d.strike === 0) problems.push('zero targets hit or zero strike missions');
+  // A ceasefire day really can show no strikes (24 December 2026 did). It still
+  // shows reconnaissance, which tells it apart from a page that has not loaded.
+  if (d.recon === 0) problems.push('zero recon missions, so the page has probably not loaded');
+  if (d.strike === 0 && d.hit > 0) problems.push('targets hit but zero strike missions');
   if (d.destroyed > d.hit) problems.push('more destroyed than hit');
   if (d.killed + d.wounded !== d.personnel) problems.push('killed + wounded does not equal personnel');
   for (const key of ['hit', 'destroyed']) {
@@ -122,7 +125,9 @@ async function attempt(period) {
       same = now === last ? same + 1 : 0;
       last = now;
       problems = validate(data);
-      if (same >= 2 && !problems.length) {
+      // Zero strikes could also be a counter that has not started, so wait longer.
+      const needed = data.strike === 0 || data.hit === 0 ? 6 : 2;
+      if (same >= needed && !problems.length) {
         if (!page.url().includes(`period=${period}`)) throw new Error(`site left the ${period} view: ${page.url()}`);
         return data;
       }
