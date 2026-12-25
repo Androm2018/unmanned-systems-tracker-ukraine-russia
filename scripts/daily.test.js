@@ -160,3 +160,16 @@ test('accepts a real ceasefire day but not an unloaded page', () => {
     assert.doesNotMatch(x, /NaN|Hit rate/);
   }
 });
+
+test('X connect: takes only the owner\'s own, matching approval', () => {
+  const { makeVerifier, challengeOf, findApproval } = require('./x-connect');
+  assert.match(makeVerifier('s', '1'), /^[A-Za-z0-9_-]{43}$/);
+  assert.notEqual(makeVerifier('s', '1'), makeVerifier('s', '2'));
+  // Example from RFC 7636, appendix B.
+  assert.equal(challengeOf('dBjftJeZ4CVP-mB92K27uhbUJU1p1r_wW1gFWFOEjXk'), 'E9Melhoa2OwvFrEMTJguCHaoeK1t8URWbuGJSstw-cM');
+  const issue = (login, state) => ({ number: 7, title: 'x-connect', user: { login }, body: `code: aB_c-1:2\r\nstate: ${state}` });
+  assert.deepEqual(findApproval([issue('Me', 'ustx-5')], 'ustx-5', 'me'), { number: 7, code: 'aB_c-1:2', redirect: 'https://unmannedsystemstracker.com' });
+  assert.equal(findApproval([issue('me', 'ustx-5-slash')], 'ustx-5', 'me').redirect, 'https://unmannedsystemstracker.com/');
+  assert.equal(findApproval([issue('stranger', 'ustx-5')], 'ustx-5', 'me'), null);
+  assert.equal(findApproval([issue('me', 'ustx-4')], 'ustx-5', 'me'), null);
+});

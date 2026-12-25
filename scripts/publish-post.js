@@ -6,10 +6,9 @@
  * node publish-post.js x          posts today's X draft
  * node publish-post.js linkedin   posts the latest weekly LinkedIn draft
  */
-const { execFileSync } = require('child_process');
 const fs = require('fs');
 const path = require('path');
-const { signIn } = require('./x-auth');
+const { signIn, pushFile } = require('./x-auth');
 
 const FILE = path.join(__dirname, '..', 'data', 'drafts.json');
 const START = '2027-01-04'; // no posts before this date
@@ -44,27 +43,11 @@ async function call(name, url, options) {
   throw new Error(`${name} said HTTP ${res.status}. ${hint}\n${body.slice(0, 400)}`);
 }
 
-/** Pushes the new refresh token straight away. If it were lost, the next run could not sign in. */
-function saveToken(file) {
-  if (!process.env.GITHUB_ACTIONS) return;
-  const git = (...a) => execFileSync('git', a, { cwd: path.join(__dirname, '..'), stdio: 'pipe' });
-  git('config', 'user.name', 'github-actions[bot]');
-  git('config', 'user.email', 'github-actions[bot]@users.noreply.github.com');
-  git('add', file);
-  git('commit', '-m', 'Renew X sign-in');
-  for (let i = 1; ; i++) {
-    try { git('pull', '--rebase', '--autostash', 'origin', 'main'); git('push', 'origin', 'HEAD:main'); return; } catch (e) {
-      if (i >= 4) throw new Error('could not save the renewed X sign-in to GitHub');
-      Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, 3000 * i);
-    }
-  }
-}
-
 let xToken; // one sign-in per run
 async function xRequest(method, url, body) {
   if (!xToken) {
     const [id, secret, seed] = env(['X_CLIENT_ID', 'X_CLIENT_SECRET', 'X_REFRESH_TOKEN']);
-    xToken = await signIn({ id, secret, seed }, saveToken);
+    xToken = await signIn({ id, secret, seed }, f => pushFile(f, 'Renew X sign-in'));
   }
   return call('X', url, {
     method, headers: { Authorization: `Bearer ${xToken}`, 'Content-Type': 'application/json' }, body: body && JSON.stringify(body),

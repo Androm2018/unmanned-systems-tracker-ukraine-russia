@@ -7,8 +7,10 @@
  * The repository is public: the file is useless without that secret.
  *
  * X_REFRESH_TOKEN is only the starting point. Paste a new one into GitHub at
- * any time and it takes over from the stored one.
+ * any time and it takes over from the stored one. x-connect.js does the same
+ * job through X's own approval page, which can grant permission to post.
  */
+const { execFileSync } = require('child_process');
 const crypto = require('crypto');
 const fs = require('fs');
 const path = require('path');
@@ -42,6 +44,22 @@ function currentRefreshToken(seed, secret, stored) {
     } catch { /* the client secret changed: start again from the GitHub secret */ }
   }
   return seed;
+}
+
+/** Commits one file and pushes it at once. A lost refresh token would mean signing in again. */
+function pushFile(file, message) {
+  if (!process.env.GITHUB_ACTIONS) return;
+  const git = (...a) => execFileSync('git', a, { cwd: path.join(__dirname, '..'), stdio: 'pipe' });
+  git('config', 'user.name', 'github-actions[bot]');
+  git('config', 'user.email', 'github-actions[bot]@users.noreply.github.com');
+  git('add', file);
+  git('commit', '-m', message);
+  for (let i = 1; ; i++) {
+    try { git('pull', '--rebase', '--autostash', 'origin', 'main'); git('push', 'origin', 'HEAD:main'); return; } catch (e) {
+      if (i >= 4) throw new Error('could not save to GitHub');
+      Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, 3000 * i);
+    }
+  }
 }
 
 /** Returns an access token. `save` must keep the new refresh token safe first. */
@@ -78,4 +96,4 @@ async function signIn({ id, secret, seed }, save) {
   return data.access_token;
 }
 
-module.exports = { signIn, seal, open, currentRefreshToken, fingerprint, STORE };
+module.exports = { NEEDED, pushFile, signIn, seal, open, currentRefreshToken, fingerprint, STORE };
