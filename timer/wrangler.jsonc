@@ -1,0 +1,10 @@
+{
+  "name": "ust-timer",
+  "main": "index.js",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": false,
+  "preview_urls": false,
+  "observability": { "enabled": true },
+  // Hourly at quarter past, 06:15 to 20:15 UTC. Cloudflare always uses UTC.
+  "triggers": { "crons": ["15 6-20 * * *"] }
+}

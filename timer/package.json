@@ -1,0 +1,12 @@
+{
+  "name": "ust-timer",
+  "private": true,
+  "type": "module",
+  "scripts": { "deploy": "wrangler deploy" },
+  "devDependencies": { "wrangler": "^4.0.0" },
+  "cloudflare": {
+    "bindings": {
+      "GITHUB_TOKEN": { "description": "GitHub fine-grained token for the tracker repository only, with Actions: read and write" }
+    }
+  }
+}
