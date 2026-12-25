@@ -6,28 +6,14 @@
  * node publish-post.js x          posts today's X draft
  * node publish-post.js linkedin   posts the latest weekly LinkedIn draft
  */
-const crypto = require('crypto');
+const { execFileSync } = require('child_process');
 const fs = require('fs');
 const path = require('path');
+const { signIn } = require('./x-auth');
 
 const FILE = path.join(__dirname, '..', 'data', 'drafts.json');
 const START = '2027-01-04'; // no posts before this date
 const MAX_AGE_DAYS = { x: 0, linkedin: 2 };
-
-const enc = s => encodeURIComponent(s).replace(/[!'()*]/g, c => '%' + c.charCodeAt(0).toString(16).toUpperCase());
-
-/** OAuth 1.0a header. A JSON body is not part of the signature. */
-function oauthHeader(method, url, keys, nonce, timestamp, extra = {}) {
-  const p = {
-    oauth_consumer_key: keys.apiKey, oauth_nonce: nonce, oauth_signature_method: 'HMAC-SHA1',
-    oauth_timestamp: String(timestamp), oauth_token: keys.token, oauth_version: '1.0',
-  };
-  const all = Object.entries({ ...p, ...extra }).map(([k, v]) => [enc(k), enc(v)])
-    .sort(([a], [b]) => (a < b ? -1 : 1)).map(([k, v]) => `${k}=${v}`).join('&');
-  p.oauth_signature = crypto.createHmac('sha1', `${enc(keys.apiSecret)}&${enc(keys.tokenSecret)}`)
-    .update([method, enc(url), enc(all)].join('&')).digest('base64');
-  return 'OAuth ' + Object.keys(p).sort().map(k => `${enc(k)}="${enc(p[k])}"`).join(', ');
-}
 
 /** Picks the draft to post, or throws with a reason not to. */
 function pickDraft(drafts, platform, today) {
@@ -51,19 +37,37 @@ async function call(name, url, options) {
   const body = await res.text();
   if (res.ok) return { body: body ? JSON.parse(body) : {}, headers: res.headers };
   const hint = {
-    401: name === 'LinkedIn' ? 'The token is wrong or has expired (they last about 60 days). Generate a new one.' : 'A key is wrong, or was regenerated.',
+    401: name === 'LinkedIn' ? 'The token is wrong or has expired (they last about 60 days). Generate a new one.' : 'X did not accept the sign-in.',
     402: 'The X account needs more API credit.',
-    403: name === 'X' ? 'Usually the app is not set to "Read and write", or the access token was made before that was set.' : 'Usually the "Share on LinkedIn" product or the w_member_social scope is missing.',
+    403: name === 'X' ? 'Usually the app is not allowed to post. Check its permissions, then generate a new refresh token.' : 'Usually the "Share on LinkedIn" product or the w_member_social scope is missing.',
   }[res.status] || '';
   throw new Error(`${name} said HTTP ${res.status}. ${hint}\n${body.slice(0, 400)}`);
 }
 
-function xRequest(method, url, body) {
-  const [apiKey, apiSecret, token, tokenSecret] = env(['X_API_KEY', 'X_API_SECRET', 'X_ACCESS_TOKEN', 'X_ACCESS_TOKEN_SECRET']);
-  const auth = oauthHeader(method, url, { apiKey, apiSecret, token, tokenSecret },
-    crypto.randomBytes(16).toString('hex'), Math.floor(Date.now() / 1000));
+/** Pushes the new refresh token straight away. If it were lost, the next run could not sign in. */
+function saveToken(file) {
+  if (!process.env.GITHUB_ACTIONS) return;
+  const git = (...a) => execFileSync('git', a, { cwd: path.join(__dirname, '..'), stdio: 'pipe' });
+  git('config', 'user.name', 'github-actions[bot]');
+  git('config', 'user.email', 'github-actions[bot]@users.noreply.github.com');
+  git('add', file);
+  git('commit', '-m', 'Renew X sign-in');
+  for (let i = 1; ; i++) {
+    try { git('pull', '--rebase', '--autostash', 'origin', 'main'); git('push', 'origin', 'HEAD:main'); return; } catch (e) {
+      if (i >= 4) throw new Error('could not save the renewed X sign-in to GitHub');
+      Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, 3000 * i);
+    }
+  }
+}
+
+let xToken; // one sign-in per run
+async function xRequest(method, url, body) {
+  if (!xToken) {
+    const [id, secret, seed] = env(['X_CLIENT_ID', 'X_CLIENT_SECRET', 'X_REFRESH_TOKEN']);
+    xToken = await signIn({ id, secret, seed }, saveToken);
+  }
   return call('X', url, {
-    method, headers: { Authorization: auth, 'Content-Type': 'application/json' }, body: body && JSON.stringify(body),
+    method, headers: { Authorization: `Bearer ${xToken}`, 'Content-Type': 'application/json' }, body: body && JSON.stringify(body),
   });
 }
 
@@ -74,35 +78,6 @@ function linkedInRequest(url, body) {
     headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json', 'X-Restli-Protocol-Version': '2.0.0' },
     body: body && JSON.stringify(body),
   });
-}
-
-/**
- * Works out which X key is wrong. Reports only pass or fail: the logs of this
- * repository are public, so no part of any key is ever printed.
- */
-async function diagnoseX() {
-  const v = n => (process.env[n] || '').trim();
-  const notes = [];
-  const shape = {
-    X_API_KEY: [/^[A-Za-z0-9]{20,30}$/, 'the consumer key (about 25 letters and digits)'],
-    X_API_SECRET: [/^[A-Za-z0-9]{40,60}$/, 'the consumer key secret (about 50 letters and digits)'],
-    X_ACCESS_TOKEN: [/^\d+-[A-Za-z0-9]{30,60}$/, 'an access token (your account number, a hyphen, then letters and digits)'],
-    X_ACCESS_TOKEN_SECRET: [/^[A-Za-z0-9]{35,60}$/, 'the access token secret (about 45 letters and digits)'],
-  };
-  for (const [name, [re, what]] of Object.entries(shape)) {
-    if (!re.test(v(name))) notes.push(`${name} does not look like ${what}.`);
-  }
-  // Asks X about the consumer pair alone. The reply holds a token: never log it.
-  const basic = Buffer.from(`${enc(v('X_API_KEY'))}:${enc(v('X_API_SECRET'))}`).toString('base64');
-  const res = await fetch('https://api.x.com/oauth2/token', {
-    method: 'POST', signal: AbortSignal.timeout(30000),
-    headers: { Authorization: `Basic ${basic}`, 'Content-Type': 'application/x-www-form-urlencoded;charset=UTF-8' },
-    body: 'grant_type=client_credentials',
-  });
-  notes.push(res.ok
-    ? 'X accepts the consumer key and secret, so the access token or its secret is the problem.'
-    : `X rejects the consumer key and secret as a pair (HTTP ${res.status}).`);
-  return notes;
 }
 
 const whoX = async () => (await xRequest('GET', 'https://api.x.com/2/users/me')).body.data;
@@ -133,9 +108,7 @@ function say(text) {
 async function main(action) {
   if (action === 'check') {
     for (const [name, who] of [['X', async () => '@' + (await whoX()).username], ['LinkedIn', async () => (await whoLinkedIn()).name]]) {
-      try { say(`- ${name}: working, signed in as ${await who()}`); } catch (e) { say(`- ${name}: not ready. ${e.message}`);
-        if (name === 'X' && /HTTP 401/.test(e.message)) for (const n of await diagnoseX()) say(`  - ${n}`);
-      }
+      try { say(`- ${name}: working, signed in as ${await who()}`); } catch (e) { say(`- ${name}: not ready. ${e.message}`); }
     }
     say('\nNothing was posted.');
     return;
@@ -153,4 +126,4 @@ async function main(action) {
 if (require.main === module) {
   main(process.argv[2]).catch(err => { say(`Not posted: ${err.message}`); process.exit(1); });
 }
-module.exports = { START, oauthHeader, pickDraft };
+module.exports = { START, pickDraft };

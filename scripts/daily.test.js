@@ -105,15 +105,16 @@ test('territory: nets gains and losses, rejects gaps and holds large revisions',
   assert.equal(store.revisions.length, 1);
 });
 
-test('X request signing matches the published OAuth 1.0a example', () => {
-  const { oauthHeader } = require('./publish-post');
-  const h = oauthHeader('POST', 'https://api.x.com/1.1/statuses/update.json', {
-    apiKey: 'xvz1evFS4wEEPTGEFPHBog', apiSecret: 'kAcSOqF21Fu85e7zjz7ZN2U4ZRhfV3WpwPAoE3Z7kBw',
-    token: '370773112-GmHxMAgYyLbNEtIKZeRNFsMKPR9EyMZeS9weJAEb', tokenSecret: 'LswwdoUaIvS8ltyTt5jkRh4J50vUPVVHtR2YPi5kE',
-  }, 'kYjzVBB8Y0ZFabxSWbWovY3uYSQ2pTgmZeNu2VS4cg', 1318622958,
-  { status: 'Hello Ladies + Gentlemen, a signed OAuth request!', include_entities: 'true' });
-  // Value from docs.x.com, "Creating a signature".
-  assert.ok(h.includes(`oauth_signature="${encodeURIComponent('Ls93hJiZbQ3akF3HF3x1Bz8/zU4=')}"`), h);
+test('X sign-in: stored token is encrypted, and a new secret replaces it', () => {
+  const { seal, open, currentRefreshToken, fingerprint } = require('./x-auth');
+  const sealed = seal({ seed: fingerprint('client-secret', 'first'), token: 'renewed-token' }, 'client-secret');
+  assert.ok(!Buffer.from(sealed, 'base64').toString('latin1').includes('renewed'));
+  assert.equal(open(sealed, 'client-secret').token, 'renewed-token');
+  assert.throws(() => open(sealed, 'other-secret'));
+  assert.equal(currentRefreshToken('first', 'client-secret', sealed), 'renewed-token');
+  assert.equal(currentRefreshToken('second', 'client-secret', sealed), 'second');
+  assert.equal(currentRefreshToken('first', 'rotated-secret', sealed), 'first');
+  assert.equal(currentRefreshToken('first', 'client-secret', null), 'first');
 });
 
 test('publishing refuses old, missing and already posted drafts', () => {
