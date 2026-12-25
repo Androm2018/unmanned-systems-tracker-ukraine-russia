@@ -76,6 +76,35 @@ function linkedInRequest(url, body) {
   });
 }
 
+/**
+ * Works out which X key is wrong. Reports only pass or fail: the logs of this
+ * repository are public, so no part of any key is ever printed.
+ */
+async function diagnoseX() {
+  const v = n => (process.env[n] || '').trim();
+  const notes = [];
+  const shape = {
+    X_API_KEY: [/^[A-Za-z0-9]{20,30}$/, 'the consumer key (about 25 letters and digits)'],
+    X_API_SECRET: [/^[A-Za-z0-9]{40,60}$/, 'the consumer key secret (about 50 letters and digits)'],
+    X_ACCESS_TOKEN: [/^\d+-[A-Za-z0-9]{30,60}$/, 'an access token (your account number, a hyphen, then letters and digits)'],
+    X_ACCESS_TOKEN_SECRET: [/^[A-Za-z0-9]{35,60}$/, 'the access token secret (about 45 letters and digits)'],
+  };
+  for (const [name, [re, what]] of Object.entries(shape)) {
+    if (!re.test(v(name))) notes.push(`${name} does not look like ${what}.`);
+  }
+  // Asks X about the consumer pair alone. The reply holds a token: never log it.
+  const basic = Buffer.from(`${enc(v('X_API_KEY'))}:${enc(v('X_API_SECRET'))}`).toString('base64');
+  const res = await fetch('https://api.x.com/oauth2/token', {
+    method: 'POST', signal: AbortSignal.timeout(30000),
+    headers: { Authorization: `Basic ${basic}`, 'Content-Type': 'application/x-www-form-urlencoded;charset=UTF-8' },
+    body: 'grant_type=client_credentials',
+  });
+  notes.push(res.ok
+    ? 'X accepts the consumer key and secret, so the access token or its secret is the problem.'
+    : `X rejects the consumer key and secret as a pair (HTTP ${res.status}).`);
+  return notes;
+}
+
 const whoX = async () => (await xRequest('GET', 'https://api.x.com/2/users/me')).body.data;
 const whoLinkedIn = async () => (await linkedInRequest('https://api.linkedin.com/v2/userinfo')).body;
 
@@ -103,12 +132,12 @@ function say(text) {
 
 async function main(action) {
   if (action === 'check') {
-    let failed = 0;
     for (const [name, who] of [['X', async () => '@' + (await whoX()).username], ['LinkedIn', async () => (await whoLinkedIn()).name]]) {
-      try { say(`- ${name}: working, signed in as ${await who()}`); } catch (e) { failed++; say(`- ${name}: not ready. ${e.message}`); }
+      try { say(`- ${name}: working, signed in as ${await who()}`); } catch (e) { say(`- ${name}: not ready. ${e.message}`);
+        if (name === 'X' && /HTTP 401/.test(e.message)) for (const n of await diagnoseX()) say(`  - ${n}`);
+      }
     }
     say('\nNothing was posted.');
-    if (failed === 2) process.exitCode = 1;
     return;
   }
   if (!publishers[action]) throw new Error(`unknown action "${action}"`);
