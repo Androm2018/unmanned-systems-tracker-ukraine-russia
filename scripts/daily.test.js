@@ -193,3 +193,24 @@ test('files a daytime report apart from the overnight one', () => {
   assert.equal(r.unread.length, 0);
   assert.deepEqual([r.daytime[0].drones, r.daytime[0].dronesDowned, r.daytime[0].from.time, r.daytime[0].to.time], [187, 146, '07:00', '18:30']);
 });
+
+test('adds a daytime attack as its own line, within the limit', () => {
+  const { draftQuietX } = require('./draft-posts');
+  const daytime = { date: '2026-12-26', drones: 187, dronesDowned: 146, missiles: 0, missilesUncounted: false };
+  const big = { ...daytime, drones: 1187, dronesDowned: 1046, missiles: 12, missilesUncounted: true };
+  const u = { date: '2026-12-26', strike: 1534, hit: 1210, recon: 2604 };
+  const spans = [{}, { from: { day: '2026-12-26', time: '18:30' }, to: { day: '2026-12-27', time: '08:00' } }];
+  for (const span of spans) for (const missiles of [0, 38]) for (const missilesUncounted of [false, true])
+    for (const d of [daytime, big]) for (const k of [u, { ...u, strike: 0, hit: 0 }]) {
+      const text = draftX({ date: '2026-12-27', drones: 1234, dronesDowned: 1101, missiles, missilesUncounted, ...span }, k, d);
+      assert.ok(xLength(text) <= 280);
+      assert.match(text, /Daytime(,| attack on) 26 December: (1,)?187 drones/);
+      if (d === daytime && !missiles) assert.match(text, /146 stopped/);
+      assert.match(text, /unmannedsystemstracker[^]*u24/);
+      if (k.strike) assert.match(text, /Hit rate: 79%/);
+    }
+  assert.match(draftQuietX('2026-12-27', u, daytime), /187 drones, 146 stopped/);
+  assert.ok(xLength(draftQuietX('2026-12-27', u, daytime)) <= 280);
+  assert.ok(xLength(draftQuietX('2026-12-27', u, big)) <= 280);
+  assert.ok(!draftX({ date: '2026-12-27', drones: 100, dronesDowned: 90, missiles: 0 }, u).includes('Daytime'));
+});

@@ -52,13 +52,48 @@ function replies(u) {
   ];
 }
 
+/**
+ * The Air Force sometimes reports a daytime attack separately. It gets its own
+ * line and is never added to the overnight figure: the hours can overlap.
+ */
+function daytimeLine(d) {
+  if (!d) return '';
+  const stopped = d.dronesDowned === null ? '' : `, ${n(d.dronesDowned)} ${d.missiles || d.missilesUncounted ? 'drones ' : ''}stopped`;
+  return `Daytime attack on ${day(d.date)}: ${n(d.drones)} drones${tight(missilePhrase(d))}${stopped}.\n\n`;
+}
+const tight = m => m.replace(/at least ([\d,]+)/, '$1+').replace('an undisclosed number of missiles', 'missiles (number not given)');
+
+function compactLine(label, x, withStopped) {
+  const arms = missilePhrase(x);
+  const down = withStopped && x.dronesDowned !== null ? `, ${n(x.dronesDowned)} ${arms ? 'drones ' : ''}stopped` : '';
+  return `${label}: ${n(x.drones)} drones${tight(arms).replace(' (number not given)', '')}${down}.`;
+}
+
+/** Shortest post that still carries the night, the daytime attack and Ukraine's side. */
+function compact(night, u, daytime) {
+  // "That day" is the daytime attack's date, named in the line above it.
+  const ours = u.strike === 0
+    ? `Ukraine's drone forces that day: no strike missions, ${n(u.recon)} recon missions.`
+    : `Ukraine's drone forces that day: ${n(u.strike)} strike missions, ${n(u.hit)} targets hit. Hit rate: ${Math.round((u.hit / u.strike) * 100)}%.`;
+  // Interception counts go only if nothing else will make it fit.
+  for (const withStopped of [true, false]) {
+    const text = [night(withStopped), compactLine(`Daytime, ${day(daytime.date)}`, daytime, withStopped), ours, `${SITE}\nDonate: ${DONATE}`].join('\n\n');
+    if (xLength(text) <= 280) return text;
+  }
+  throw new Error('X draft is over 280 characters');
+}
+
 /** For days when the Air Force publishes no attack summary, such as a ceasefire. */
-function draftQuietX(today, u) {
+function draftQuietX(today, u, daytime) {
+  if (daytime) return compact(() => `No Air Force attack summary for the night into ${day(today)}.`, u, daytime);
   return `${replies(u)[0]}\n\nUkraine's Air Force has published no attack summary for the night into ${day(today)}.\n\nData: ${SITE}\nDonate: ${DONATE}`;
 }
 
-/** `a` is the overnight attack; `u` is the killboard for the day before it ended. */
-function draftX(a, u) {
+/**
+ * `a` is the overnight attack; `u` is the killboard for the day before it ended.
+ * `daytime` is that same earlier day's daytime attack, when one was reported.
+ */
+function draftX(a, u, daytime) {
   const m = missilePhrase(a);
   const stopped = a.dronesDowned === null ? '' : ` Air defences stopped ${n(a.dronesDowned)} of the drones.`;
   const attack = [
@@ -70,15 +105,19 @@ function draftX(a, u) {
   // Two lists of different lengths give twelve combinations before a repeat.
   const k = Math.round(Date.parse(`${a.date}T12:00:00Z`) / 864e5);
   const links = `Data: ${SITE}\nDonate: ${DONATE}`;
-  const build = i => `${attack[i % attack.length]}\n\n${reply[i % reply.length]}\n\n${links}`;
+  const build = i => `${attack[i % attack.length]}\n\n${daytimeLine(daytime)}${reply[i % reply.length]}\n\n${links}`;
   // Start from today's variant and take the first that fits.
   for (let i = k; i < k + 12; i++) if (xLength(build(i)) <= 280) return build(i);
   // Tighter wording for long time ranges.
   const stops = a.dronesDowned === null ? '' : ` ${n(a.dronesDowned)} drones stopped.`;
-  const short = `${n(a.drones)} drones${m.replace(/at least ([\d,]+)/, '$1+').replace('an undisclosed number of missiles', 'missiles (number not given)')} launched at Ukraine ${when(a)}.${stops}\n\n`
+  const short = `${n(a.drones)} drones${tight(m)} launched at Ukraine ${when(a)}.${stops}\n\n`
     + `${u.strike === 0 ? `Ukraine's drone forces reported no strike missions on ${day(u.date)}, and ${n(u.recon)} recon missions.` : `Ukraine's drone forces, ${day(u.date)}: ${n(u.strike)} strike missions, ${n(u.hit)} targets hit. Hit rate: ${Math.round((u.hit / u.strike) * 100)}%.`}\n\n${SITE}\nDonate: ${DONATE}`;
-  if (xLength(short) > 280) throw new Error('X draft is over 280 characters');
-  return short;
+  if (!daytime && xLength(short) <= 280) return short;
+  if (daytime) {
+    const span = a.from && a.from.day !== a.to.day ? `From ${a.from.time} to ${clock(a.to)}` : capital(when(a));
+    return compact(withStopped => compactLine(span, a, withStopped), u, daytime);
+  }
+  throw new Error('X draft is over 280 characters');
 }
 
 /**

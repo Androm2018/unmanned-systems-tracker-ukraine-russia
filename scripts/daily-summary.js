@@ -42,19 +42,25 @@ async function main() {
     const { summaries, daytime, unread } = await fetchSummaries();
     for (const s of summaries) store.airForce[s.date] = s;
     store.daytime = store.daytime || {};
-    for (const s of daytime) store.daytime[s.date] = s;
+    for (const s of daytime) {
+      // A later post with the same start is an update. A different start is a
+      // second attack, which one line cannot describe.
+      const other = daytime.find(o => o.date === s.date && o.from.time !== s.from.time);
+      if (other && s.date === today) failures.push(`More than one daytime attack reported today, please check: ${s.url}`);
+      store.daytime[s.date] = s;
+    }
     for (const p of unread.filter(p => p.date === today)) failures.push(`Air Force post not understood, please check it: ${p.url}`);
   } catch (err) { failures.push(`Air Force channel: ${err.message}`); }
 
   const report = [`# Drafts for ${today}`, ''];
-  const a = store.airForce[today], u = store.usf[usfDay];
+  const a = store.airForce[today], u = store.usf[usfDay], daytime = store.daytime?.[usfDay];
 
   if (drafts[today]) {
     // Never rewritten: what you review is exactly what gets posted.
     report.push('Drafted earlier today:', '', '```text', drafts[today].x, '```', '', `Publish: ${PUBLISH}`);
   } else if (!a && u && kyivHour >= 18 && !failures.length) {
     // By evening, no summary means there is none. Say so, and post Ukraine's side.
-    const x = draftQuietX(today, u);
+    const x = draftQuietX(today, u, daytime);
     drafts[today] = { x };
     report.push('No Air Force summary today, so this covers the killboard only.', '',
       `## X (${xLength(x)}/280)`, '', '```text', x, '```', '', `Happy with it? Publish: ${PUBLISH}`);
@@ -63,10 +69,11 @@ async function main() {
     if (!u) report.push('- No complete killboard for yesterday.');
     report.push('', 'No draft written. The next run will try again.');
   } else {
-    const x = draftX(a, u);
+    const x = draftX(a, u, daytime);
     drafts[today] = { x };
     report.push(`## X (${xLength(x)}/280)`, '', '```text', x, '```', '');
     report.push(`Check against: ${a.url} and https://sbs-group.army/en/subdivision/usf_grouping/?period=prev_day`);
+    if (daytime) report.push(`Daytime attack: ${daytime.url}`);
     report.push('', `Happy with it? Publish: ${PUBLISH}`);
   }
   // Weekly, on Mondays, once that day's X draft exists.
@@ -77,7 +84,7 @@ async function main() {
   }
   if (today < START) report.push('', `Trial run. The publish button is locked until ${START}.`);
   const later = store.daytime?.[today];
-  if (later) report.push('', `Also reported today, not in the draft: ${later.drones} drones between ${later.from.time} and ${later.to.time}, ${later.dronesDowned ?? 'an unknown number'} stopped. ${later.url}`);
+  if (later) report.push('', `Daytime attack reported today, for tomorrow's post: ${later.drones} drones between ${later.from.time} and ${later.to.time}, ${later.dronesDowned ?? 'an unknown number'} stopped. ${later.url}`);
   if (failures.length) report.push('', '## Problems', '', ...failures.map(f => `- ${f}`));
 
   const alerted = store.alerted?.date === today ? store.alerted.problems : [];
