@@ -799,10 +799,23 @@
    "missilesUncounted": true
   }
  },
- "alerted": {
-  "date": "2026-12-26",
-  "problems": [
-   "Air Force post not understood, please check it: https://t.me/kpszsu/107715"
-  ]
+ "daytime": {
+  "2026-12-26": {
+   "date": "2026-12-26",
+   "from": {
+    "day": "2026-12-26",
+    "time": "07:00"
+   },
+   "to": {
+    "day": "2026-12-26",
+    "time": "18:30"
+   },
+   "daytime": true,
+   "url": "https://t.me/kpszsu/107715",
+   "drones": 187,
+   "dronesDowned": 146,
+   "missiles": 0,
+   "missilesUncounted": false
+  }
  }
 }
