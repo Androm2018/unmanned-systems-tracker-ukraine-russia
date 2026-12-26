@@ -39,8 +39,10 @@ async function main() {
   } catch (err) { failures.push(`USF killboard: ${err.message}`); }
 
   try {
-    const { summaries, unread } = await fetchSummaries();
+    const { summaries, daytime, unread } = await fetchSummaries();
     for (const s of summaries) store.airForce[s.date] = s;
+    store.daytime = store.daytime || {};
+    for (const s of daytime) store.daytime[s.date] = s;
     for (const p of unread.filter(p => p.date === today)) failures.push(`Air Force post not understood, please check it: ${p.url}`);
   } catch (err) { failures.push(`Air Force channel: ${err.message}`); }
 
@@ -74,6 +76,8 @@ async function main() {
     report.push('', '## LinkedIn (weekly)', '', ...(li ? ['```text', li, '```'] : ['Skipped: not enough complete days on file.']));
   }
   if (today < START) report.push('', `Trial run. The publish button is locked until ${START}.`);
+  const later = store.daytime?.[today];
+  if (later) report.push('', `Also reported today, not in the draft: ${later.drones} drones between ${later.from.time} and ${later.to.time}, ${later.dronesDowned ?? 'an unknown number'} stopped. ${later.url}`);
   if (failures.length) report.push('', '## Problems', '', ...failures.map(f => `- ${f}`));
 
   const alerted = store.alerted?.date === today ? store.alerted.problems : [];

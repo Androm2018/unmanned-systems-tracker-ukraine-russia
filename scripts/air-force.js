@@ -42,13 +42,19 @@ function attackWindow(text, postedAt) {
   const night = text.match(new RegExp(`У ніч на\\s+${DAY_MONTH}`, 'i'));
   if (night) return iso(night[1], night[2]) === date ? { date } : null;
 
-  const span = text.match(new RegExp(`період з\\s+(\\d{1,2}[:.]\\d{2})\\s+${DAY_MONTH}\\s+(?:по|до)\\s+(\\d{1,2}[:.]\\d{2})\\s+${DAY_MONTH}`, 'i'));
+  // The start date is left out when both times fall on the same day.
+  const span = text.match(new RegExp(`період з\\s+(\\d{1,2}[:.]\\d{2})\\s+(?:${DAY_MONTH}\\s+)?(?:по|до)\\s+(\\d{1,2}[:.]\\d{2})\\s+${DAY_MONTH}`, 'i'));
   if (!span) return null;
-  const from = { day: iso(span[2], span[3]), time: clock(span[1]) };
   const to = { day: iso(span[5], span[6]), time: clock(span[4]) };
+  const from = { day: span[2] ? iso(span[2], span[3]) : to.day, time: clock(span[1]) };
   const eve = new Date(Date.parse(`${date}T12:00:00Z`) - 864e5).toISOString().slice(0, 10);
-  if (from.day !== eve || parseInt(from.time, 10) < 15 || !to.day || to.day > date) return null;
-  return { date, from, to };
+  if (!from.day || !to.day || to.day > date) return null;
+  const hour = parseInt(from.time, 10);
+  if (from.day === eve && hour >= 15) return { date, from, to };
+  // A second report covering the day itself. Kept apart: its hours can overlap
+  // the overnight one, so the two must never be added together.
+  if (from.day === date && hour < 15) return { date, from, to, daytime: true };
+  return null;
 }
 
 /** Parses one summary. Returns null if the post is not an overnight summary. */
@@ -58,7 +64,8 @@ function parseSummary(raw, postedAt, url) {
   const text = raw.replace(/\([^)]*\)/g, ' '); // asides such as "(180 of them jet-powered)"
 
   const start = text.search(/атакува|завда(?:в|ли)/i);
-  const end = text.search(/Повітряний напад/i);
+  let end = text.search(/Повітряний напад/i);
+  if (end < 0) end = text.search(/Станом на|За попередніми/i);
   if (start < 0 || end < start) return null;
   const attack = text.slice(start, end);
   const after = text.slice(end);
@@ -89,11 +96,11 @@ function parseSummary(raw, postedAt, url) {
 }
 
 /**
- * Returns { summaries, unread }. "unread" lists posts headed "shot down /
+ * Returns { summaries, daytime, unread }. "daytime" holds second reports. "unread" lists posts headed "shot down /
  * suppressed" that we could not parse, so that new wording gets noticed.
  */
 function parseChannel(html) {
-  const summaries = [], unread = [];
+  const summaries = [], daytime = [], unread = [];
   html.split('tgme_widget_message_wrap').slice(1).forEach(block => {
     const body = block.match(/js-message_text"[^>]*>([\s\S]*?)<\/div>/);
     const time = [...block.matchAll(/datetime="([^"]+)"/g)].pop();
@@ -101,12 +108,12 @@ function parseChannel(html) {
     if (!body || !time || !post) return;
     const text = plainText(body[1]), url = `https://t.me/${post[1]}`;
     const s = parseSummary(text, time[1], url);
-    if (s) summaries.push({ ...s, posted: time[1] });
+    if (s) (s.daytime ? daytime : summaries).push({ ...s, posted: time[1] });
     else if (/ЗБИТО\s*\/\s*ПОДАВЛЕНО/.test(text)) unread.push({ date: time[1].slice(0, 10), url });
   });
   // Later posts for the same date replace earlier ones.
-  summaries.sort((a, b) => a.posted.localeCompare(b.posted));
-  return { summaries: summaries.map(({ posted, ...s }) => s), unread };
+  const tidy = list => list.sort((a, b) => a.posted.localeCompare(b.posted)).map(({ posted, ...s }) => s);
+  return { summaries: tidy(summaries), daytime: tidy(daytime), unread };
 }
 
 async function fetchSummaries() {

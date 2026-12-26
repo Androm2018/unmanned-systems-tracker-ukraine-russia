@@ -184,3 +184,12 @@ test('reads times written with a dot, and keeps half hours', () => {
     assert.match(x, /in the 9\.5 hours to 08:30 on 26 December/i);
   }
 });
+
+test('files a daytime report apart from the overnight one', () => {
+  const { parseChannel } = require('./air-force');
+  const text = 'ЗБИТО/ПОДАВЛЕНО 146 ВОРОЖИХ БПЛА<br/>У період з 07.00 по 18.30 26 грудня 2026 року противник атакував 187 ударними БпЛА типу Shahed (147 із них — реактивні), «Гербера». Станом на 18:30 протиповітряною обороною збито/подавлено 146 ворожих БпЛА типу Shahed. Атака триває, у повітрі до 20 ворожих БпЛА.';
+  const r = parseChannel(`<div class="tgme_widget_message_wrap"><div data-post="kpszsu/1"><div class="x js-message_text" dir="auto">${text}</div><time datetime="2026-12-26T16:34:16+00:00"></time></div></div>`);
+  assert.equal(r.summaries.length, 0);
+  assert.equal(r.unread.length, 0);
+  assert.deepEqual([r.daytime[0].drones, r.daytime[0].dronesDowned, r.daytime[0].from.time, r.daytime[0].to.time], [187, 146, '07:00', '18:30']);
+});
