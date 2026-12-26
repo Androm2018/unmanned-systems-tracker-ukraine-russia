@@ -22,6 +22,7 @@ function plainText(html) {
 }
 
 const pad = x => String(x).padStart(2, '0');
+const clock = t => t.replace('.', ':').padStart(5, '0'); // "8.30" and "08:30" both appear
 const DAY_MONTH = String.raw`(\d{1,2})\s*([а-яіїєґ]+)`;
 
 /**
@@ -41,10 +42,10 @@ function attackWindow(text, postedAt) {
   const night = text.match(new RegExp(`У ніч на\\s+${DAY_MONTH}`, 'i'));
   if (night) return iso(night[1], night[2]) === date ? { date } : null;
 
-  const span = text.match(new RegExp(`період з\\s+(\\d{1,2}:\\d{2})\\s+${DAY_MONTH}\\s+(?:по|до)\\s+(\\d{1,2}:\\d{2})\\s+${DAY_MONTH}`, 'i'));
+  const span = text.match(new RegExp(`період з\\s+(\\d{1,2}[:.]\\d{2})\\s+${DAY_MONTH}\\s+(?:по|до)\\s+(\\d{1,2}[:.]\\d{2})\\s+${DAY_MONTH}`, 'i'));
   if (!span) return null;
-  const from = { day: iso(span[2], span[3]), time: span[1] };
-  const to = { day: iso(span[5], span[6]), time: span[4] };
+  const from = { day: iso(span[2], span[3]), time: clock(span[1]) };
+  const to = { day: iso(span[5], span[6]), time: clock(span[4]) };
   const eve = new Date(Date.parse(`${date}T12:00:00Z`) - 864e5).toISOString().slice(0, 10);
   if (from.day !== eve || parseInt(from.time, 10) < 15 || !to.day || to.day > date) return null;
   return { date, from, to };

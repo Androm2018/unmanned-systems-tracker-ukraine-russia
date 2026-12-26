@@ -76,6 +76,11 @@ async function main() {
   if (today < START) report.push('', `Trial run. The publish button is locked until ${START}.`);
   if (failures.length) report.push('', '## Problems', '', ...failures.map(f => `- ${f}`));
 
+  const alerted = store.alerted?.date === today ? store.alerted.problems : [];
+  const fresh = failures.filter(f => !alerted.includes(f));
+  if (failures.length) store.alerted = { date: today, problems: [...alerted, ...fresh] };
+  else delete store.alerted;
+
   store.usf = sorted(store.usf);
   store.airForce = sorted(store.airForce);
   fs.writeFileSync(FILE, JSON.stringify(store, null, 1) + '\n');
@@ -85,7 +90,7 @@ async function main() {
   const text = report.join('\n') + '\n';
   console.log(text);
   if (process.env.GITHUB_STEP_SUMMARY) fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, text);
-  if (failures.length) process.exitCode = 1; // GitHub emails the owner
+  if (fresh.length) process.exitCode = 1; // GitHub emails the owner, once per problem per day
 }
 
 main().catch(err => { console.error('Fatal error:', err); process.exit(1); });

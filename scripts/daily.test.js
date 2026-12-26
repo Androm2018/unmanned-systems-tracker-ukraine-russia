@@ -173,3 +173,14 @@ test('X connect: takes only the owner\'s own, matching approval', () => {
   assert.equal(findApproval([issue('stranger', 'ustx-5')], 'ustx-5', 'me'), null);
   assert.equal(findApproval([issue('me', 'ustx-4')], 'ustx-5', 'me'), null);
 });
+
+test('reads times written with a dot, and keeps half hours', () => {
+  const s = parseSummary('В період з 23:00 25 грудня по 8.30 26 грудня противник атакував балістичними ракетами Іскандер-М/С-400/KN-23 із Воронезької та Брянської областей, а також  73 ударними БпЛА типу Shahed (57 із них — реактивні). Повітряний напад відбивали авіація. За попередніми даними, станом на 08:30 збито/подавлено 56 ворожих БпЛА', '2026-12-26T06:41:28+00:00');
+  assert.deepEqual([s.drones, s.dronesDowned, s.missiles, s.missilesUncounted], [73, 56, 0, true]);
+  assert.deepEqual(s.to, { day: '2026-12-26', time: '08:30' });
+  for (const u of [{ strike: 0, hit: 0, recon: 1604 }, { strike: 14235, hit: 11779, destroyed: 1675, recon: 1604 }]) {
+    const x = draftX(s, { date: '2026-12-25', ...u });
+    assert.ok(xLength(x) <= 280, String(xLength(x)));
+    assert.match(x, /in the 9\.5 hours to 08:30 on 26 December/i);
+  }
+});
