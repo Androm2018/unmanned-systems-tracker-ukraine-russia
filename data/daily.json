@@ -1299,5 +1299,11 @@
    "missiles": 0,
    "missilesUncounted": false
   }
+ },
+ "alerted": {
+  "date": "2026-12-29",
+  "problems": [
+   "Air Force post not understood, please check it: https://t.me/kpszsu/108679"
+  ]
  }
 }
