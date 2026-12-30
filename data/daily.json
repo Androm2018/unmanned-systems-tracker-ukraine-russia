@@ -1409,6 +1409,22 @@
    "dronesDowned": 130,
    "missiles": 0,
    "missilesUncounted": false
+  },
+  "2026-12-30": {
+   "date": "2026-12-30",
+   "from": {
+    "day": "2026-12-29",
+    "time": "18:00"
+   },
+   "to": {
+    "day": "2026-12-30",
+    "time": "11:30"
+   },
+   "url": "https://t.me/kpszsu/108997",
+   "drones": 350,
+   "dronesDowned": 310,
+   "missiles": 55,
+   "missilesUncounted": false
   }
  },
  "daytime": {
