@@ -1028,6 +1028,153 @@
      "destroyed": 14
     }
    ]
+  },
+  "2026-12-29": {
+   "date": "2026-12-29",
+   "hit": 2036,
+   "destroyed": 773,
+   "strike": 4473,
+   "recon": 1805,
+   "personnel": 719,
+   "killed": 325,
+   "wounded": 394,
+   "categories": [
+    {
+     "name": "Enemy personnel",
+     "hit": 719,
+     "destroyed": 325
+    },
+    {
+     "name": "Drone launch positions",
+     "hit": 68,
+     "destroyed": 0
+    },
+    {
+     "name": "Antennas",
+     "hit": 130,
+     "destroyed": 83
+    },
+    {
+     "name": "SAMs, SPADs",
+     "hit": 0,
+     "destroyed": 0
+    },
+    {
+     "name": "Aircraft and helicopters",
+     "hit": 0,
+     "destroyed": 0
+    },
+    {
+     "name": "Vessels",
+     "hit": 0,
+     "destroyed": 0
+    },
+    {
+     "name": "Power hubs",
+     "hit": 0,
+     "destroyed": 0
+    },
+    {
+     "name": "Radars, ELINT, comms (systems)",
+     "hit": 0,
+     "destroyed": 0
+    },
+    {
+     "name": "EW (system)",
+     "hit": 0,
+     "destroyed": 0
+    },
+    {
+     "name": "EW and Radars (mounted & portable)",
+     "hit": 13,
+     "destroyed": 5
+    },
+    {
+     "name": "Enemy fixed-wing UAVs",
+     "hit": 109,
+     "destroyed": 107
+    },
+    {
+     "name": "Shaheds and Gerberas",
+     "hit": 26,
+     "destroyed": 25
+    },
+    {
+     "name": "Tanks",
+     "hit": 0,
+     "destroyed": 0
+    },
+    {
+     "name": "AFVs (APCs, IFVs)",
+     "hit": 3,
+     "destroyed": 0
+    },
+    {
+     "name": "Guns, howitzers",
+     "hit": 9,
+     "destroyed": 2
+    },
+    {
+     "name": "Self-propelled artillery",
+     "hit": 1,
+     "destroyed": 0
+    },
+    {
+     "name": "Mortars",
+     "hit": 0,
+     "destroyed": 0
+    },
+    {
+     "name": "MLRS",
+     "hit": 0,
+     "destroyed": 0
+    },
+    {
+     "name": "Logistics, Engr. & special vehicles, refuelers etc.",
+     "hit": 107,
+     "destroyed": 19
+    },
+    {
+     "name": "Motorcycles and military buggies",
+     "hit": 49,
+     "destroyed": 13
+    },
+    {
+     "name": "Ammo, fuel and equipment depots",
+     "hit": 11,
+     "destroyed": 4
+    },
+    {
+     "name": "Tactical infrastructure",
+     "hit": 3,
+     "destroyed": 0
+    },
+    {
+     "name": "Shelters and dugouts",
+     "hit": 543,
+     "destroyed": 10
+    },
+    {
+     "name": "Network equipment and cameras",
+     "hit": 17,
+     "destroyed": 5
+    },
+    {
+     "name": "Enemy multirotor drones",
+     "hit": 158,
+     "destroyed": 150
+    },
+    {
+     "name": "Enemy UGVs",
+     "hit": 9,
+     "destroyed": 0
+    },
+    {
+     "name": "Other",
+     "hit": 61,
+     "destroyed": 25
+    }
+   ]
   }
  },
  "airForce": {
@@ -1299,11 +1446,5 @@
    "missiles": 0,
    "missilesUncounted": false
   }
- },
- "alerted": {
-  "date": "2026-12-29",
-  "problems": [
-   "Air Force post not understood, please check it: https://t.me/kpszsu/108679"
-  ]
  }
 }
