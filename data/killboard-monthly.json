@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-23",
+ "updated": "2027-01-02",
  "base2025": {
   "hit": 167923,
   "destroyed": 54087,
@@ -1626,7 +1626,7 @@
     }
    ],
    "firstSeen": "2026-12-23",
-   "checked": "2026-12-23"
+   "checked": "2027-01-02"
   },
   "2026-11": {
    "hit": 62769,
@@ -1774,7 +1774,155 @@
     }
    ],
    "firstSeen": "2026-12-23",
-   "checked": "2026-12-23"
+   "checked": "2027-01-02"
+  },
+  "2026-12": {
+   "hit": 49331,
+   "destroyed": 17054,
+   "strike": 109907,
+   "recon": 61816,
+   "personnel": 15392,
+   "killed": 5814,
+   "wounded": 9578,
+   "categories": [
+    {
+     "name": "Enemy personnel",
+     "hit": 15392,
+     "destroyed": 5814
+    },
+    {
+     "name": "Drone launch positions",
+     "hit": 1911,
+     "destroyed": 22
+    },
+    {
+     "name": "Antennas",
+     "hit": 2595,
+     "destroyed": 1434
+    },
+    {
+     "name": "SAMs, SPADs",
+     "hit": 4,
+     "destroyed": 0
+    },
+    {
+     "name": "Aircraft and helicopters",
+     "hit": 0,
+     "destroyed": 0
+    },
+    {
+     "name": "Vessels",
+     "hit": 0,
+     "destroyed": 0
+    },
+    {
+     "name": "Power hubs",
+     "hit": 17,
+     "destroyed": 0
+    },
+    {
+     "name": "Radars, ELINT, comms (systems)",
+     "hit": 1,
+     "destroyed": 0
+    },
+    {
+     "name": "EW (system)",
+     "hit": 0,
+     "destroyed": 0
+    },
+    {
+     "name": "EW and Radars (mounted & portable)",
+     "hit": 440,
+     "destroyed": 171
+    },
+    {
+     "name": "Enemy fixed-wing UAVs",
+     "hit": 4309,
+     "destroyed": 4191
+    },
+    {
+     "name": "Shaheds and Gerberas",
+     "hit": 219,
+     "destroyed": 203
+    },
+    {
+     "name": "Tanks",
+     "hit": 60,
+     "destroyed": 2
+    },
+    {
+     "name": "AFVs (APCs, IFVs)",
+     "hit": 217,
+     "destroyed": 45
+    },
+    {
+     "name": "Guns, howitzers",
+     "hit": 114,
+     "destroyed": 13
+    },
+    {
+     "name": "Self-propelled artillery",
+     "hit": 20,
+     "destroyed": 1
+    },
+    {
+     "name": "Mortars",
+     "hit": 7,
+     "destroyed": 3
+    },
+    {
+     "name": "MLRS",
+     "hit": 9,
+     "destroyed": 2
+    },
+    {
+     "name": "Logistics, Engr. & special vehicles, refuelers etc.",
+     "hit": 2347,
+     "destroyed": 439
+    },
+    {
+     "name": "Motorcycles and military buggies",
+     "hit": 1310,
+     "destroyed": 366
+    },
+    {
+     "name": "Ammo, fuel and equipment depots",
+     "hit": 432,
+     "destroyed": 219
+    },
+    {
+     "name": "Tactical infrastructure",
+     "hit": 121,
+     "destroyed": 2
+    },
+    {
+     "name": "Shelters and dugouts",
+     "hit": 14895,
+     "destroyed": 341
+    },
+    {
+     "name": "Network equipment and cameras",
+     "hit": 329,
+     "destroyed": 116
+    },
+    {
+     "name": "Enemy multirotor drones",
+     "hit": 3369,
+     "destroyed": 3249
+    },
+    {
+     "name": "Enemy UGVs",
+     "hit": 119,
+     "destroyed": 31
+    },
+    {
+     "name": "Other",
+     "hit": 1075,
+     "destroyed": 390
+    }
+   ],
+   "firstSeen": "2027-01-02",
+   "checked": "2027-01-02"
   }
  },
  "revisions": []
